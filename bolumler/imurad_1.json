@@ -1,0 +1,280 @@
+{
+ "out": "HanedanTarihi_IMurad_Bolum1.mp4",
+ "padisah": "I. MURAD",
+ "bolum": "BÖLÜM 1/5",
+ "seal": "1/5",
+ "vo": 0.6,
+ "end_start": 26.6,
+ "total": 30.0,
+ "accent": [
+  20,
+  100,
+  70
+ ],
+ "seal_rgb": [
+  22,
+  110,
+  78
+ ],
+ "transition": "ink",
+ "xf": 0.7,
+ "scenes": [
+  {
+   "f": "s1.png",
+   "a": 0.0,
+   "b": 3.32,
+   "d": [
+    0,
+    -1
+   ],
+   "src": "Kaynak: Aşıkpaşazade, Tevârîh-i Âl-i Osmân",
+   "fx": {
+    "parallax": 0.6,
+    "rays": [
+     0.5,
+     0.12
+    ],
+    "embers": 16
+   }
+  },
+  {
+   "f": "s2.png",
+   "a": 3.32,
+   "b": 7.56,
+   "d": [
+    1,
+    0
+   ],
+   "src": "Kaynak: Aşıkpaşazade, Tevârîh-i Âl-i Osmân",
+   "fx": {
+    "parallax": 1.0,
+    "shake": 4,
+    "water": [
+     0.18,
+     0.32
+    ],
+    "clouds": 1,
+    "birds": 3
+   }
+  },
+  {
+   "f": "s3.png",
+   "a": 7.56,
+   "b": 14.36,
+   "d": [
+    0,
+    1
+   ],
+   "src": "Kaynak: Halil İnalcık, Devlet-i Aliyye I",
+   "fx": {
+    "parallax": 0.6,
+    "rays": [
+     0.5,
+     0.1
+    ]
+   }
+  },
+  {
+   "f": "s4.png",
+   "a": 14.36,
+   "b": 18.04,
+   "d": [
+    -1,
+    0
+   ],
+   "src": "Kaynak: Neşrî, Kitâb-ı Cihan-nümâ",
+   "fx": {
+    "parallax": 0.6,
+    "water": [
+     0.58,
+     0.72
+    ],
+    "birds": 2
+   }
+  },
+  {
+   "f": "s5.png",
+   "a": 18.04,
+   "b": 22.12,
+   "d": [
+    1,
+    0
+   ],
+   "src": "Kaynak: Halil İnalcık, Devlet-i Aliyye I",
+   "fx": {
+    "parallax": 1.0,
+    "embers": 30,
+    "birds": 2
+   }
+  },
+  {
+   "f": "s6.png",
+   "a": 22.12,
+   "b": 26.6,
+   "d": [
+    0,
+    -1
+   ],
+   "src": "Kaynak: Halil İnalcık, Devlet-i Aliyye I",
+   "fx": {
+    "parallax": 1.0,
+    "water": [
+     0.25,
+     0.55
+    ],
+    "clouds": 1,
+    "birds": 3,
+    "rays": [
+     0.68,
+     0.2
+    ]
+   }
+  }
+ ],
+ "stamps": [
+  [
+   "VARİS",
+   0.96,
+   0
+  ],
+  [
+   "KAZA",
+   5.36,
+   1
+  ],
+  [
+   "1362",
+   9.76,
+   2
+  ],
+  [
+   "NİLÜFER",
+   16.0,
+   3
+  ],
+  [
+   "UNVAN",
+   17.76,
+   4
+  ],
+  [
+   "EDİRNE",
+   24.28,
+   5
+  ]
+ ],
+ "subs": [
+  [
+   0.08,
+   2.16,
+   "Tahtın asıl *varisi* o değildi."
+  ],
+  [
+   2.8,
+   4.8,
+   "Orhan'ın büyük oğlu *Süleyman Paşa*,"
+  ],
+  [
+   4.84,
+   6.72,
+   "Rumeli'de *attan düşerek* öldü."
+  ],
+  [
+   6.96,
+   8.8,
+   "Böylece kardeşi *Murad* öne çıktı."
+  ],
+  [
+   9.76,
+   10.96,
+   "*Bin üç yüz altmış iki.*"
+  ],
+  [
+   11.6,
+   13.52,
+   "Murad, *Bursa*'da tahta geçti."
+  ],
+  [
+   13.76,
+   15.84,
+   "Annesi, Yarhisar tekfurunun kızı"
+  ],
+  [
+   16.0,
+   17.2,
+   "*Nilüfer Hatun*'du."
+  ],
+  [
+   17.44,
+   19.12,
+   "Ona *Hüdavendigâr* dendi:"
+  ],
+  [
+   19.28,
+   21.12,
+   "yani *hükümdar, efendi*."
+  ],
+  [
+   21.67,
+   24.16,
+   "Gözü ise Rumeli'nin kalbindeydi:"
+  ],
+  [
+   24.28,
+   26.2,
+   "*Edirne...*"
+  ]
+ ],
+ "end": {
+  "next": "I. MURAD · 2/5",
+  "title": "Edirne",
+  "sources": [
+   "Aşıkpaşazade, Tevârîh-i Âl-i Osmân",
+   "Neşrî, Kitâb-ı Cihan-nümâ",
+   "Halil İnalcık, Devlet-i Aliyye I"
+  ],
+  "note": "Süleyman Paşa'nın ölümü 1357 civarına tarihlenir."
+ },
+ "sfx": [
+  {
+   "f": "sfx_night.mp3",
+   "at": 0.0,
+   "vol": 0.4,
+   "out": 2.8
+  },
+  {
+   "f": "sfx_horse.mp3",
+   "at": 5.5,
+   "vol": 0.45,
+   "out": 7.6
+  },
+  {
+   "f": "sfx_gate.mp3",
+   "at": 10.4,
+   "vol": 0.4,
+   "out": 14.2
+  },
+  {
+   "f": "sfx_wedding.mp3",
+   "at": 18.1,
+   "vol": 0.4,
+   "out": 22.0
+  },
+  {
+   "f": "sfx_wind.mp3",
+   "at": 22.2,
+   "vol": 0.4,
+   "out": 26.3
+  }
+ ],
+ "preview": [
+  1.6,
+  5.0,
+  9.0,
+  12.5,
+  15.8,
+  19.5,
+  24.0,
+  28.5
+ ]
+}
