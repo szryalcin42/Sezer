@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* C2 · Pastel çıkartma — 1080x1920, kare kare render(t) ile çizilir */
+:root{--ink:#2b1d3a;--pink:#e8437c;--yel:#fff3a6;--blu:#c9e7ff;--ros:#ffc4d6;--min:#c8f2d8;--lil:#c8b8ff}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#ffeadb;font-family:"Baloo 2",Poppins,sans-serif;color:var(--ink)}
+.blob{position:absolute;border-radius:50%}
+.sc{position:absolute;inset:0;opacity:0}
+.a{position:absolute;will-change:transform}
+.st{border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);border-radius:30px;background:#fff}
+.h1{font-weight:800;font-size:112px;line-height:1.0;letter-spacing:-1px}
+.h2{font-weight:800;font-size:84px;line-height:1.02}
+.lbl{font-size:38px;font-weight:700}
+.w{display:inline-block;margin-right:22px}
+/* üst bar */
+#bar{position:absolute;left:60px;right:60px;top:56px;display:flex;gap:10px;z-index:5}
+#bar div{flex:1;height:10px;border-radius:5px;background:rgba(43,29,58,.15);overflow:hidden}
+#bar i{display:block;height:100%;background:var(--ink);width:0}
+#src{position:absolute;left:60px;right:60px;top:84px;font:600 25px/1.3 Poppins;opacity:.7;z-index:5}
+#handle{position:absolute;right:60px;top:132px;font:800 30px Poppins;z-index:5}
+/* altyazı */
+#cap{position:absolute;left:70px;right:70px;top:1540px;text-align:center;z-index:6}
+#cap span{display:inline-block;background:#fff;border:5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);border-radius:24px;padding:10px 30px;font-weight:800;font-size:52px;line-height:1.15;max-width:940px}
+#cap b{color:var(--pink)}
+/* telefon */
+.ph{width:300px;height:620px;border-radius:58px;border:6px solid var(--ink);box-shadow:16px 16px 0 var(--ink);position:relative;background:var(--yel)}
+.ph.pm{background:var(--lil)}
+.ph .bump{position:absolute;left:24px;top:24px;background:#fff;border:5px solid var(--ink);border-radius:40px;padding:15px;display:flex;gap:12px}
+.ph .l{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#7b8cff 0 12%,#141420 14% 55%,#3a3a48 57%)}
+.ph.q{background:var(--ink)}.ph.q .bump{background:#4a3c5e}
+.ph.q::after{content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:300px;padding-top:80px}
+.dots{display:grid;grid-template-columns:repeat(10,30px);gap:10px}
+.dots i{width:30px;height:30px;border-radius:50%;background:rgba(43,29,58,.14)}
+.dots i.on{background:var(--pink);border:3px solid var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:16px 30px;font-size:40px;font-weight:700}
+.row b{width:250px;text-align:center}
+.row span{opacity:.7;font-size:34px;width:300px}
+</style></head>
+<body>
+<div class="blob" id="b1" style="width:820px;height:820px;background:var(--ros);right:-300px;top:-220px"></div>
+<div class="blob" id="b2" style="width:700px;height:700px;background:var(--blu);left:-280px;bottom:-140px"></div>
+<div class="blob" id="b3" style="width:260px;height:260px;background:var(--yel);left:-60px;top:760px"></div>
+<div id="bar"></div><div id="src"></div><div id="handle">@herkesintercihi</div>
+
+<!-- 0 · Kanca -->
+<div class="sc" id="s0">
+  <div class="a st lbl" data-in="0.1" data-an="drop" style="--r:-5deg;left:84px;top:300px;background:var(--yel);padding:10px 34px;font-size:56px">Bil bakalım!</div>
+  <div class="a h1" style="left:84px;top:450px;right:84px">
+    <span class="w" data-in="1.12" data-an="pop">2026'da</span><span class="w" data-in="2.24" data-an="pop">dünyada</span><span class="w" data-in="2.88" data-an="pop">en</span><span class="w" data-in="3.04" data-an="pop">çok</span><span class="w" data-in="3.24" data-an="pop">satan</span><span class="w" data-in="3.64" data-an="pop">telefon</span><span class="w" data-in="4.0" data-an="stamp" style="color:var(--pink)">hangisi?</span>
+  </div>
+  <div class="a" data-in="0.3" data-an="left" data-float="1" style="--r:-9deg;left:150px;top:860px"><div class="ph q" style="scale:.9;transform-origin:left top"><div class="bump"><div class="l"></div><div class="l"></div></div></div></div>
+  <div class="a" data-in="0.6" data-an="right" data-float="2" style="--r:8deg;left:590px;top:800px"><div class="ph q" style="scale:.9;transform-origin:left top"><div class="bump"><div class="l"></div><div class="l"></div><div class="l"></div></div></div></div>
+</div>
+
+<!-- 1 · İpucu + geri sayım -->
+<div class="sc" id="s1">
+  <div class="a st" data-in="0" data-an="up" style="left:84px;right:84px;top:300px;padding:40px 46px">
+    <div class="lbl" style="color:var(--pink)">İpucu</div>
+    <div class="h2" style="font-size:72px;margin-top:6px">Yılın ilk iki çeyreğinde de zirvedeydi</div>
+  </div>
+  <div class="a st lbl" data-in="1.6" data-an="pop" style="--r:-4deg;left:120px;top:700px;background:var(--min);padding:12px 34px;font-size:50px">1. çeyrek: #1</div>
+  <div class="a st lbl" data-in="2.2" data-an="pop" style="--r:3deg;left:560px;top:720px;background:var(--blu);padding:12px 34px;font-size:50px">2. çeyrek: #1</div>
+  <div class="a st" data-in="3.76" data-out="4.7" data-an="stamp" style="left:340px;top:900px;width:400px;height:400px;border-radius:50%;background:var(--yel);display:flex;align-items:center;justify-content:center;font-size:300px;font-weight:800">3</div>
+  <div class="a st" data-in="4.76" data-out="5.62" data-an="stamp" style="left:340px;top:900px;width:400px;height:400px;border-radius:50%;background:var(--ros);display:flex;align-items:center;justify-content:center;font-size:300px;font-weight:800">2</div>
+  <div class="a st" data-in="5.68" data-an="stamp" style="left:340px;top:900px;width:400px;height:400px;border-radius:50%;background:var(--lil);display:flex;align-items:center;justify-content:center;font-size:300px;font-weight:800">1</div>
+</div>
+
+<!-- 2 · Cevap -->
+<div class="sc" id="s2">
+  <div class="a st lbl" data-in="0.1" data-an="drop" style="--r:-4deg;left:84px;top:250px;background:var(--min);padding:8px 30px">Cevap: dünyada 1 numara</div>
+  <div class="a h1" data-in="0.8" data-an="stamp" style="left:84px;top:350px;font-size:150px;color:var(--pink)">iPhone 17</div>
+  <div class="a" data-in="0.9" data-an="right" data-float="1" style="--r:8deg;left:760px;top:560px;transform-origin:left top"><div class="ph" style="scale:.62;transform-origin:left top"><div class="bump"><div class="l"></div><div class="l"></div></div></div></div>
+  <div class="a" data-in="2.0" data-an="pop" style="left:84px;top:540px;font-weight:800;font-size:260px;line-height:1;color:var(--pink);-webkit-text-stroke:6px var(--ink)">%<span data-count="6" data-in="2.0">6</span></div>
+  <div class="a lbl" data-in="2.4" data-an="up" style="left:84px;top:820px;font-size:46px;width:620px;line-height:1.15">Satılan her 100 akıllı telefondan 6'sı</div>
+  <div class="a dots" data-in="2.9" data-an="up" id="dots" style="left:84px;top:960px;width:400px"></div>
+  <div class="a st lbl" data-in="6.3" data-an="pop" style="--r:-3deg;left:540px;top:1080px;width:460px;background:var(--yel);padding:14px 30px;font-size:50px;line-height:1.1">≈ 16,6 milyon adet<br><span style="font-size:36px">her çeyrekte*</span></div>
+</div>
+
+<!-- 3 · Neden -->
+<div class="sc" id="s3">
+  <div class="a h2" data-in="0" data-an="up" style="left:84px;right:84px;top:250px">Neden bu kadar <span style="color:var(--pink)">tercih</span> ediliyor?</div>
+  <div class="a st h2" data-in="2.56" data-an="left" style="--r:-2deg;left:84px;top:480px;background:var(--yel);padding:14px 36px;font-size:66px">120 Hz ekran <span style="font-size:40px;opacity:.75">artık temel modelde</span></div>
+  <div class="a st h2" data-in="5.28" data-an="right" style="--r:2deg;left:140px;top:640px;background:var(--blu);padding:14px 36px;font-size:66px">256 GB'tan başlıyor</div>
+  <div class="a st h2" data-in="8.04" data-an="left" style="--r:-1.5deg;left:84px;top:800px;background:var(--ros);padding:14px 36px;font-size:66px">2 × 48 MP kamera</div>
+  <div class="a st h2" data-in="10.4" data-an="right" style="--r:1.5deg;left:200px;top:960px;background:var(--min);padding:14px 36px;font-size:66px">A19 çip</div>
+  <div class="a st h2" data-in="11.84" data-an="stamp" style="--r:-3deg;left:84px;top:1130px;background:var(--pink);color:#fff;padding:14px 36px;font-size:58px">Başlangıç fiyatı değişmedi: 799 $</div>
+</div>
+
+<!-- 4 · Türkiye fiyatı -->
+<div class="sc" id="s4">
+  <div class="a h2" data-in="0" data-an="up" style="left:84px;top:260px">Türkiye'de fiyatı</div>
+  <div class="a st" data-in="0.9" data-an="stamp" style="--r:-4deg;left:84px;right:84px;top:430px;background:var(--yel);padding:40px 50px;text-align:center">
+    <div class="lbl" style="opacity:.75">Apple Türkiye liste fiyatı · 256 GB</div>
+    <div style="font-weight:800;font-size:170px;line-height:1.05"><span data-count="99999" data-in="1.5" data-dur="2.1">99.999</span> TL</div>
+  </div>
+  <div class="a st" data-in="4.36" data-an="right" style="--r:3deg;left:150px;right:84px;top:860px;background:var(--min);padding:30px 44px">
+    <div class="lbl" style="opacity:.75">Kasım kampanyası (Turkcell Pasaj)</div>
+    <div style="font-weight:800;font-size:96px;line-height:1.05">84.299 TL<span style="font-size:48px">'ye kadar</span></div>
+  </div>
+</div>
+
+<!-- 5 · 1 vs 2 -->
+<div class="sc" id="s5">
+  <div class="a st lbl" data-in="0" data-an="drop" style="--r:-3deg;left:84px;top:230px;background:var(--lil);padding:8px 30px">2. sırada: iPhone 17 Pro Max</div>
+  <div class="a" data-in="0.2" data-an="left" style="--r:-6deg;left:120px;top:340px"><div class="ph" style="scale:.55;transform-origin:left top"><div class="bump"><div class="l"></div><div class="l"></div></div></div></div>
+  <div class="a" data-in="0.5" data-an="right" style="--r:6deg;left:700px;top:330px"><div class="ph pm" style="scale:.55;transform-origin:left top"><div class="bump"><div class="l"></div><div class="l"></div><div class="l"></div></div></div></div>
+  <div class="a st h2" data-in="1.0" data-an="stamp" style="--r:-6deg;left:450px;top:470px;background:var(--yel);padding:0 30px">VS</div>
+  <div class="a lbl" data-in="0.3" data-an="up" style="left:84px;right:84px;top:700px;display:flex;justify-content:space-between;padding:0 30px 0 330px;font-size:40px"><span style="width:250px;text-align:center">#1 · 17</span><span style="width:250px;text-align:center">#2 · Pro Max</span></div>
+  <div class="a st" style="left:84px;right:84px;top:760px;padding:10px 0" data-in="0.3" data-an="up">
+    <div class="row" data-in="3.04" data-an="pop"><span>Ekran</span><b>6,3"</b><b>6,9"</b></div>
+    <div class="row" data-in="4.08" data-an="pop"><span>İşlemci</span><b>A19</b><b>A19 Pro</b></div>
+    <div class="row" data-in="5.68" data-an="pop"><span>Arka kamera</span><b>2 × 48 MP</b><b>3 × 48 MP</b></div>
+    <div class="row" data-in="6.72" data-an="pop"><span>Yakınlaştırma</span><b>2×</b><b>8×</b></div>
+    <div class="row" data-in="8.48" data-an="pop"><span>Fiyat</span><b>99.999 TL</b><b style="color:var(--pink)">106.999 TL</b></div>
+  </div>
+  <div class="a st h2" data-in="9.84" data-an="stamp" style="--r:-3deg;left:240px;top:1300px;background:var(--pink);color:#fff;padding:6px 40px;font-size:72px">Fark ≈ 7.000 TL</div>
+</div>
+
+<!-- 6 · Kapanış -->
+<div class="sc" id="s6">
+  <div class="a h1" data-in="0.1" data-an="up" style="left:84px;right:84px;top:240px;font-size:96px">Bu fark <span style="color:var(--pink)">7.000 TL</span>'ye değer mi?</div>
+  <div class="a lbl" data-in="2.56" data-an="up" style="left:84px;top:560px;font-size:48px">Sen hangisini kullanıyorsun?</div>
+  <div class="a st h2" data-in="2.9" data-an="left" style="--r:-2deg;left:84px;top:650px;background:var(--yel);padding:10px 36px;font-size:62px">A · iPhone 17</div>
+  <div class="a st h2" data-in="3.2" data-an="right" style="--r:2deg;left:200px;top:800px;background:var(--lil);padding:10px 36px;font-size:62px">B · 17 Pro Max</div>
+  <div class="a st h2" data-in="3.5" data-an="left" style="--r:-1deg;left:120px;top:950px;background:var(--blu);padding:10px 36px;font-size:62px">C · Başka bir model</div>
+  <div class="a st h2" data-in="4.08" data-an="stamp" data-pulse="1" style="--r:-3deg;left:150px;top:1140px;background:var(--pink);color:#fff;padding:10px 40px;font-size:60px">Yorumlara yaz + takip et!</div>
+</div>
+
+<div id="cap"></div>
+<script>
+const TL=window.TIMELINE; // {tempo,scenes:[{start,dur,lead,words:[{text,start,end}]}]}
+const SRC=['Veri: Counterpoint Research · 2026 Ç1–Ç2 küresel satışlar','Veri: Counterpoint Research · 2026 Ç1–Ç2 küresel satışlar',
+'Kaynak: Counterpoint 2026 Ç1–Ç2 · *IDC Ç2 2026 pazar toplamı (276,3 mn) ile tahmin','Kaynak: Apple, GSMArena teknik özellikler',
+'Kaynak: Apple Türkiye liste fiyatı · Turkcell Pasaj, Kasım 2026','Kaynak: Counterpoint · Apple TR · Akakçe en düşük fiyat 18.11.2026',
+'Kaynaklar: Counterpoint, IDC, Apple TR, Turkcell, Akakçe'];
+const N=TL.scenes.length,k=1/TL.tempo;
+document.getElementById('bar').innerHTML='<div><i></i></div>'.repeat(N);
+document.getElementById('dots').innerHTML='<i></i>'.repeat(100);
+const cl=x=>Math.max(0,Math.min(1,x));
+const backOut=p=>{const c=1.9;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const eOut=p=>1-Math.pow(1-p,3);
+const bounce=p=>{const n=7.5625,d=2.75;if(p<1/d)return n*p*p;if(p<2/d)return n*(p-=1.5/d)*p+.75;if(p<2.5/d)return n*(p-=2.25/d)*p+.9375;return n*(p-=2.625/d)*p+.984375};
+const els=[...document.querySelectorAll('[data-an]')].map(e=>({e,sc:+e.closest('.sc').id.slice(1),t:+e.dataset.in,o:e.dataset.out?+e.dataset.out:null,an:e.dataset.an,fl:+(e.dataset.float||0),pu:!!e.dataset.pulse}));
+const cnts=[...document.querySelectorAll('[data-count]')].map(e=>({e,sc:+e.closest('.sc').id.slice(1),v:+e.dataset.count,t:+e.dataset.in,d:+(e.dataset.dur||0.8)}));
+// ses efekti için olay zamanları
+window.EVENTS=els.filter(x=>x.an!=='up'||x.t>0).map(x=>({t:TL.scenes[x.sc].start+TL.scenes[x.sc].lead+x.t*k,kind:x.an}));
+const fmt=v=>Math.round(v).toLocaleString('tr-TR');
+window.render=function(T){
+  let si=0;while(si<N-1&&T>=TL.scenes[si+1].start)si++;
+  const S=TL.scenes[si],ts=T-S.start,tv=ts-S.lead; // tv: ses zamanı (hızlandırılmış)
+  document.querySelectorAll('#bar i').forEach((b,i)=>b.style.width=(i<si?100:i>si?0:cl(ts/S.dur)*100)+'%');
+  document.getElementById('src').textContent=SRC[si];
+  for(let i=0;i<N;i++){const s=document.getElementById('s'+i);
+    if(i!==si){s.style.opacity=0;continue}
+    const pin=eOut(cl(ts/0.3)),pout=si<N-1?cl((ts-(S.dur-0.22))/0.22):0;
+    s.style.opacity=pin*(1-pout);s.style.transform=`translateY(${(1-pin)*60-pout*60}px) scale(${0.96+0.04*pin})`;}
+  for(const x of els){if(x.sc!==si)continue;
+    const p=cl((tv-x.t*k)/0.45);let tr='';
+    if(x.o!=null&&tv>x.o*k){x.e.style.opacity=0;continue}
+    if(x.an==='pop')tr=`scale(${p<=0?0:backOut(p)})`;
+    else if(x.an==='up')tr=`translateY(${(1-eOut(p))*90}px)`;
+    else if(x.an==='left')tr=`translateX(${(1-backOut(p))*-700}px)`;
+    else if(x.an==='right')tr=`translateX(${(1-backOut(p))*700}px)`;
+    else if(x.an==='drop')tr=`translateY(${(1-bounce(p))*-500}px)`;
+    else if(x.an==='stamp'){const q=cl((tv-x.t*k)/0.3);tr=`scale(${2.2-1.2*eOut(q)}) rotate(${(1-q)*-14}deg)`;x.e.style.opacity=q;}
+    if(x.an!=='stamp')x.e.style.opacity=p>0?Math.min(1,p*3):0;
+    let fl='';if(x.fl&&p>=1)fl=` translateY(${Math.sin((tv+x.fl)*2.4)*14}px)`;
+    if(x.pu&&p>=1)fl+=` scale(${1+0.04*Math.sin(tv*7)})`;
+    x.e.style.transform=tr+fl+' rotate(var(--r,0deg))';}
+  for(const c of cnts){if(c.sc!==si)continue;const p=eOut(cl((tv-c.t*k)/c.d));c.e.textContent=fmt(c.v*p);}
+  if(si===2){const on=Math.floor(cl((tv-4.64*k)/0.9)*6+ (tv>=4.64*k?1:0));document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<Math.min(6,on)))}
+  document.getElementById('b1').style.transform=`translate(${Math.sin(T*.4)*30}px,${Math.cos(T*.3)*30}px)`;
+  document.getElementById('b2').style.transform=`translate(${Math.cos(T*.35)*30}px,${Math.sin(T*.45)*30}px)`;
+  document.getElementById('b3').style.transform=`translate(${Math.sin(T*.6)*20}px,${Math.cos(T*.5)*40}px)`;
+  // altyazı: 4 kelimelik parçalar, konuşulan kelime pembe
+  const W=S.words.filter(w=>!w.text.startsWith('['));let html='';
+  if(tv>=0){const chunks=[];let cur=[];W.forEach(w=>{cur.push(w);if(cur.length>=4||/[.!?,:]$/.test(w.text)&&cur.length>=2){chunks.push(cur);cur=[]}});if(cur.length)chunks.push(cur);
+    const ch=chunks.find(c=>tv<c[c.length-1].end*k+0.15)||null;
+    if(ch&&tv>=ch[0].start*k-0.05)html='<span>'+ch.map(w=>tv>=w.start*k&&tv<w.end*k+0.05?`<b>${w.text}</b>`:w.text).join(' ')+'</span>';}
+  document.getElementById('cap').innerHTML=html;
+};
+</script></body></html>
