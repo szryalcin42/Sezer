@@ -1,0 +1,172 @@
+{
+ "version": "1.0",
+ "topic": "Türk çayı nasıl demlenir?",
+ "research_date": "2026-12-03",
+ "landscape": {
+  "existing_content": [
+   {
+    "title": "Çay demlemenin püf noktaları",
+    "source": "Paşabahçe",
+    "url": "https://www.pasabahce.com/en-ba/ilham-kosesi/cay-demlemenin-puf-noktalari-iyi-cay-nasil-demlenir/",
+    "angle": "ipucu listesi",
+    "what_it_covers": "su, demlik, süre",
+    "what_it_misses": "kaynak gösterilen bilimsel dayanak"
+   },
+   {
+    "title": "İyi çay nasıl demlenir?",
+    "source": "Habertürk",
+    "url": "https://www.haberturk.com/htgastro/lezzetli-hatlar/iyi-cay-nasil-demlenir-3584707",
+    "angle": "haber/ipucu",
+    "what_it_covers": "geleneksel yöntem",
+    "what_it_misses": "görsel anlatım"
+   },
+   {
+    "title": "How to make Turkish tea",
+    "source": "Yummy Istanbul",
+    "url": "https://yummyistanbul.com/how-to-make-turkish-tea/",
+    "angle": "adım adım tarif",
+    "what_it_covers": "iki demlik, bardakta seyreltme",
+    "what_it_misses": "neden-sonuç"
+   }
+  ],
+  "saturated_angles": [
+   "Çay tarifi çekimi",
+   "'Çayı yanlış demliyormuşuz' başlıklı haberler"
+  ],
+  "underserved_gaps": [
+   "Demlemenin bilimini (süre, renk, acılık) kaynak göstererek anlatan kısa animasyon"
+  ]
+ },
+ "data_points": [
+  {
+   "claim": "Geleneksel Türk demlemesinde ideal süre 15 dakika; 30 dakikayı geçmemeli. Süre uzadıkça demin parlaklığı düşer.",
+   "source_url": "https://www.worldteanews.com/origins/cay-method-first-its-kind-study-evaluates-traditional-turkish-tea-infusion",
+   "source_name": "Polat ve ark. (Atatürk Çay ve Bahçe Kültürleri Araştırma Enst.), World Tea News üzerinden",
+   "credibility": "secondary_source",
+   "surprise_factor": "notable",
+   "usable_as": "4. ve dikkat sahneleri"
+  },
+  {
+   "claim": "Siyah çayda demleme süresi uzadıkça polifenol/fenolik madde çıkışı artar (acılık ve burukluk kaynağı).",
+   "source_url": "https://nutritionj.biomedcentral.com/articles/10.1186/s12937-015-0060-x",
+   "source_name": "Fernando & Soysa 2015, Nutrition Journal",
+   "credibility": "primary_source",
+   "surprise_factor": "expected",
+   "usable_as": "dikkat sahnesi"
+  },
+  {
+   "claim": "Bir siyah çay denemesinde toplam fenolikler 0,5 ile 10 dakika arasında yaklaşık iki katına çıktı.",
+   "source_url": "https://link.springer.com/content/pdf/10.1007/s002170050406.pdf",
+   "source_name": "Eur Food Res Technol 1999",
+   "credibility": "primary_source",
+   "surprise_factor": "surprising"
+  },
+  {
+   "claim": "Çaydanlıkta alttaki kaynar su, üstteki demi uzun demleme boyunca sıcak tutar; dem bardakta sıcak suyla seyreltilir.",
+   "source_url": "https://www.tastingtable.com/1250384/turkish-double-tea-pot/",
+   "source_name": "Tasting Table",
+   "credibility": "secondary_source",
+   "surprise_factor": "expected"
+  },
+  {
+   "claim": "Kireçsiz içme suyu önerilir; kaynar suyun acılaştırabileceği, ideal sıcaklığın türüne göre ~85–95 °C olduğu belirtilir.",
+   "source_url": "https://www.pasabahce.com/en-ba/ilham-kosesi/cay-demlemenin-puf-noktalari-iyi-cay-nasil-demlenir/",
+   "source_name": "Paşabahçe / Habertürk",
+   "credibility": "anecdotal",
+   "surprise_factor": "expected"
+  }
+ ],
+ "audience_insights": {
+  "common_questions": [
+   "Çay kaç dakika demlenmeli?",
+   "Çay neden acı olur?",
+   "Tavşan kanı nasıl tutturulur?"
+  ],
+  "misconceptions": [
+   {
+    "myth": "Ne kadar çok demlenirse o kadar iyi",
+    "reality": "15 dk sonrası parlaklık düşer, 30 dk aşılmamalı; acı maddeler artar",
+    "source": "https://www.worldteanews.com/origins/cay-method-first-its-kind-study-evaluates-traditional-turkish-tea-infusion"
+   }
+  ],
+  "knowledge_level": "general",
+  "pain_points": [
+   "Acı çay",
+   "Bulanık/koyu dem"
+  ]
+ },
+ "angles_discovered": [
+  {
+   "name": "Bir çay yaprağının yolculuğu",
+   "hook": "Tavşan kanı çay nasıl demlenir?",
+   "type": "narrative",
+   "why_now": "Kahve reel'inin 'kabarcığın yolculuğu' kurgusunun kardeşi; seri hissi",
+   "grounded_in": [
+    "https://www.worldteanews.com/origins/cay-method-first-its-kind-study-evaluates-traditional-turkish-tea-infusion"
+   ]
+  },
+  {
+   "name": "15 dakika kuralı",
+   "hook": "Çayın sihirli sayısı: 15",
+   "type": "data_driven",
+   "why_now": "araştırma bulgusu net"
+  },
+  {
+   "name": "Acı çay mitleri",
+   "hook": "Çayınız neden acı?",
+   "type": "contrarian",
+   "why_now": "yaygın şikâyet"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.worldteanews.com/origins/cay-method-first-its-kind-study-evaluates-traditional-turkish-tea-infusion",
+   "title": "World Tea News — Polat, Kalcıoğlu & Müezzinoğlu (Atatürk Çay ve Bahçe Kültürleri Araştırma Enstitüsü): geleneksel Türk demleme çalışması",
+   "used_for": "data_points",
+   "reliability": "secondary"
+  },
+  {
+   "url": "https://nutritionj.biomedcentral.com/articles/10.1186/s12937-015-0060-x",
+   "title": "Fernando & Soysa (2015), Nutrition Journal — siyah çay demlenirken fitokimyasal salınım kinetiği",
+   "used_for": "data_points",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://link.springer.com/content/pdf/10.1007/s002170050406.pdf",
+   "title": "Eur Food Res Technol (1999) — siyah çayda demleme süresi ile fenolik çıkışı",
+   "used_for": "data_points",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://dergipark.org.tr/en/download/article-file/3147556",
+   "title": "Ankara Üniv. Eczacılık Fak. Dergisi (2023) — Türk usulü demlemede renk/parlaklık ve florür (DergiPark)",
+   "used_for": "data_points",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://www.pasabahce.com/en-ba/ilham-kosesi/cay-demlemenin-puf-noktalari-iyi-cay-nasil-demlenir/",
+   "title": "Paşabahçe — Çay demlemenin püf noktaları",
+   "used_for": "data_points",
+   "reliability": "anecdotal"
+  },
+  {
+   "url": "https://yummyistanbul.com/how-to-make-turkish-tea/",
+   "title": "Yummy Istanbul — iki demlikli çay, adım adım",
+   "used_for": "data_points",
+   "reliability": "secondary"
+  },
+  {
+   "url": "https://www.tastingtable.com/1250384/turkish-double-tea-pot/",
+   "title": "Tasting Table — Türk çaydanlığının iki katlı yapısı",
+   "used_for": "data_points",
+   "reliability": "secondary"
+  },
+  {
+   "url": "https://www.haberturk.com/htgastro/lezzetli-hatlar/iyi-cay-nasil-demlenir-3584707",
+   "title": "Habertürk — İyi çay nasıl demlenir?",
+   "used_for": "data_points",
+   "reliability": "anecdotal"
+  }
+ ],
+ "research_summary": "15 dakika/30 dakika rakamı Polat ve ark. çalışmasından (World Tea News haberi üzerinden; birincil makale doğrulanamadı). Süre–polifenol ilişkisi hakemli çalışmalarla destekli. Sıcaklık ve kireçsiz su tavsiyeleri popüler kaynaklardan."
+}

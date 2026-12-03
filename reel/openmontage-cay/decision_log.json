@@ -1,0 +1,170 @@
+{
+ "version": "1.0",
+ "project_id": "cay-nasil-demlenir",
+ "decisions": [
+  {
+   "decision_id": "d1",
+   "stage": "proposal",
+   "category": "approval_policy",
+   "subject": "Remaining gates",
+   "selected": "pre_authorized",
+   "reason": "Kullanıcı 'aynı şekilde yap' dedi; önceki projede kalan onaylar atlanmıştı",
+   "options_considered": [
+    {
+     "option_id": "pre_authorized",
+     "label": "Önceki proje gibi uçtan uca",
+     "score": 1.0,
+     "reason": "kullanıcı isteği"
+    },
+    {
+     "option_id": "per_gate",
+     "label": "Her kapıda onay",
+     "score": 0.3,
+     "reason": "varsayılan",
+     "rejected_because": "kullanıcı aynı yolu istedi"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d2",
+   "stage": "proposal",
+   "category": "concept_selection",
+   "subject": "Concept",
+   "selected": "A",
+   "reason": "Kahve reel'inin 'yolculuk' kurgusuyla seri",
+   "options_considered": [
+    {
+     "option_id": "A",
+     "label": "Çay yaprağının yolculuğu",
+     "score": 1.0,
+     "reason": "seri"
+    },
+    {
+     "option_id": "B",
+     "label": "15 dakika kuralı",
+     "score": 0.6,
+     "reason": "veri",
+     "rejected_because": "A seriyle uyumlu"
+    },
+    {
+     "option_id": "C",
+     "label": "Acı çay mitleri",
+     "score": 0.5,
+     "reason": "mit",
+     "rejected_because": "A seriyle uyumlu"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d3",
+   "stage": "proposal",
+   "category": "render_runtime_selection",
+   "subject": "Render runtime",
+   "selected": "hyperframes",
+   "reason": "Kahve reel'iyle aynı runtime (kullanıcı 'aynı şekilde')",
+   "options_considered": [
+    {
+     "option_id": "hyperframes",
+     "label": "HyperFrames",
+     "score": 1.0,
+     "reason": "organik hareket, aynı dil"
+    },
+    {
+     "option_id": "remotion",
+     "label": "Remotion",
+     "score": 0.6,
+     "reason": "kart/grafik",
+     "rejected_because": "kullanıcı aynı yolu istedi"
+    },
+    {
+     "option_id": "ffmpeg",
+     "label": "FFmpeg",
+     "score": 0.1,
+     "reason": "kesme",
+     "rejected_because": "hareket odaklı brief için yetersiz"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d4",
+   "stage": "proposal",
+   "category": "composition_mode",
+   "subject": "Composition authoring mode",
+   "selected": "atelier",
+   "reason": "Sıfırdan görsel dil",
+   "options_considered": [
+    {
+     "option_id": "atelier",
+     "label": "Atelier",
+     "score": 1.0,
+     "reason": "özgün"
+    },
+    {
+     "option_id": "templated",
+     "label": "Templated",
+     "score": 0.4,
+     "reason": "hızlı",
+     "rejected_because": "aynı görünüm riski"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d5",
+   "stage": "proposal",
+   "category": "voice_selection",
+   "subject": "Narration TTS provider",
+   "selected": "elevenlabs:jXQQtt6VqErg2FxVySNR",
+   "reason": "Mevcut kayıt yok; ElevenLabs Türkçe anlatıcı, eleven_multilingual_v2, tek kayıt",
+   "options_considered": [
+    {
+     "option_id": "elevenlabs",
+     "label": "ElevenLabs Oguz Delioğlu",
+     "score": 1.0,
+     "reason": "doğal Türkçe"
+    },
+    {
+     "option_id": "piper_tr",
+     "label": "Piper",
+     "score": 0.4,
+     "reason": "ücretsiz",
+     "rejected_because": "kalite ve tutarlılık"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d6",
+   "stage": "proposal",
+   "category": "music_source",
+   "subject": "Background music",
+   "selected": "elevenlabs_music_v2_5",
+   "reason": "Pixabay otomatik isteklere kapalı; kahve reel'iyle aynı yol",
+   "options_considered": [
+    {
+     "option_id": "elevenlabs_music_v2_5",
+     "label": "ElevenLabs Music",
+     "score": 1.0,
+     "reason": "aynı yol"
+    },
+    {
+     "option_id": "pixabay_music",
+     "label": "Pixabay",
+     "score": 0.0,
+     "reason": "ücretsiz",
+     "rejected_because": "403 bot koruması"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  }
+ ]
+}

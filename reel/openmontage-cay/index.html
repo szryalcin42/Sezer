@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="tr" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Çay nasıl demlenir? — Bir çay yaprağının yolculuğu</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:block;src:url(fonts/fraunces-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:block;src:url(fonts/fraunces-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:700;font-display:block;src:url(fonts/fraunces-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:700;font-display:block;src:url(fonts/fraunces-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:900;font-display:block;src:url(fonts/fraunces-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:900;font-display:block;src:url(fonts/fraunces-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:600;font-display:block;src:url(fonts/fraunces-latin-600-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:600;font-display:block;src:url(fonts/fraunces-latin-ext-600-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:block;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:block;src:url(fonts/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:block;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:block;src:url(fonts/inter-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:block;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:block;src:url(fonts/inter-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+
+:root{--ink:#0d1222;--ink2:#1b2136;--cream:#f4ead8;--amber:#f0b04a;--tea:#c23a22;--red:#e0442e;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--sans);color:var(--cream)}
+.full{position:absolute;inset:0;width:1080px;height:1920px}
+#bg .base{position:absolute;inset:0;background:radial-gradient(ellipse 900px 1150px at 50% 62%,#2a2234 0%,#161b2e 50%,#090c17 100%)}
+#bg .glow{position:absolute;left:140px;top:760px;width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(194,58,34,.26) 0%,rgba(194,58,34,0) 65%)}
+.wisp{position:absolute;width:40px;height:160px;border-left:4px solid rgba(244,234,216,.10);border-radius:50%}
+.scene{position:absolute;inset:0;width:1080px;height:1920px}
+.layer{position:absolute;inset:0}
+.head{position:absolute;left:130px;right:192px;top:300px}
+.badge{display:inline-block;font:700 34px/1 var(--sans);letter-spacing:.12em;color:var(--ink);background:var(--amber);padding:14px 26px;border-radius:40px}
+.badge.warn{background:var(--red);color:#fff}
+.title{margin-top:28px;font:900 92px/1.02 var(--serif);letter-spacing:-.02em;color:var(--cream)}
+.title em{font-style:italic;font-weight:600;color:var(--amber)}
+.title.big{font-size:100px;text-align:center;margin-top:0}
+.label{position:absolute;font:500 40px/1.3 var(--sans);color:rgba(244,234,216,.85)}
+.label b{color:var(--amber);font-weight:700}
+/* hook */
+.hook{position:absolute;left:120px;right:192px;top:330px;text-align:center}
+.hook-l1{font:600 italic 150px/1 var(--serif);color:#e2563b}
+.hook-l2{font:700 104px/1.05 var(--serif);color:var(--cream);margin-top:14px}
+.hook-l3{font:900 132px/1 var(--serif);color:var(--cream);margin-top:4px}
+.cay-wrap{position:absolute;left:240px;top:1060px;width:600px;height:660px}
+/* hero leaf */
+#hero{position:absolute;left:480px;top:930px;width:120px;height:60px}
+#hero .dry,#hero .wet{position:absolute;inset:0}
+/* water pot */
+.pot{position:absolute;left:290px;top:1080px;width:500px;height:520px;border-radius:60px 60px 140px 140px;border:10px solid #c9ced8;overflow:hidden;background:rgba(255,255,255,.03)}
+.water{position:absolute;left:0;right:0;bottom:0;height:400px;background:linear-gradient(#5f86b7,#2f4f7a);opacity:.75;transform-origin:50% 100%}
+.boil{position:absolute;border-radius:50%;border:3px solid rgba(235,245,255,.85);background:rgba(255,255,255,.08)}
+.flake{position:absolute;width:16px;height:12px;background:#bfc3c8;border-radius:3px}
+/* demlik */
+.demlik{position:absolute;left:340px;top:1100px;width:400px;height:300px;border-radius:40px 40px 120px 120px;border:10px solid #c9ced8;overflow:hidden}
+.demlik.big{left:290px;top:1050px;width:500px;height:400px}
+.mini{position:absolute;width:30px;height:12px;border-radius:50%;background:#2d3a1c;border:2px solid #57663a}
+.steam{position:absolute;top:1380px}
+.tea{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(#d0452a,#7a1f12);transform-origin:50% 100%}
+.stream{position:absolute;left:520px;top:700px;width:40px;height:420px;border-radius:20px;background:linear-gradient(rgba(170,200,240,.2),rgba(170,200,240,.85));transform-origin:50% 0}
+.flames{position:absolute;left:330px;top:1500px;width:420px;display:flex;justify-content:space-between}
+.flame{display:block;width:70px;height:90px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(0deg,#bfe6ff 0%,#3f8cff 45%,rgba(40,90,255,.15) 100%);transform-origin:50% 100%}
+/* dial */
+.dial{position:absolute;left:310px;top:600px;width:440px;height:440px}
+.dial-face{position:absolute;inset:0;border-radius:50%;border:8px solid rgba(244,234,216,.25);background:rgba(13,18,34,.6)}
+.tick{position:absolute;left:216px;top:210px;width:8px;height:20px;border-radius:4px;background:rgba(244,234,216,.18)}
+.tick.on{background:var(--amber)}
+.hand{position:absolute;left:214px;top:28px;width:12px;height:84px;border-radius:6px;background:var(--amber);transform-origin:50% 192px}
+.dial-hub{display:none}
+.count{position:absolute;left:0;right:0;top:140px;text-align:center;font:900 120px/1 var(--serif);color:var(--cream)}
+.count small{display:block;font:500 36px/1.2 var(--sans);color:rgba(244,234,216,.7)}
+.srcnote{position:absolute;left:130px;right:192px;top:1060px;text-align:center;font:500 28px/1.35 var(--sans);color:rgba(244,234,216,.7)}
+/* overbrew */
+.darkwash{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,rgba(80,20,10,.55),rgba(30,8,4,.3) 60%,rgba(0,0,0,0) 100%)}
+.strip{position:absolute;left:130px;top:580px;width:760px;height:110px;display:flex;border-radius:18px;overflow:visible}
+.sw{display:block;flex:1;height:110px}
+.sw:first-child{border-radius:18px 0 0 18px}.sw:last-child{border-radius:0 18px 18px 0}
+.mark{position:absolute;left:0;top:-20px;width:8px;height:150px;background:#fff;border-radius:4px}
+.mark span,.limit span{position:absolute;top:156px;left:-40px;width:90px;text-align:center;font:700 30px/1 var(--sans);color:#fff}
+.okline{position:absolute;left:300px;top:-20px;width:8px;height:150px;background:var(--amber);border-radius:4px}
+.okline span{position:absolute;top:156px;left:-40px;width:90px;text-align:center;font:700 30px/1 var(--sans);color:var(--amber)}
+.limit{position:absolute;left:608px;top:-20px;width:8px;height:150px;background:var(--red);border-radius:4px}
+.limit span{color:var(--red)}
+.ind{position:absolute;left:130px;width:760px;height:60px;display:flex;align-items:center;gap:20px}
+.ind .lab{width:190px;font:700 34px/1 var(--sans)}
+.ind .bar{position:relative;width:300px;height:22px;border-radius:11px;background:rgba(244,234,216,.15);overflow:hidden}
+.ind .fill{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--amber);transform-origin:0 50%;display:block}
+.ind .fill.red{background:var(--red)}
+.ind .arw{font:500 32px/1 var(--sans);color:rgba(244,234,216,.8)}
+.stamp{position:absolute;left:290px;top:1080px;padding:18px 34px;font:900 64px/1 var(--serif);color:#fff;border:8px solid var(--red);border-radius:20px;background:rgba(120,20,10,.6);transform:rotate(-6deg)}
+/* glass */
+.glass-wrap{position:absolute;left:380px;top:860px;width:320px;height:520px}
+.glass-wrap.end{left:380px;top:1270px}
+.scale6{position:absolute;left:130px;right:192px;top:1150px;display:flex;gap:14px}
+.chip{flex:1;height:70px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:700 28px/1 var(--sans);color:#fff;opacity:.85}
+.chip.ok{outline:5px solid #fff;opacity:1}
+/* outro */
+.tips{position:absolute;left:150px;right:220px;top:600px;display:flex;flex-direction:column;gap:22px}
+.tip{display:flex;align-items:center;gap:26px;font:700 52px/1 var(--sans);color:var(--cream);background:rgba(244,234,216,.08);border:2px solid rgba(240,176,74,.5);border-radius:22px;padding:22px 30px}
+.tip .num{width:66px;height:66px;border-radius:50%;background:var(--amber);color:var(--ink);display:flex;align-items:center;justify-content:center;font:900 40px/1 var(--serif)}
+.afiyet{position:absolute;left:120px;right:192px;top:1030px;text-align:center;font:600 italic 96px/1 var(--serif);color:#e2563b}
+/* sources */
+.srcs{position:absolute;left:130px;right:192px;top:540px;list-style:none;display:flex;flex-direction:column;gap:22px;counter-reset:s}
+.srcs li{counter-increment:s;position:relative;padding-left:58px;font:500 31px/1.3 var(--sans);color:rgba(244,234,216,.9)}
+.srcs li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--amber);color:var(--ink);font:900 26px/42px var(--serif);text-align:center}
+.cta{position:absolute;left:120px;right:192px;top:1180px;text-align:center;font:500 36px/1 var(--sans);color:rgba(244,234,216,.7);letter-spacing:.04em}
+/* captions */
+#caps{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.cap{position:absolute;left:130px;right:200px;bottom:690px;text-align:center;opacity:0}
+.cap span{display:inline-block;font:700 46px/1.25 var(--sans);color:#fff;background:rgba(8,10,20,.74);padding:12px 26px;border-radius:18px}
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="54.21" data-width="1080" data-height="1920" data-fps="30">
+<div id="bg" class="clip full" data-start="0" data-duration="54.21" data-track-index="0"><div class="base"></div><div id="glow" class="glow"></div><i id="amb0" class="wisp" style="left:63.1px;top:1975.5px"></i><i id="amb1" class="wisp" style="left:67.0px;top:1764.1px"></i><i id="amb2" class="wisp" style="left:301.1px;top:1683.3px"></i><i id="amb3" class="wisp" style="left:819.1px;top:1664.8px"></i><i id="amb4" class="wisp" style="left:892.6px;top:1903.0px"></i><i id="amb5" class="wisp" style="left:557.6px;top:1677.8px"></i><i id="amb6" class="wisp" style="left:299.2px;top:1846.3px"></i><i id="amb7" class="wisp" style="left:1028.0px;top:1977.5px"></i><i id="amb8" class="wisp" style="left:236.7px;top:1602.2px"></i><i id="amb9" class="wisp" style="left:519.5px;top:1826.5px"></i></div>
+<section id="sc0" class="clip scene" data-start="0.0" data-duration="4.83" data-track-index="2">
+<div class="hook">
+  <div id="h0a" class="hook-l1">Tavşan kanı</div>
+  <div id="h0b" class="hook-l2">çay nasıl</div>
+  <div id="h0c" class="hook-l3">demlenir?</div>
+</div><div id="cay0" class="cay-wrap"><svg class="caydanlik" viewBox="-300 -330 600 660" width="600" height="660">
+  <defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#7c8596"/><stop offset=".45" stop-color="#e5e9f0"/><stop offset=".6" stop-color="#ffffff"/><stop offset="1" stop-color="#6b7383"/></linearGradient></defs>
+  <path d="M-110,-180 C-130,-120 -150,-60 -140,-20 L140,-20 C150,-60 130,-120 110,-180 Z" fill="url(#st)"/>
+  <ellipse cx="0" cy="-185" rx="95" ry="18" fill="#c9ced8"/><circle cx="0" cy="-212" r="14" fill="#c9ced8"/>
+  <path d="M-210,0 C-240,80 -250,180 -220,260 C-200,300 200,300 220,260 C250,180 240,80 210,0 Z" fill="url(#st)"/>
+  <path d="M215,60 C290,40 300,0 280,-40" stroke="#aab1bf" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <path d="M-220,80 C-290,90 -300,150 -270,180" stroke="#aab1bf" stroke-width="18" fill="none" stroke-linecap="round"/>
+</svg></div>
+</section>
+<section id="sc1" class="clip scene" data-start="4.83" data-duration="5.35" data-track-index="2">
+<div class="head"><div id="b1" class="badge ">1 / 5</div><h2 id="t1" class="title">Taze, <em>kireçsiz</em> su</h2></div>
+<div class="pot"><div id="water1" class="water"></div></div>
+<div class="layer"><i id="fk0" class="flake" style="left:397.8px;top:1296.7px"></i><i id="fk1" class="flake" style="left:354.9px;top:1350.5px"></i><i id="fk2" class="flake" style="left:630.5px;top:1321.9px"></i><i id="fk3" class="flake" style="left:672.7px;top:1244.1px"></i><i id="fk4" class="flake" style="left:604.2px;top:1328.3px"></i><i id="fk5" class="flake" style="left:560.4px;top:1286.9px"></i><i id="fk6" class="flake" style="left:659.2px;top:1433.4px"></i><i id="fk7" class="flake" style="left:520.2px;top:1349.2px"></i><i id="fk8" class="flake" style="left:363.1px;top:1360.4px"></i><i id="fk9" class="flake" style="left:585.9px;top:1447.9px"></i><i id="bo0" class="boil" style="left:459.5px;top:1375.6px;width:27px;height:27px"></i><i id="bo1" class="boil" style="left:359.0px;top:1441.1px;width:21px;height:21px"></i><i id="bo2" class="boil" style="left:353.2px;top:1436.3px;width:14px;height:14px"></i><i id="bo3" class="boil" style="left:503.5px;top:1361.9px;width:15px;height:15px"></i><i id="bo4" class="boil" style="left:499.8px;top:1490.6px;width:16px;height:16px"></i><i id="bo5" class="boil" style="left:419.3px;top:1456.7px;width:33px;height:33px"></i><i id="bo6" class="boil" style="left:560.8px;top:1417.4px;width:33px;height:33px"></i><i id="bo7" class="boil" style="left:348.6px;top:1495.9px;width:19px;height:19px"></i><i id="bo8" class="boil" style="left:387.7px;top:1370.0px;width:20px;height:20px"></i><i id="bo9" class="boil" style="left:656.5px;top:1380.7px;width:25px;height:25px"></i><i id="bo10" class="boil" style="left:585.6px;top:1413.3px;width:25px;height:25px"></i><i id="bo11" class="boil" style="left:355.1px;top:1360.1px;width:18px;height:18px"></i><i id="bo12" class="boil" style="left:602.2px;top:1422.7px;width:20px;height:20px"></i><i id="bo13" class="boil" style="left:564.2px;top:1427.0px;width:20px;height:20px"></i><i id="bo14" class="boil" style="left:647.8px;top:1468.8px;width:18px;height:18px"></i><i id="bo15" class="boil" style="left:559.8px;top:1439.3px;width:31px;height:31px"></i><i id="bo16" class="boil" style="left:621.8px;top:1398.9px;width:33px;height:33px"></i><i id="bo17" class="boil" style="left:377.2px;top:1421.1px;width:29px;height:29px"></i></div>
+<div id="nolime" class="label" style="left:130px;top:700px">kireç <b>yok</b> · taze su <b>var</b></div>
+<div id="l1" class="label" style="left:130px;top:780px">alttaki çaydanlıkta <b>kaynat</b></div>
+</section>
+<section id="sc2" class="clip scene" data-start="10.18" data-duration="5.72" data-track-index="2">
+<div class="head"><div id="b2" class="badge ">2 / 5</div><h2 id="t2" class="title">Kuru çayı <em>ısıt</em></h2></div>
+<div class="demlik"></div>
+<div class="layer"><svg id="sm0" class="steam" style="left:250px" viewBox="0 0 60 300" width="60" height="300"><path d="M30,300 C0,250 60,200 30,150 C0,100 60,50 30,0" stroke="rgba(244,234,216,.45)" stroke-width="7" fill="none" stroke-linecap="round"/></svg><svg id="sm1" class="steam" style="left:390px" viewBox="0 0 60 300" width="60" height="300"><path d="M30,300 C0,250 60,200 30,150 C0,100 60,50 30,0" stroke="rgba(244,234,216,.45)" stroke-width="7" fill="none" stroke-linecap="round"/></svg><svg id="sm2" class="steam" style="left:530px" viewBox="0 0 60 300" width="60" height="300"><path d="M30,300 C0,250 60,200 30,150 C0,100 60,50 30,0" stroke="rgba(244,234,216,.45)" stroke-width="7" fill="none" stroke-linecap="round"/></svg><svg id="sm3" class="steam" style="left:670px" viewBox="0 0 60 300" width="60" height="300"><path d="M30,300 C0,250 60,200 30,150 C0,100 60,50 30,0" stroke="rgba(244,234,216,.45)" stroke-width="7" fill="none" stroke-linecap="round"/></svg><svg id="sm4" class="steam" style="left:810px" viewBox="0 0 60 300" width="60" height="300"><path d="M30,300 C0,250 60,200 30,150 C0,100 60,50 30,0" stroke="rgba(244,234,216,.45)" stroke-width="7" fill="none" stroke-linecap="round"/></svg><i id="lf0" class="mini" style="left:630.1px;top:1265.6px;transform:rotate(69deg)"></i><i id="lf1" class="mini" style="left:587.2px;top:1242.0px;transform:rotate(83deg)"></i><i id="lf2" class="mini" style="left:447.1px;top:1250.5px;transform:rotate(10deg)"></i><i id="lf3" class="mini" style="left:615.1px;top:1251.6px;transform:rotate(44deg)"></i><i id="lf4" class="mini" style="left:509.5px;top:1318.4px;transform:rotate(14deg)"></i><i id="lf5" class="mini" style="left:525.8px;top:1289.4px;transform:rotate(159deg)"></i><i id="lf6" class="mini" style="left:629.4px;top:1317.8px;transform:rotate(50deg)"></i><i id="lf7" class="mini" style="left:516.3px;top:1272.3px;transform:rotate(159deg)"></i><i id="lf8" class="mini" style="left:668.2px;top:1253.6px;transform:rotate(31deg)"></i><i id="lf9" class="mini" style="left:464.9px;top:1261.0px;transform:rotate(87deg)"></i><i id="lf10" class="mini" style="left:565.0px;top:1263.6px;transform:rotate(0deg)"></i><i id="lf11" class="mini" style="left:517.3px;top:1273.2px;transform:rotate(101deg)"></i><i id="lf12" class="mini" style="left:666.9px;top:1302.1px;transform:rotate(92deg)"></i><i id="lf13" class="mini" style="left:572.9px;top:1300.9px;transform:rotate(9deg)"></i><i id="lf14" class="mini" style="left:651.9px;top:1310.2px;transform:rotate(157deg)"></i><i id="lf15" class="mini" style="left:623.4px;top:1275.3px;transform:rotate(71deg)"></i><i id="lf16" class="mini" style="left:429.0px;top:1297.1px;transform:rotate(11deg)"></i><i id="lf17" class="mini" style="left:418.9px;top:1258.8px;transform:rotate(29deg)"></i><i id="lf18" class="mini" style="left:495.2px;top:1244.7px;transform:rotate(0deg)"></i><i id="lf19" class="mini" style="left:442.4px;top:1249.1px;transform:rotate(65deg)"></i><i id="lf20" class="mini" style="left:407.1px;top:1318.7px;transform:rotate(110deg)"></i><i id="lf21" class="mini" style="left:441.6px;top:1262.7px;transform:rotate(62deg)"></i><i id="lf22" class="mini" style="left:502.0px;top:1251.1px;transform:rotate(152deg)"></i><i id="lf23" class="mini" style="left:678.1px;top:1281.9px;transform:rotate(87deg)"></i><i id="lf24" class="mini" style="left:424.0px;top:1249.2px;transform:rotate(61deg)"></i><i id="lf25" class="mini" style="left:474.1px;top:1314.6px;transform:rotate(29deg)"></i></div>
+<div id="l2" class="label" style="left:130px;top:700px">buhar = <b>hafif ısı</b>,<br>yapraklar uyanır</div>
+</section>
+<section id="sc3" class="clip scene" data-start="15.9" data-duration="6.92" data-track-index="2">
+<div class="head"><div id="b3" class="badge ">3 / 5</div><h2 id="t3" class="title">Dök, <em>ocağı kıs</em></h2></div>
+<div class="demlik big"><div id="tea3" class="tea"></div></div>
+<div id="stream" class="stream"></div>
+<div class="flames"><i id="fl0" class="flame"></i><i id="fl1" class="flame"></i><i id="fl2" class="flame"></i><i id="fl3" class="flame"></i></div>
+<div id="l3a" class="label" style="left:130px;top:690px">alev <b>büyük → küçük</b></div>
+<div id="l3b" class="label" style="left:130px;top:760px">çay kaynamaz,<br><b>buharla demlenir</b></div>
+</section>
+<section id="sc4" class="clip scene" data-start="22.82" data-duration="6.11" data-track-index="2">
+<div class="head"><div id="b4" class="badge ">4 / 5</div><h2 id="t4" class="title">Sabır: <em>15 dakika</em></h2></div>
+<div class="dial"><div class="dial-face"></div><i id="tk0" class="tick" style="transform:rotate(0deg) translateY(-196px)"></i><i id="tk1" class="tick" style="transform:rotate(6deg) translateY(-196px)"></i><i id="tk2" class="tick" style="transform:rotate(12deg) translateY(-196px)"></i><i id="tk3" class="tick" style="transform:rotate(18deg) translateY(-196px)"></i><i id="tk4" class="tick" style="transform:rotate(24deg) translateY(-196px)"></i><i id="tk5" class="tick" style="transform:rotate(30deg) translateY(-196px)"></i><i id="tk6" class="tick" style="transform:rotate(36deg) translateY(-196px)"></i><i id="tk7" class="tick" style="transform:rotate(42deg) translateY(-196px)"></i><i id="tk8" class="tick" style="transform:rotate(48deg) translateY(-196px)"></i><i id="tk9" class="tick" style="transform:rotate(54deg) translateY(-196px)"></i><i id="tk10" class="tick" style="transform:rotate(60deg) translateY(-196px)"></i><i id="tk11" class="tick" style="transform:rotate(66deg) translateY(-196px)"></i><i id="tk12" class="tick" style="transform:rotate(72deg) translateY(-196px)"></i><i id="tk13" class="tick" style="transform:rotate(78deg) translateY(-196px)"></i><i id="tk14" class="tick" style="transform:rotate(84deg) translateY(-196px)"></i><i id="tk15" class="tick" style="transform:rotate(90deg) translateY(-196px)"></i><i id="tk16" class="tick" style="transform:rotate(96deg) translateY(-196px)"></i><i id="tk17" class="tick" style="transform:rotate(102deg) translateY(-196px)"></i><i id="tk18" class="tick" style="transform:rotate(108deg) translateY(-196px)"></i><i id="tk19" class="tick" style="transform:rotate(114deg) translateY(-196px)"></i><i id="tk20" class="tick" style="transform:rotate(120deg) translateY(-196px)"></i><i id="tk21" class="tick" style="transform:rotate(126deg) translateY(-196px)"></i><i id="tk22" class="tick" style="transform:rotate(132deg) translateY(-196px)"></i><i id="tk23" class="tick" style="transform:rotate(138deg) translateY(-196px)"></i><i id="tk24" class="tick" style="transform:rotate(144deg) translateY(-196px)"></i><i id="tk25" class="tick" style="transform:rotate(150deg) translateY(-196px)"></i><i id="tk26" class="tick" style="transform:rotate(156deg) translateY(-196px)"></i><i id="tk27" class="tick" style="transform:rotate(162deg) translateY(-196px)"></i><i id="tk28" class="tick" style="transform:rotate(168deg) translateY(-196px)"></i><i id="tk29" class="tick" style="transform:rotate(174deg) translateY(-196px)"></i><i id="tk30" class="tick" style="transform:rotate(180deg) translateY(-196px)"></i><i id="tk31" class="tick" style="transform:rotate(186deg) translateY(-196px)"></i><i id="tk32" class="tick" style="transform:rotate(192deg) translateY(-196px)"></i><i id="tk33" class="tick" style="transform:rotate(198deg) translateY(-196px)"></i><i id="tk34" class="tick" style="transform:rotate(204deg) translateY(-196px)"></i><i id="tk35" class="tick" style="transform:rotate(210deg) translateY(-196px)"></i><i id="tk36" class="tick" style="transform:rotate(216deg) translateY(-196px)"></i><i id="tk37" class="tick" style="transform:rotate(222deg) translateY(-196px)"></i><i id="tk38" class="tick" style="transform:rotate(228deg) translateY(-196px)"></i><i id="tk39" class="tick" style="transform:rotate(234deg) translateY(-196px)"></i><i id="tk40" class="tick" style="transform:rotate(240deg) translateY(-196px)"></i><i id="tk41" class="tick" style="transform:rotate(246deg) translateY(-196px)"></i><i id="tk42" class="tick" style="transform:rotate(252deg) translateY(-196px)"></i><i id="tk43" class="tick" style="transform:rotate(258deg) translateY(-196px)"></i><i id="tk44" class="tick" style="transform:rotate(264deg) translateY(-196px)"></i><i id="tk45" class="tick" style="transform:rotate(270deg) translateY(-196px)"></i><i id="tk46" class="tick" style="transform:rotate(276deg) translateY(-196px)"></i><i id="tk47" class="tick" style="transform:rotate(282deg) translateY(-196px)"></i><i id="tk48" class="tick" style="transform:rotate(288deg) translateY(-196px)"></i><i id="tk49" class="tick" style="transform:rotate(294deg) translateY(-196px)"></i><i id="tk50" class="tick" style="transform:rotate(300deg) translateY(-196px)"></i><i id="tk51" class="tick" style="transform:rotate(306deg) translateY(-196px)"></i><i id="tk52" class="tick" style="transform:rotate(312deg) translateY(-196px)"></i><i id="tk53" class="tick" style="transform:rotate(318deg) translateY(-196px)"></i><i id="tk54" class="tick" style="transform:rotate(324deg) translateY(-196px)"></i><i id="tk55" class="tick" style="transform:rotate(330deg) translateY(-196px)"></i><i id="tk56" class="tick" style="transform:rotate(336deg) translateY(-196px)"></i><i id="tk57" class="tick" style="transform:rotate(342deg) translateY(-196px)"></i><i id="tk58" class="tick" style="transform:rotate(348deg) translateY(-196px)"></i><i id="tk59" class="tick" style="transform:rotate(354deg) translateY(-196px)"></i><div id="hand" class="hand"></div><div class="dial-hub"></div>
+  <div id="cnt" class="count"><span id="cntn">15</span><small>dakika</small></div></div>
+<div id="src4" class="srcnote">Araştırma: Atatürk Çay ve Bahçe Kültürleri<br>Araştırma Enstitüsü (Polat ve ark.)</div>
+</section>
+<section id="sc5" class="clip scene" data-start="28.93" data-duration="8.64" data-track-index="2">
+<div id="dark5" class="darkwash"></div><div class="head"><div id="b5" class="badge warn">DİKKAT</div><h2 id="t5" class="title">Fazla <em>bekletme!</em></h2></div>
+<div class="strip"><i id="sw0" class="sw" style="background:#f0b04a"></i><i id="sw1" class="sw" style="background:#d9732c"></i><i id="sw2" class="sw" style="background:#b8341f"></i><i id="sw3" class="sw" style="background:#7a1f12"></i><i id="sw4" class="sw" style="background:#3a120a"></i><div class="okline"><span>15 dk</span></div><div class="limit"><span>30 dk</span></div><div id="mark" class="mark"></div></div>
+<div class="ind" style="top:800px"><span class="lab">renk</span><div class="bar"><i id="br0" class="fill up"></i></div><span class="arw">koyulaşır</span></div>
+<div class="ind" style="top:880px"><span class="lab">parlaklık</span><div class="bar"><i id="br1" class="fill down"></i></div><span class="arw">düşer</span></div>
+<div class="ind" style="top:960px"><span class="lab">acılık</span><div class="bar"><i id="br2" class="fill up red"></i></div><span class="arw">artar</span></div>
+<div id="stamp5" class="stamp">30 DK SINIR</div>
+</section>
+<section id="sc6" class="clip scene" data-start="37.57" data-duration="6.81" data-track-index="2">
+<div class="head"><div id="b6" class="badge ">5 / 5</div><h2 id="t6" class="title">Bardakta <em>tavşan kanı</em></h2></div>
+<div id="glass6" class="glass-wrap"><svg class="glass" viewBox="-160 -260 320 520" width="320" height="520">
+  <defs><clipPath id="gclip"><path d="M-110,-240 C-120,-120 -60,-40 -60,20 C-60,80 -120,140 -105,240 L105,240 C120,140 60,80 60,20 C60,-40 120,-120 110,-240 Z"/></clipPath></defs>
+  <g clip-path="url(#gclip)">
+    <rect id="demfill" x="-160" y="40" width="320" height="200" fill="#5a1309"/>
+    <rect id="redfill" x="-160" y="-200" width="320" height="440" fill="#b5321c"/>
+  </g>
+  <path d="M-110,-240 C-120,-120 -60,-40 -60,20 C-60,80 -120,140 -105,240 L105,240 C120,140 60,80 60,20 C60,-40 120,-120 110,-240 Z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="6"/>
+  <path d="M-80,-210 C-86,-140 -50,-80 -46,-30" stroke="rgba(255,255,255,.35)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="0" cy="250" rx="150" ry="20" fill="#d7dbe3"/>
+</svg></div>
+<div class="scale6"><div class="chip" style="background:#e9a54a;color:#2a1405">açık</div><div id="chipok" class="chip ok" style="background:#b5321c">tavşan kanı ✓</div><div class="chip" style="background:#4a140a">koyu</div></div>
+<div id="l6a" class="label" style="left:130px;top:700px">1. önce <b>dem</b></div>
+<div id="l6b" class="label" style="left:130px;top:770px">2. üstüne <b>sıcak su</b></div>
+</section>
+<section id="sc7" class="clip scene" data-start="44.38" data-duration="4.83" data-track-index="2">
+<div class="head"><h2 id="t7" class="title big">Güzel çayın <em>sırrı</em></h2></div>
+<div class="tips"><div id="tip0" class="tip"><span class="num">1</span>Taze su</div><div id="tip1" class="tip"><span class="num">2</span>Kısık ateş</div><div id="tip2" class="tip"><span class="num">3</span>15 dakika</div></div>
+<div id="afiyet" class="afiyet">Afiyet olsun!</div><div id="glass7" class="glass-wrap end"><svg class="glass" viewBox="-160 -260 320 520" width="320" height="520">
+  <defs><clipPath id="gclip7"><path d="M-110,-240 C-120,-120 -60,-40 -60,20 C-60,80 -120,140 -105,240 L105,240 C120,140 60,80 60,20 C60,-40 120,-120 110,-240 Z"/></clipPath></defs>
+  <g clip-path="url(#gclip7)">
+    <rect id="demfill7" x="-160" y="40" width="320" height="200" fill="#5a1309"/>
+    <rect id="redfill7" x="-160" y="-200" width="320" height="440" fill="#b5321c"/>
+  </g>
+  <path d="M-110,-240 C-120,-120 -60,-40 -60,20 C-60,80 -120,140 -105,240 L105,240 C120,140 60,80 60,20 C60,-40 120,-120 110,-240 Z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="6"/>
+  <path d="M-80,-210 C-86,-140 -50,-80 -46,-30" stroke="rgba(255,255,255,.35)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="0" cy="250" rx="150" ry="20" fill="#d7dbe3"/>
+</svg></div>
+</section>
+<section id="sc8" class="clip scene" data-start="49.21" data-duration="5.0" data-track-index="2">
+<div class="head"><div id="b8" class="badge">ARAŞTIRMA</div><h2 id="t8" class="title">Kaynaklar</h2></div>
+<ol class="srcs"><li id="sr0">Polat, Kalcıoğlu & Müezzinoğlu — Atatürk Çay ve Bahçe Kültürleri Araştırma Enstitüsü (World Tea News)</li><li id="sr1">Fernando & Soysa, Nutrition Journal, 2015 — siyah çayda demleme kinetiği</li><li id="sr2">Eur Food Res Technol, 1999 — demleme süresi ve fenolikler</li><li id="sr3">Ankara Üniv. Eczacılık Fak. Dergisi, 2023 — Türk usulü demleme</li><li id="sr4">Paşabahçe · Habertürk · Tasting Table · Yummy Istanbul</li></ol>
+<div id="cta" class="cta">Kaydet · Paylaş · Demini tuttur</div>
+</section>
+<div id="hero" class="clip" data-start="0" data-duration="22.82" data-track-index="3"><div id="leafdry" class="dry"><svg viewBox="-60 -30 120 60" width="120" height="60"><path d="M-56,0 C-30,-30 30,-30 56,0 C30,30 -30,30 -56,0 Z" fill="#2f3b1e"/><path d="M-50,0 L50,0" stroke="#6f7f4a" stroke-width="3"/></svg></div><div id="leafwet" class="wet"><svg viewBox="-60 -30 120 60" width="120" height="60"><path d="M-56,0 C-30,-30 30,-30 56,0 C30,30 -30,30 -56,0 Z" fill="#9a3a1c"/><path d="M-50,0 L50,0" stroke="#f0b04a" stroke-width="3"/></svg></div></div>
+<div id="caps" class="clip" data-start="0" data-duration="54.21" data-track-index="4"><div id="cap0" class="cap"><span>Tavşan kanı çay nasıl demlenir?</span></div><div id="cap1" class="cap"><span>Sırrı, iki katlı çaydanlıkta.</span></div><div id="cap2" class="cap"><span>Bir: Taze ve kireçsiz su.</span></div><div id="cap3" class="cap"><span>Alttaki çaydanlıkta kaynat.</span></div><div id="cap4" class="cap"><span>İki: Kuru çayı üstteki demliğe koy.</span></div><div id="cap5" class="cap"><span>Buharla hafifçe ısınsın.</span></div><div id="cap6" class="cap"><span>Üç: Kaynayan suyu demliğe dök</span></div><div id="cap7" class="cap"><span>ve ocağı kıs.</span></div><div id="cap8" class="cap"><span>Çay kaynamaz,</span></div><div id="cap9" class="cap"><span>alttaki buharla demlenir.</span></div><div id="cap10" class="cap"><span>Dört: Sabır.</span></div><div id="cap11" class="cap"><span>Araştırmalara göre</span></div><div id="cap12" class="cap"><span>ideal demleme süresi</span></div><div id="cap13" class="cap"><span>on beş dakika.</span></div><div id="cap14" class="cap"><span>Ve dikkat:</span></div><div id="cap15" class="cap"><span>Fazla bekleyen çayın rengi koyulaşır,</span></div><div id="cap16" class="cap"><span>parlaklığı düşer, tadı acılaşır.</span></div></div>
+<audio id="vo0" src="assets/vo0.mp3" data-start="0.35" data-duration="4.13" data-track-index="10" data-volume="1"></audio>
+<audio id="vo1" src="assets/vo1.mp3" data-start="5.18" data-duration="4.65" data-track-index="10" data-volume="1"></audio>
+<audio id="vo2" src="assets/vo2.mp3" data-start="10.53" data-duration="5.02" data-track-index="10" data-volume="1"></audio>
+<audio id="vo3" src="assets/vo3.mp3" data-start="16.25" data-duration="6.22" data-track-index="10" data-volume="1"></audio>
+<audio id="vo4" src="assets/vo4.mp3" data-start="23.17" data-duration="5.41" data-track-index="10" data-volume="1"></audio>
+<audio id="vo5" src="assets/vo5.mp3" data-start="29.28" data-duration="7.94" data-track-index="10" data-volume="1"></audio>
+<audio id="vo6" src="assets/vo6.mp3" data-start="37.92" data-duration="6.11" data-track-index="10" data-volume="1"></audio>
+<audio id="vo7" src="assets/vo7.mp3" data-start="44.73" data-duration="3.53" data-track-index="10" data-volume="1"></audio>
+<audio id="bgm" src="assets/music.mp3" data-start="0" data-duration="54.21" data-track-index="11" data-volume="0.2"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#amb0",{y:0,x:0,opacity:0.9},{y:-2175.5,x:5.2,opacity:0.3,duration:11.2,ease:"none",repeat:3},0.9);
+tl.fromTo("#amb1",{y:0,x:0,opacity:0.9},{y:-1964.1,x:23.5,opacity:0.3,duration:13.9,ease:"none",repeat:2},5.2);
+tl.fromTo("#amb2",{y:0,x:0,opacity:0.9},{y:-1883.3,x:3.9,opacity:0.3,duration:9.0,ease:"none",repeat:4},4.6);
+tl.fromTo("#amb3",{y:0,x:0,opacity:0.9},{y:-1864.8,x:58.2,opacity:0.3,duration:9.3,ease:"none",repeat:4},4.9);
+tl.fromTo("#amb4",{y:0,x:0,opacity:0.9},{y:-2103.0,x:-32.8,opacity:0.3,duration:12.9,ease:"none",repeat:2},4.4);
+tl.fromTo("#amb5",{y:0,x:0,opacity:0.9},{y:-1877.8,x:-26.5,opacity:0.3,duration:8.2,ease:"none",repeat:5},0.2);
+tl.fromTo("#amb6",{y:0,x:0,opacity:0.9},{y:-2046.3,x:52.4,opacity:0.3,duration:13.7,ease:"none",repeat:2},2.7);
+tl.fromTo("#amb7",{y:0,x:0,opacity:0.9},{y:-2177.5,x:-32.8,opacity:0.3,duration:10.2,ease:"none",repeat:4},1.3);
+tl.fromTo("#amb8",{y:0,x:0,opacity:0.9},{y:-1802.2,x:40.9,opacity:0.3,duration:11.7,ease:"none",repeat:3},5.4);
+tl.fromTo("#amb9",{y:0,x:0,opacity:0.9},{y:-2026.5,x:19.3,opacity:0.3,duration:12.8,ease:"none",repeat:3},0.5);
+tl.fromTo("#glow",{scale:0.9,opacity:0.7},{scale:1.12,opacity:1,duration:27.11,ease:"sine.inOut",yoyo:true,repeat:1},0);
+tl.to("#sc0",{opacity:0,duration:0.3,ease:"power2.in"},4.53);
+tl.fromTo("#sc1",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},4.83);
+tl.to("#sc1",{opacity:0,duration:0.3,ease:"power2.in"},9.88);
+tl.fromTo("#sc2",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},10.18);
+tl.to("#sc2",{opacity:0,duration:0.3,ease:"power2.in"},15.6);
+tl.fromTo("#sc3",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},15.9);
+tl.to("#sc3",{opacity:0,duration:0.3,ease:"power2.in"},22.52);
+tl.fromTo("#sc4",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},22.82);
+tl.to("#sc4",{opacity:0,duration:0.3,ease:"power2.in"},28.63);
+tl.fromTo("#sc5",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},28.93);
+tl.to("#sc5",{opacity:0,duration:0.3,ease:"power2.in"},37.27);
+tl.fromTo("#sc6",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},37.57);
+tl.to("#sc6",{opacity:0,duration:0.3,ease:"power2.in"},44.08);
+tl.fromTo("#sc7",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},44.38);
+tl.to("#sc7",{opacity:0,duration:0.3,ease:"power2.in"},48.91);
+tl.fromTo("#sc8",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},49.21);
+tl.fromTo("#b1",{x:-60,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},4.98);
+tl.fromTo("#t1",{y:60,opacity:0},{y:0,opacity:1,duration:0.7,ease:"expo.out"},5.13);
+tl.fromTo("#b2",{x:-60,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},10.33);
+tl.fromTo("#t2",{y:60,opacity:0},{y:0,opacity:1,duration:0.7,ease:"expo.out"},10.48);
+tl.fromTo("#b3",{x:-60,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},16.05);
+tl.fromTo("#t3",{y:60,opacity:0},{y:0,opacity:1,duration:0.7,ease:"expo.out"},16.2);
+tl.fromTo("#b4",{x:-60,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},22.97);
+tl.fromTo("#t4",{y:60,opacity:0},{y:0,opacity:1,duration:0.7,ease:"expo.out"},23.12);
+tl.fromTo("#b5",{x:-60,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},29.08);
+tl.fromTo("#t5",{y:60,opacity:0},{y:0,opacity:1,duration:0.7,ease:"expo.out"},29.23);
+tl.fromTo("#b6",{x:-60,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},37.72);
+tl.fromTo("#t6",{y:60,opacity:0},{y:0,opacity:1,duration:0.7,ease:"expo.out"},37.87);
+tl.fromTo("#h0a",{scale:0.94},{scale:1.05,duration:0.5,ease:"back.out(2.4)"},0.2);
+tl.to("#h0a",{scale:1,duration:0.4,ease:"power2.out"},0.7);
+tl.fromTo("#h0c",{y:20},{y:0,duration:0.6,ease:"expo.out"},0.9);
+tl.fromTo("#cay0",{y:120,opacity:0.2},{y:0,opacity:1,duration:1.2,ease:"power3.out"},0.3);
+tl.to("#cay0",{y:-20,duration:3.23,ease:"sine.inOut"},1.5);
+tl.fromTo("#hero",{x:-260,y:-60,rotation:-30,scale:0.9,opacity:0},{opacity:1,duration:0.4},1.6);
+tl.to("#hero",{x:0,y:200,rotation:25,duration:2.6,ease:"sine.inOut"},1.6);
+tl.fromTo("#leafwet",{opacity:0},{opacity:0,duration:0.01},0);
+tl.to("#hero",{opacity:0,duration:0.3},4.53);
+tl.set("#hero",{x:0,y:-360,rotation:-20,scale:1.4},10.18);
+tl.to("#hero",{opacity:1,duration:0.4},10.78);
+tl.to("#hero",{y:330,rotation:40,duration:2.2,ease:"power2.in"},10.78);
+tl.to("#hero",{y:300,rotation:10,scale:1.6,duration:1.2,ease:"sine.inOut",yoyo:true,repeat:1},13.08);
+tl.set("#hero",{x:0,y:220,rotation:10,scale:1.6},15.9);
+tl.to("#hero",{scale:2.6,rotation:-8,y:260,duration:2.5,ease:"power2.out"},18.3);
+tl.to("#leafwet",{opacity:1,duration:2.0},18.3);
+tl.to("#hero",{opacity:0,duration:0.3},22.52);
+tl.fromTo("#water1",{scaleY:0},{scaleY:1,duration:1.4,ease:"power2.out"},5.33);
+tl.fromTo("#fk0",{opacity:0.9,y:0},{opacity:0,y:-80,duration:0.8,ease:"power1.in"},5.83);
+tl.fromTo("#fk1",{opacity:0.9,y:0},{opacity:0,y:-80,duration:0.8,ease:"power1.in"},5.91);
+tl.fromTo("#fk2",{opacity:0.9,y:0},{opacity:0,y:-80,duration:0.8,ease:"power1.in"},5.99);
+tl.fromTo("#fk3",{opacity:0.9,y:0},{opacity:0,y:-80,duration:0.8,ease:"power1.in"},6.07);
+tl.fromTo("#fk4",{opacity:0.9,y:0},{opacity:0,y:-80,duration:0.8,ease:"power1.in"},6.15);
+tl.fromTo("#fk5",{opacity:0.9,y:0},{opacity:0,y:-80,duration:0.8,ease:"power1.in"},6.23);
+tl.fromTo("#fk6",{opacity:0.9,y:0},{opacity:0,y:-80,duration:0.8,ease:"power1.in"},6.31);
+tl.fromTo("#fk7",{opacity:0.9,y:0},{opacity:0,y:-80,duration:0.8,ease:"power1.in"},6.39);
+tl.fromTo("#fk8",{opacity:0.9,y:0},{opacity:0,y:-80,duration:0.8,ease:"power1.in"},6.47);
+tl.fromTo("#fk9",{opacity:0.9,y:0},{opacity:0,y:-80,duration:0.8,ease:"power1.in"},6.55);
+tl.fromTo("#bo0",{y:0,opacity:0},{y:-287,opacity:1,duration:1.1,ease:"power1.in",repeat:1},6.83);
+tl.fromTo("#bo1",{y:0,opacity:0},{y:-269,opacity:1,duration:1.1,ease:"power1.in",repeat:1},7.05);
+tl.fromTo("#bo2",{y:0,opacity:0},{y:-265,opacity:1,duration:1.1,ease:"power1.in",repeat:1},7.27);
+tl.fromTo("#bo3",{y:0,opacity:0},{y:-226,opacity:1,duration:1.1,ease:"power1.in",repeat:1},7.49);
+tl.fromTo("#bo4",{y:0,opacity:0},{y:-185,opacity:1,duration:1.1,ease:"power1.in",repeat:0},7.71);
+tl.fromTo("#bo5",{y:0,opacity:0},{y:-270,opacity:1,duration:1.1,ease:"power1.in",repeat:0},7.93);
+tl.fromTo("#bo6",{y:0,opacity:0},{y:-206,opacity:1,duration:1.1,ease:"power1.in",repeat:0},8.15);
+tl.fromTo("#bo7",{y:0,opacity:0},{y:-272,opacity:1,duration:1.1,ease:"power1.in",repeat:0},8.37);
+tl.fromTo("#bo8",{y:0,opacity:0},{y:-296,opacity:1,duration:1.1,ease:"power1.in",repeat:0},8.59);
+tl.fromTo("#bo9",{y:0,opacity:0},{y:-215,opacity:1,duration:1.1,ease:"power1.in",repeat:1},6.83);
+tl.fromTo("#bo10",{y:0,opacity:0},{y:-216,opacity:1,duration:1.1,ease:"power1.in",repeat:1},7.05);
+tl.fromTo("#bo11",{y:0,opacity:0},{y:-292,opacity:1,duration:1.1,ease:"power1.in",repeat:1},7.27);
+tl.fromTo("#bo12",{y:0,opacity:0},{y:-261,opacity:1,duration:1.1,ease:"power1.in",repeat:1},7.49);
+tl.fromTo("#bo13",{y:0,opacity:0},{y:-183,opacity:1,duration:1.1,ease:"power1.in",repeat:0},7.71);
+tl.fromTo("#bo14",{y:0,opacity:0},{y:-177,opacity:1,duration:1.1,ease:"power1.in",repeat:0},7.93);
+tl.fromTo("#bo15",{y:0,opacity:0},{y:-181,opacity:1,duration:1.1,ease:"power1.in",repeat:0},8.15);
+tl.fromTo("#bo16",{y:0,opacity:0},{y:-286,opacity:1,duration:1.1,ease:"power1.in",repeat:0},8.37);
+tl.fromTo("#bo17",{y:0,opacity:0},{y:-272,opacity:1,duration:1.1,ease:"power1.in",repeat:0},8.59);
+tl.fromTo("#nolime",{opacity:0,x:30},{opacity:1,x:0,duration:0.5},5.83);
+tl.fromTo("#l1",{opacity:0,x:30},{opacity:1,x:0,duration:0.5},7.43);
+tl.fromTo("#lf0",{y:-529,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},10.78);
+tl.fromTo("#lf1",{y:-665,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},10.85);
+tl.fromTo("#lf2",{y:-696,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},10.92);
+tl.fromTo("#lf3",{y:-631,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},10.99);
+tl.fromTo("#lf4",{y:-570,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.06);
+tl.fromTo("#lf5",{y:-609,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.13);
+tl.fromTo("#lf6",{y:-526,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.2);
+tl.fromTo("#lf7",{y:-502,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.27);
+tl.fromTo("#lf8",{y:-694,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.34);
+tl.fromTo("#lf9",{y:-629,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.41);
+tl.fromTo("#lf10",{y:-605,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.48);
+tl.fromTo("#lf11",{y:-686,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.55);
+tl.fromTo("#lf12",{y:-586,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.62);
+tl.fromTo("#lf13",{y:-674,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},10.78);
+tl.fromTo("#lf14",{y:-665,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},10.85);
+tl.fromTo("#lf15",{y:-542,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},10.92);
+tl.fromTo("#lf16",{y:-550,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},10.99);
+tl.fromTo("#lf17",{y:-558,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.06);
+tl.fromTo("#lf18",{y:-548,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.13);
+tl.fromTo("#lf19",{y:-617,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.2);
+tl.fromTo("#lf20",{y:-551,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.27);
+tl.fromTo("#lf21",{y:-583,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.34);
+tl.fromTo("#lf22",{y:-526,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.41);
+tl.fromTo("#lf23",{y:-682,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.48);
+tl.fromTo("#lf24",{y:-570,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.55);
+tl.fromTo("#lf25",{y:-591,opacity:0},{y:0,opacity:1,duration:0.9,ease:"bounce.out"},11.62);
+tl.fromTo("#sm0",{y:80,opacity:0,scaleY:0.6},{y:-120,opacity:1,scaleY:1,duration:2.2,ease:"sine.out",yoyo:true,repeat:1},11.58);
+tl.fromTo("#sm1",{y:80,opacity:0,scaleY:0.6},{y:-120,opacity:1,scaleY:1,duration:2.2,ease:"sine.out",yoyo:true,repeat:1},11.73);
+tl.fromTo("#sm2",{y:80,opacity:0,scaleY:0.6},{y:-120,opacity:1,scaleY:1,duration:2.2,ease:"sine.out",yoyo:true,repeat:1},11.88);
+tl.fromTo("#sm3",{y:80,opacity:0,scaleY:0.6},{y:-120,opacity:1,scaleY:1,duration:2.2,ease:"sine.out",yoyo:true,repeat:1},12.03);
+tl.fromTo("#sm4",{y:80,opacity:0,scaleY:0.6},{y:-120,opacity:1,scaleY:1,duration:2.2,ease:"sine.out",yoyo:true,repeat:1},12.18);
+tl.fromTo("#l2",{opacity:0,y:20},{opacity:1,y:0,duration:0.5},12.38);
+tl.fromTo("#stream",{scaleY:0,opacity:1},{scaleY:1,duration:0.6,ease:"power2.in"},16.7);
+tl.to("#stream",{opacity:0,duration:0.4},18.3);
+tl.fromTo("#tea3",{scaleY:0,opacity:0.35},{scaleY:0.85,opacity:0.35,duration:1.6,ease:"power1.out"},16.9);
+tl.to("#tea3",{opacity:1,duration:3.2,ease:"sine.inOut"},18.5);
+tl.fromTo("#fl0",{scale:1.5},{scale:0.55,duration:0.9,ease:"power2.inOut"},17.5);
+tl.to("#fl0",{scaleY:0.7,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:7},18.5);
+tl.fromTo("#fl1",{scale:1.5},{scale:0.55,duration:0.9,ease:"power2.inOut"},17.55);
+tl.to("#fl1",{scaleY:0.7,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:7},18.6);
+tl.fromTo("#fl2",{scale:1.5},{scale:0.55,duration:0.9,ease:"power2.inOut"},17.6);
+tl.to("#fl2",{scaleY:0.7,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:7},18.7);
+tl.fromTo("#fl3",{scale:1.5},{scale:0.55,duration:0.9,ease:"power2.inOut"},17.65);
+tl.to("#fl3",{scaleY:0.7,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:7},18.8);
+tl.fromTo("#l3a",{opacity:0,x:30},{opacity:1,x:0,duration:0.5},17.5);
+tl.fromTo("#l3b",{opacity:0,x:30},{opacity:1,x:0,duration:0.5},18.8);
+tl.fromTo("#hand",{rotation:0},{rotation:90,duration:4.2,ease:"power1.inOut"},23.82);
+tl.set("#tk0",{backgroundColor:"#f0b04a"},23.82);
+tl.set("#tk1",{backgroundColor:"#f0b04a"},24.1);
+tl.set("#tk2",{backgroundColor:"#f0b04a"},24.38);
+tl.set("#tk3",{backgroundColor:"#f0b04a"},24.66);
+tl.set("#tk4",{backgroundColor:"#f0b04a"},24.94);
+tl.set("#tk5",{backgroundColor:"#f0b04a"},25.22);
+tl.set("#tk6",{backgroundColor:"#f0b04a"},25.5);
+tl.set("#tk7",{backgroundColor:"#f0b04a"},25.78);
+tl.set("#tk8",{backgroundColor:"#f0b04a"},26.06);
+tl.set("#tk9",{backgroundColor:"#f0b04a"},26.34);
+tl.set("#tk10",{backgroundColor:"#f0b04a"},26.62);
+tl.set("#tk11",{backgroundColor:"#f0b04a"},26.9);
+tl.set("#tk12",{backgroundColor:"#f0b04a"},27.18);
+tl.set("#tk13",{backgroundColor:"#f0b04a"},27.46);
+tl.set("#tk14",{backgroundColor:"#f0b04a"},27.74);
+tl.set("#tk15",{backgroundColor:"#f0b04a"},28.02);
+tl.fromTo("#cnt",{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.6,ease:"back.out(2)"},23.72);
+tl.to("#cnt",{scale:1.15,duration:0.3,ease:"power2.out",yoyo:true,repeat:1},27.34);
+tl.fromTo("#src4",{opacity:0,y:20},{opacity:1,y:0,duration:0.6},24.62);
+tl.fromTo("#dark5",{opacity:0},{opacity:1,duration:3,ease:"sine.inOut"},30.33);
+tl.fromTo("#sw0",{scaleY:0},{scaleY:1,duration:0.4,ease:"back.out(2)"},29.53);
+tl.fromTo("#sw1",{scaleY:0},{scaleY:1,duration:0.4,ease:"back.out(2)"},29.61);
+tl.fromTo("#sw2",{scaleY:0},{scaleY:1,duration:0.4,ease:"back.out(2)"},29.69);
+tl.fromTo("#sw3",{scaleY:0},{scaleY:1,duration:0.4,ease:"back.out(2)"},29.77);
+tl.fromTo("#sw4",{scaleY:0},{scaleY:1,duration:0.4,ease:"back.out(2)"},29.85);
+tl.fromTo("#mark",{x:0},{x:300,duration:0.8,ease:"power2.out"},30.33);
+tl.to("#mark",{x:740,duration:3.4,ease:"power1.inOut"},31.53);
+tl.fromTo("#br0",{scaleX:0.3},{scaleX:1,duration:1.4,ease:"power2.out"},31.53);
+tl.fromTo("#br1",{scaleX:1},{scaleX:0.2,duration:1.4,ease:"power2.out"},32.53);
+tl.fromTo("#br2",{scaleX:0.15},{scaleX:0.95,duration:1.4,ease:"power2.out"},33.23);
+tl.fromTo("#stamp5",{scale:2.2,opacity:0,rotation:-14},{scale:1,opacity:1,rotation:-6,duration:0.35,ease:"power4.in"},35.52);
+tl.fromTo("#glass6",{y:60,opacity:0},{y:0,opacity:1,duration:0.7,ease:"power3.out"},37.87);
+tl.fromTo("#demfill",{scaleY:0,transformOrigin:"50% 100%"},{scaleY:1,duration:1.4,ease:"power2.out"},38.57);
+tl.fromTo("#redfill",{opacity:0,scaleY:0.45,transformOrigin:"50% 100%"},{opacity:1,scaleY:1,duration:1.8,ease:"power2.inOut"},40.37);
+tl.fromTo("#l6a",{opacity:0,x:30},{opacity:1,x:0,duration:0.5},38.57);
+tl.fromTo("#l6b",{opacity:0,x:30},{opacity:1,x:0,duration:0.5},40.37);
+tl.fromTo("#chipok",{scale:1},{scale:1.12,duration:0.3,ease:"power2.out",yoyo:true,repeat:1},42.17);
+tl.fromTo("#t7",{y:-40,opacity:0},{y:0,opacity:1,duration:0.8,ease:"expo.out"},44.58);
+tl.fromTo("#tip0",{x:-80,opacity:0},{x:0,opacity:1,duration:0.5,ease:"back.out(1.6)"},44.79);
+tl.fromTo("#tip1",{x:-80,opacity:0},{x:0,opacity:1,duration:0.5,ease:"back.out(1.6)"},45.44);
+tl.fromTo("#tip2",{x:-80,opacity:0},{x:0,opacity:1,duration:0.5,ease:"back.out(1.6)"},46.11);
+tl.fromTo("#afiyet",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.6,ease:"back.out(2)"},47.18);
+tl.fromTo("#glass7",{y:80,opacity:0},{y:0,opacity:1,duration:0.9,ease:"power3.out"},44.78);
+tl.fromTo("#b8",{x:-60,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},49.31);
+tl.fromTo("#t8",{y:40,opacity:0},{y:0,opacity:1,duration:0.6,ease:"expo.out"},49.41);
+tl.fromTo("#sr0",{x:40,opacity:0},{x:0,opacity:1,duration:0.45,ease:"power2.out"},49.71);
+tl.fromTo("#sr1",{x:40,opacity:0},{x:0,opacity:1,duration:0.45,ease:"power2.out"},49.96);
+tl.fromTo("#sr2",{x:40,opacity:0},{x:0,opacity:1,duration:0.45,ease:"power2.out"},50.21);
+tl.fromTo("#sr3",{x:40,opacity:0},{x:0,opacity:1,duration:0.45,ease:"power2.out"},50.46);
+tl.fromTo("#sr4",{x:40,opacity:0},{x:0,opacity:1,duration:0.45,ease:"power2.out"},50.71);
+tl.fromTo("#cta",{opacity:0},{opacity:1,duration:0.5},51.11);
+tl.fromTo("#cap0",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},0.35);
+tl.to("#cap0",{opacity:0,duration:0.1},2.11);
+tl.fromTo("#cap1",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},2.21);
+tl.to("#cap1",{opacity:0,duration:0.1},4.68);
+tl.fromTo("#cap2",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},5.24);
+tl.to("#cap2",{opacity:0,duration:0.1},8.02);
+tl.fromTo("#cap3",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},8.12);
+tl.to("#cap3",{opacity:0,duration:0.1},10.03);
+tl.fromTo("#cap4",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},10.59);
+tl.to("#cap4",{opacity:0,duration:0.1},13.75);
+tl.fromTo("#cap5",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},13.85);
+tl.to("#cap5",{opacity:0,duration:0.1},15.75);
+tl.fromTo("#cap6",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},16.31);
+tl.to("#cap6",{opacity:0,duration:0.1},18.58);
+tl.fromTo("#cap7",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},18.68);
+tl.to("#cap7",{opacity:0,duration:0.1},19.75);
+tl.fromTo("#cap8",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},19.85);
+tl.to("#cap8",{opacity:0,duration:0.1},20.74);
+tl.fromTo("#cap9",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},20.84);
+tl.to("#cap9",{opacity:0,duration:0.1},22.67);
+tl.fromTo("#cap10",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},23.23);
+tl.to("#cap10",{opacity:0,duration:0.1},25.14);
+tl.fromTo("#cap11",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},25.24);
+tl.to("#cap11",{opacity:0,duration:0.1},26.16);
+tl.fromTo("#cap12",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},26.26);
+tl.to("#cap12",{opacity:0,duration:0.1},27.24);
+tl.fromTo("#cap13",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},27.34);
+tl.to("#cap13",{opacity:0,duration:0.1},28.78);
+tl.fromTo("#cap14",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},29.34);
+tl.to("#cap14",{opacity:0,duration:0.1},30.29);
+tl.fromTo("#cap15",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},30.39);
+tl.to("#cap15",{opacity:0,duration:0.1},32.73);
+tl.fromTo("#cap16",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out"},32.83);
+tl.to("#cap16",{opacity:0,duration:0.1},35.42);
+tl.fromTo("#bgm",{volume:0.2},{volume:0.32,duration:1.0,ease:"none"},49.21);
+tl.to("#bgm",{volume:0,duration:2.0,ease:"none"},52.11);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
