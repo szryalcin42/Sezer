@@ -1,0 +1,181 @@
+{
+ "version": "1.0",
+ "topic": "Samsun'a özgü Çakallı menemeni",
+ "research_date": "2026-12-03",
+ "landscape": {
+  "existing_content": [
+   {
+    "title": "Orijinal Lezzet: Samsun Çakallı Menemen",
+    "source": "yemek.com",
+    "url": "https://yemek.com/tarif/samsun-cakalli-menemen/",
+    "angle": "tarif",
+    "what_it_covers": "malzeme ve yapılış",
+    "what_it_misses": "tescil ve köken bağlamı"
+   },
+   {
+    "title": "Samsun'dan sofralara gelen lezzet",
+    "source": "Cumhuriyet Gurme",
+    "url": "https://www.cumhuriyet.com.tr/gurme/samsun-dan-sofralara-gelen-lezzet-cakalli-menemen-tarifi-2526826",
+    "angle": "tarif + hikâye",
+    "what_it_covers": "Kavak/Çakallı kökeni, soğansız kural",
+    "what_it_misses": "tescilli ölçüler"
+   },
+   {
+    "title": "Viral oldu: Çakallı menemen",
+    "source": "Habertürk",
+    "url": "https://www.haberturk.com/htgastro/lezzetli-hatlar/viral-oldu-cakalli-menemen-3894205",
+    "angle": "viral haber",
+    "what_it_covers": "püre kıvam, sarı + kaşar",
+    "what_it_misses": "kaynaklı ölçü"
+   }
+  ],
+  "saturated_angles": [
+   "Menemen soğanlı mı soğansız mı tartışması",
+   "Mekân önerisi listeleri"
+  ],
+  "underserved_gaps": [
+   "Tescil belgesindeki kurallara dayanan, 45 sn'lik animasyonlu anlatım"
+  ]
+ },
+ "data_points": [
+  {
+   "claim": "Çakallı Menemeni, TÜRKPATENT'te C2019/105 dosya numarasıyla 'geleneksel ürün adı' olarak 25.02.2020'de tescil edildi; başvuru sahibi Samsun Ticaret Borsası.",
+   "source_url": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/802",
+   "source_name": "TÜRKPATENT Coğrafi İşaretler Portalı (arama özeti; sayfa bu ortamdan açılamadı)",
+   "credibility": "primary_source",
+   "surprise_factor": "notable",
+   "usable_as": "tescil sahnesi"
+  },
+  {
+   "claim": "Adını Samsun'un Kavak ilçesine bağlı Çakallı'dan alır; Çakallı Samsun–Ankara yolu üzerindedir.",
+   "source_url": "https://kureansiklopedi.com/tr/detay/cakalli-menemeni-2fbfb",
+   "source_name": "Küre Ansiklopedisi / Cumhuriyet",
+   "credibility": "secondary_source",
+   "surprise_factor": "expected",
+   "usable_as": "köken sahnesi"
+  },
+  {
+   "claim": "Çakallı'da menemen yapan yaklaşık 25 tesis var (bazı kaynaklarda ~30).",
+   "source_url": "https://www.milliyet.com.tr/galeri/sosyal-medya-onu-konusuyor-talep-patladi-6057925",
+   "source_name": "Milliyet",
+   "credibility": "secondary_source",
+   "surprise_factor": "surprising",
+   "usable_as": "köken sahnesi sayacı"
+  },
+  {
+   "claim": "Tescilli tarif (1 porsiyon): 230 g domates, 50 g tereyağı, 35 g kaşar, 2 yumurta sarısı, 10 g yeşil biber, 3 g pul biber; domates soyulup ≤1 cm doğranır, karıştırılarak pişirilip ezilir; soğan kullanılmaz, yalnızca sarısı kullanılır.",
+   "source_url": "https://kureansiklopedi.com/tr/detay/cakalli-menemeni-2fbfb",
+   "source_name": "Küre Ansiklopedisi (tescil belgesini aktarıyor)",
+   "credibility": "secondary_source",
+   "surprise_factor": "surprising",
+   "usable_as": "kural sahneleri + kapanış ölçü listesi"
+  },
+  {
+   "claim": "Ustalara göre en lezzetlisi soğansız, yeşil biberle yapılır; kaşar ocaktan almadan hemen önce eklenir.",
+   "source_url": "https://www.cumhuriyet.com.tr/gurme/samsun-dan-sofralara-gelen-lezzet-cakalli-menemen-tarifi-2526826",
+   "source_name": "Cumhuriyet / yemek.com",
+   "credibility": "anecdotal",
+   "surprise_factor": "expected"
+  }
+ ],
+ "audience_insights": {
+  "common_questions": [
+   "Çakallı menemeninin farkı ne?",
+   "Soğan konur mu?",
+   "Neden sadece yumurta sarısı?"
+  ],
+  "misconceptions": [
+   {
+    "myth": "Çakallı menemeni, İzmir'in 'Menemen' coğrafi işaretiyle aynı şey",
+    "reality": "Çakallı Menemeni 2020'de ayrı bir 'geleneksel ürün adı' tescili aldı; İzmir'deki Menemen tescili ayrı bir kayıttır",
+    "source": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/802"
+   }
+  ],
+  "knowledge_level": "general",
+  "pain_points": [
+   "Sulu menemen",
+   "Ak pişince lastikleşen yumurta"
+  ]
+ },
+ "angles_discovered": [
+  {
+   "name": "Tescilli dört kural",
+   "hook": "Sıradan menemenden ayıran ne?",
+   "type": "evergreen",
+   "why_now": "Tescil belgesi net kurallar veriyor",
+   "grounded_in": [
+    "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/802",
+    "https://kureansiklopedi.com/tr/detay/cakalli-menemeni-2fbfb"
+   ]
+  },
+  {
+   "name": "Yol üstü efsanesi",
+   "hook": "Samsun–Ankara yolunda 25 menemenci",
+   "type": "narrative",
+   "why_now": "yer hikâyesi"
+  },
+  {
+   "name": "Soğan tartışması",
+   "hook": "Soğan koyan kaybeder",
+   "type": "contrarian",
+   "why_now": "sosyal medyada popüler tartışma"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/802",
+   "title": "TÜRKPATENT Coğrafi İşaretler Portalı — Çakallı Menemeni (C2019/105, geleneksel ürün adı, 25.02.2020)",
+   "used_for": "data_points",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://kureansiklopedi.com/tr/detay/cakalli-menemeni-2fbfb",
+   "title": "Küre Ansiklopedisi — Çakallı Menemeni (tescil belgesindeki tarif ve ölçüler)",
+   "used_for": "data_points",
+   "reliability": "secondary"
+  },
+  {
+   "url": "https://www.samsunkavak.gov.tr/cakalli-menemeni",
+   "title": "T.C. Kavak Kaymakamlığı — Çakallı Menemeni",
+   "used_for": "data_points",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://www.milliyet.com.tr/galeri/sosyal-medya-onu-konusuyor-talep-patladi-6057925",
+   "title": "Milliyet — Çakallı'da menemen yapan tesisler",
+   "used_for": "data_points",
+   "reliability": "secondary"
+  },
+  {
+   "url": "https://www.haberturk.com/htgastro/lezzetli-hatlar/viral-oldu-cakalli-menemen-3894205",
+   "title": "Habertürk — Viral oldu: Çakallı menemen",
+   "used_for": "data_points",
+   "reliability": "secondary"
+  },
+  {
+   "url": "https://bilimteknik.tubitak.gov.tr/system/files/makale/cografi_isaretler.pdf",
+   "title": "TÜBİTAK Bilim ve Teknik — Coğrafi işaretler (Çakallı Menemeni tescilli geleneksel ürün adı)",
+   "used_for": "data_points",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://yemek.com/tarif/samsun-cakalli-menemen/",
+   "title": "yemek.com — Orijinal lezzet: Samsun Çakallı menemen",
+   "used_for": "data_points",
+   "reliability": "anecdotal"
+  },
+  {
+   "url": "https://www.cumhuriyet.com.tr/gurme/samsun-dan-sofralara-gelen-lezzet-cakalli-menemen-tarifi-2526826",
+   "title": "Cumhuriyet Gurme — Samsun'dan sofralara: Çakallı menemen tarifi",
+   "used_for": "data_points",
+   "reliability": "anecdotal"
+  },
+  {
+   "url": "https://avesis.atauni.edu.tr/yayin/0b8fd7f7-4979-47b2-8255-759b6b4dc19d/gastronomik-bir-urun-ve-turistik-bir-deger-olan-cakalli-menemeninin-yerel-halk-tarafindan-degerlendirilmesi",
+   "title": "Atatürk Üniv. AVESİS — Çakallı Menemeni'nin yerel halk tarafından değerlendirilmesi (akademik çalışma)",
+   "used_for": "data_points",
+   "reliability": "primary"
+  }
+ ],
+ "research_summary": "Tescil bilgisi (C2019/105, 25.02.2020, geleneksel ürün adı) TÜRKPATENT portal kaydının arama özetinden; ölçüler Küre Ansiklopedisi'nin tescil belgesi aktarımından. Ağ kısıtı yüzünden sayfalar bu ortamdan açılamadı; bilgiler arama sonuçlarındaki özetlerle doğrulandı. '25 tesis' haber kaynaklı ve zamanla değişebilir."
+}

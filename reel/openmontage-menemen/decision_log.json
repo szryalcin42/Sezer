@@ -1,0 +1,163 @@
+{
+ "version": "1.0",
+ "project_id": "cakalli-menemeni",
+ "decisions": [
+  {
+   "decision_id": "d1",
+   "stage": "proposal",
+   "category": "approval_policy",
+   "subject": "Remaining gates",
+   "selected": "pre_authorized",
+   "reason": "Önceki iki reel kapılar atlanarak uçtan uca üretildi; kullanıcı yeni konuyu aynı akışta istedi",
+   "options_considered": [
+    {
+     "option_id": "pre_authorized",
+     "label": "Uçtan uca",
+     "score": 1.0,
+     "reason": "önceki projelerle aynı"
+    },
+    {
+     "option_id": "per_gate",
+     "label": "Her kapıda onay",
+     "score": 0.3,
+     "reason": "varsayılan",
+     "rejected_because": "kullanıcı akışı önceden yetkilendirdi"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d2",
+   "stage": "proposal",
+   "category": "concept_selection",
+   "subject": "Concept",
+   "selected": "A",
+   "reason": "Tescil belgesindeki kurallar en sağlam, en anlatılabilir içerik",
+   "options_considered": [
+    {
+     "option_id": "A",
+     "label": "Tescilli dört kural",
+     "score": 1.0,
+     "reason": "araştırmaya dayalı"
+    },
+    {
+     "option_id": "B",
+     "label": "Yol üstü efsanesi",
+     "score": 0.5,
+     "reason": "hikâye",
+     "rejected_because": "tarifi anlatmaz"
+    },
+    {
+     "option_id": "C",
+     "label": "Soğan tartışması",
+     "score": 0.4,
+     "reason": "tartışma",
+     "rejected_because": "tek kural"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d3",
+   "stage": "proposal",
+   "category": "render_runtime_selection",
+   "subject": "Render runtime",
+   "selected": "hyperframes",
+   "reason": "Önceki reel'lerle aynı runtime",
+   "options_considered": [
+    {
+     "option_id": "hyperframes",
+     "label": "HyperFrames",
+     "score": 1.0,
+     "reason": "aynı dil"
+    },
+    {
+     "option_id": "remotion",
+     "label": "Remotion",
+     "score": 0.6,
+     "reason": "kart/grafik",
+     "rejected_because": "seri tutarlılığı"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d4",
+   "stage": "proposal",
+   "category": "composition_mode",
+   "subject": "Composition authoring mode",
+   "selected": "atelier",
+   "reason": "Sıfırdan görsel dil",
+   "options_considered": [
+    {
+     "option_id": "atelier",
+     "label": "Atelier",
+     "score": 1.0,
+     "reason": "özgün"
+    },
+    {
+     "option_id": "templated",
+     "label": "Templated",
+     "score": 0.4,
+     "reason": "hızlı",
+     "rejected_because": "aynı görünüm riski"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d5",
+   "stage": "proposal",
+   "category": "voice_selection",
+   "subject": "Narration TTS provider",
+   "selected": "elevenlabs:jXQQtt6VqErg2FxVySNR",
+   "reason": "Seri anlatıcısı; tek kayıt, duraklamalar ≤0,3 sn'ye kısaltıldı ('ses boşlukları olmasın')",
+   "options_considered": [
+    {
+     "option_id": "elevenlabs",
+     "label": "ElevenLabs Oguz Delioğlu",
+     "score": 1.0,
+     "reason": "seri tutarlılığı"
+    },
+    {
+     "option_id": "piper_tr",
+     "label": "Piper",
+     "score": 0.4,
+     "reason": "ücretsiz",
+     "rejected_because": "kalite"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d6",
+   "stage": "proposal",
+   "category": "music_source",
+   "subject": "Background music",
+   "selected": "elevenlabs_music_v2_5",
+   "reason": "Pixabay otomatik isteklere kapalı; seriyle aynı yol",
+   "options_considered": [
+    {
+     "option_id": "elevenlabs_music_v2_5",
+     "label": "ElevenLabs Music",
+     "score": 1.0,
+     "reason": "aynı yol"
+    },
+    {
+     "option_id": "pixabay_music",
+     "label": "Pixabay",
+     "score": 0.0,
+     "reason": "ücretsiz",
+     "rejected_because": "403 bot koruması"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  }
+ ]
+}
