@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display&family=Inter:wght@400;600;800;900&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display&family=Inter:wght@400;600;800;900&family=Poppins:wght@500;700;800&family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{width:1080px;height:1920px;overflow:hidden}
@@ -60,6 +60,57 @@ body{font-family:Inter,sans-serif;position:relative}
 .C .cmp td{border-bottom:2px dashed #b9a8f0}
 .C .vs{font-weight:800;font-size:100px;color:#ff5c9a}
 .C .diff{background:#1b1340;color:#fff;font-weight:800;font-size:72px;padding:18px 40px;border-radius:999px;display:inline-block}
+
+/* ---------- D: Nane & mercan (kart, ferah) ---------- */
+.D{background:linear-gradient(170deg,#bdf0de 0%,#cde6ff 55%,#fff0d8 100%);color:#0f332c;font-family:Poppins}
+.D .acc{color:#0c8f72}.D .acc2{color:#ff6b5b}
+.D h1{font-weight:800;font-size:118px;line-height:1.02}
+.D .card{background:rgba(255,255,255,.86);border-radius:56px;padding:50px;box-shadow:0 24px 50px rgba(20,90,80,.16)}
+.D .ph{background:linear-gradient(160deg,#ffffff,#d8f3ea)}.D .ph .bump{background:#e9faf4}
+.D .ph.pm{background:linear-gradient(160deg,#ff9b8c,#ff6b5b)}.D .ph.pm .bump{background:#ff8a7b}
+.D .big{font-weight:800;font-size:280px;line-height:.9;color:#ff6b5b}
+.D .chip{display:inline-block;background:#d6f5ea;color:#0f332c;border-radius:24px;padding:14px 28px;font-size:32px;font-weight:700;margin:0 12px 16px 0}
+.D .cmp td{border-bottom:2px solid #d6efe7}
+.D .vs{font-weight:800;font-size:96px;color:#fff;background:#ff6b5b;width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.D .diff{background:#ff6b5b;color:#fff;font-weight:800;font-size:72px;padding:18px 44px;border-radius:28px;display:inline-block}
+
+/* ---------- E: Pastel çıkartma (kalın kontur, sert gölge) ---------- */
+.E{background:#ffeadb;color:#2b1d3a;font-family:"Baloo 2",Poppins}
+.E::before,.E::after{content:"";position:absolute;border-radius:50%;z-index:0}
+.E::before{width:760px;height:760px;background:#ffc4d6;right:-260px;top:-180px}
+.E::after{width:640px;height:640px;background:#c9e7ff;left:-240px;bottom:-160px}
+.E .f{z-index:1}
+.E .acc{color:#e8437c}.E .acc2{color:#e8437c}
+.E h1{font-weight:800;font-size:126px;line-height:.98}
+.E .card{background:#fff;border:5px solid #2b1d3a;border-radius:44px;padding:46px;box-shadow:14px 14px 0 #2b1d3a}
+.E .ph{background:#fff3a6;border:5px solid #2b1d3a;box-shadow:14px 14px 0 #2b1d3a}.E .ph .bump{background:#fff;border:4px solid #2b1d3a}
+.E .ph.pm{background:#c8b8ff}.E .ph.pm .bump{background:#e9e2ff}
+.E .big{font-weight:800;font-size:290px;line-height:.85;color:#e8437c}
+.E .chip{display:inline-block;border:4px solid #2b1d3a;box-shadow:6px 6px 0 #2b1d3a;border-radius:20px;padding:8px 26px;font-size:36px;font-weight:700;margin:0 16px 22px 0}
+.E .chip:nth-of-type(4n+1){background:#fff3a6;transform:rotate(-2deg)}.E .chip:nth-of-type(4n+2){background:#c9e7ff;transform:rotate(2deg)}
+.E .chip:nth-of-type(4n+3){background:#ffc4d6;transform:rotate(-1.5deg)}.E .chip:nth-of-type(4n){background:#c8f2d8;transform:rotate(1.5deg)}
+.E .cmp td{border-bottom:3px solid #2b1d3a}
+.E .vs{font-weight:800;font-size:90px;background:#fff3a6;border:5px solid #2b1d3a;box-shadow:8px 8px 0 #2b1d3a;padding:0 26px;border-radius:24px;transform:rotate(-6deg)}
+.E .diff{background:#e8437c;color:#fff;border:5px solid #2b1d3a;box-shadow:10px 10px 0 #2b1d3a;font-weight:800;font-size:80px;padding:6px 40px;border-radius:28px;display:inline-block;transform:rotate(-2deg)}
+
+/* ---------- F: Buzlu cam bento ---------- */
+.F{background:linear-gradient(160deg,#dbe4ff 0%,#f1dfff 50%,#d9f8ef 100%);color:#1e2350;font-family:"Plus Jakarta Sans",Inter}
+.F::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:#ffb8d2;filter:blur(120px);opacity:.7;right:-200px;top:300px}
+.F::after{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:#9fb4ff;filter:blur(120px);opacity:.7;left:-200px;bottom:200px}
+.F .f{z-index:1}
+.F .acc{color:#4f63ff}.F .acc2{color:#ff5f9e}
+.F h1{font-weight:800;font-size:116px;line-height:1.02;letter-spacing:-3px}
+.F .card,.F .t{background:rgba(255,255,255,.5);border:2px solid rgba(255,255,255,.9);border-radius:44px;padding:40px;backdrop-filter:blur(20px);box-shadow:0 20px 50px rgba(60,70,160,.12)}
+.F .ph{background:linear-gradient(160deg,rgba(255,255,255,.95),#cfd8ff);border:2px solid #fff}.F .ph .bump{background:rgba(255,255,255,.8)}
+.F .ph.pm{background:linear-gradient(160deg,#7f8cff,#3d46c9)}.F .ph.pm .bump{background:#6b77f0}
+.F .big{font-weight:800;font-size:250px;line-height:.85;color:#4f63ff;letter-spacing:-10px}
+.F .cmp td{border-bottom:2px solid rgba(255,255,255,.9)}
+.F .vs{font-weight:800;font-size:90px;color:#ff5f9e}
+.F .diff{background:#1e2350;color:#fff;font-weight:800;font-size:72px;padding:18px 44px;border-radius:999px;display:inline-block}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.bento .t{padding:34px}
+.bento .k{font-size:28px;font-weight:600;opacity:.7}
+.bento .v{font-size:54px;font-weight:800;line-height:1.1;margin-top:6px}
 </style></head>
 <body>
 <div id="root"></div>
@@ -77,9 +128,9 @@ const frames={
   <div class="src">${SRC1}</div>`,
 '2':()=>`<div class="handle">@herkesintercihi</div>
   ${S==='B'?'<div class="mast">Herkesin Tercihi</div><div class="rule"></div>':''}
-  <div ${S==='C'?'class="card"':''} style="margin-top:${S==='B'?10:80}px">
+  <div ${'CDE'.includes(S)?'class="card"':S==='F'?'class="t"':''} style="margin-top:${S==='B'?10:80}px">
   <div class="row"><div><div class="tag acc">Dünyada 1 numara</div>
-    <h1 style="margin-top:24px">iPhone 17</h1></div>${S==='C'?'':`<div style="transform:scale(.62);transform-origin:right top;margin-bottom:-240px">${phone(false)}</div>`}</div>
+    <h1 style="margin-top:24px">iPhone 17</h1></div>${'CDEF'.includes(S)?'':`<div style="transform:scale(.62);transform-origin:right top;margin-bottom:-240px">${phone(false)}</div>`}</div>
   <div class="row" style="align-items:flex-end;margin-top:30px"><div class="big">%6</div>
     <div style="font-size:40px;font-weight:700;line-height:1.25;width:52%;padding-bottom:30px">Satılan her 100 akıllı telefondan 6'sı</div></div>
   ${S==='A'?'<div style="display:flex;gap:10px;margin:10px 0 30px">'+Array.from({length:20},(_,i)=>`<div class="bar" style="flex:1;opacity:${i<1?1:.18}"></div>`).join('')+'</div>':''}
@@ -91,7 +142,7 @@ const frames={
   <div class="src">${SRC1}. *IDC'nin Ç2 2026 pazar toplamı (276,3 mn) ile tahmin. Fiyat: Apple Türkiye 256 GB liste fiyatı, Kasım 2026.</div>`,
 '3':()=>`<div class="handle">@herkesintercihi</div>
   ${S==='B'?'<div class="mast">Herkesin Tercihi</div><div class="rule"></div>':''}
-  <div ${S==='C'?'class="card"':''} style="margin-top:${S==='B'?10:60}px">
+  <div ${'CDE'.includes(S)?'class="card"':S==='F'?'class="t"':''} style="margin-top:${S==='B'?10:60}px">
   <div class="tag acc" style="text-align:center">1. ile 2. arasındaki fark</div>
   <div class="row" style="margin:30px 0 10px;justify-content:space-around">
     <div style="text-align:center"><div style="transform:scale(.6);transform-origin:center bottom;margin-top:-250px">${phone(false)}</div><div style="font-size:40px;font-weight:800;margin-top:14px">#1 iPhone 17</div></div>
@@ -108,6 +159,18 @@ const frames={
   </div>
   <div class="src">Sıralama: Counterpoint Research 2026 Ç1–Ç2. Fiyatlar: Apple TR liste (iPhone 17, 256 GB), Akakçe en düşük satıcı 18.11.2026 (17 Pro Max, 256 GB).</div>`
 };
+if(S==='F')frames['2']=()=>`<div class="handle">@herkesintercihi</div>
+  <div style="margin-top:80px"><div class="tag acc">Dünyada 1 numara</div><h1 style="margin-top:16px">iPhone 17</h1></div>
+  <div class="bento">
+    <div class="t" style="grid-column:1/3;display:flex;align-items:flex-end;gap:30px"><div class="big">%6</div><div style="font-size:40px;font-weight:700;line-height:1.25;padding-bottom:24px">Satılan her 100 akıllı telefondan 6'sı</div></div>
+    <div class="t"><div class="k">Bir çeyrekte</div><div class="v">≈16,6 mn<span style="opacity:.5">*</span></div></div>
+    <div class="t"><div class="k">Türkiye fiyatı</div><div class="v acc">99.999 TL</div></div>
+    <div class="t"><div class="k">Ekran</div><div class="v">120 Hz</div></div>
+    <div class="t"><div class="k">Depolama</div><div class="v">256 GB'tan</div></div>
+    <div class="t"><div class="k">Kamera</div><div class="v">2 × 48 MP</div></div>
+    <div class="t"><div class="k">Çip</div><div class="v">A19</div></div>
+  </div>
+  <div class="src">${SRC1}. *IDC'nin Ç2 2026 pazar toplamı (276,3 mn) ile tahmin. Fiyat: Apple Türkiye 256 GB liste fiyatı, Kasım 2026.</div>`;
 document.body.className=S;
 document.getElementById('root').innerHTML=`<div class="f">${frames[F]()}</div>`;
 </script></body></html>
