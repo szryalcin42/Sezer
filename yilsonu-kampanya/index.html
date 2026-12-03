@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yılsonu Fırsatları Başladı! — Sezer Yalçın</title>
+<style>
+@font-face{font-family:"Baloo 2";font-weight:400 800;font-display:block;src:url(fonts/baloo2-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Baloo 2";font-weight:400 800;font-display:block;src:url(fonts/baloo2-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{--navy:#1a1f6e;--gold:#FFD23F;--coral:#FF5A5F;--teal:#2EC4B6;--green:#5CC96B;--purple:#9B5DE5;--orange:#FF9F1C;--pink:#FF8FAB;--sky:#4CC9F0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#070a24}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;transform-origin:center center;
+  font-family:"Baloo 2","Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;font-weight:800;color:#fff;line-height:1;
+  background:radial-gradient(ellipse at 50% 0%,#3b2a8c 0%,#1b1f6b 45%,#0b0f3a 100%)}
+.abs{position:absolute}
+.cx{position:absolute;left:0;right:0;text-align:center}
+.ib{display:inline-block}
+.tint{position:absolute;inset:0}
+.shadow{text-shadow:0 8px 0 rgba(0,0,0,.28)}
+svg{display:block;overflow:visible}
+
+/* ---------- scenes ---------- */
+.scene{position:absolute;inset:0;animation:scene linear both}
+.scene.final{animation-name:sceneIn}
+@keyframes scene{0%{opacity:0;transform:scale(1.05)}7%{opacity:1;transform:scale(1)}93%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
+@keyframes sceneIn{0%{opacity:0;transform:scale(1.05)}6%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+
+/* ---------- entrances (delay comes from data-t) ---------- */
+.pop{animation:popIn .7s cubic-bezier(.3,1.7,.5,1) both}
+.drop{animation:dropIn .8s cubic-bezier(.3,1.5,.5,1) both}
+.slideR{animation:slideR .8s cubic-bezier(.2,1.2,.4,1) both}
+.slideL{animation:slideL .8s cubic-bezier(.2,1.2,.4,1) both}
+.rise{animation:rise .8s cubic-bezier(.2,1.3,.4,1) both}
+.fade{animation:fade .8s ease both}
+.stamp{animation:stamp .45s cubic-bezier(.2,1.4,.5,1) both}
+@keyframes popIn{0%{opacity:0;transform:scale(0) rotate(-8deg)}100%{opacity:1;transform:none}}
+@keyframes dropIn{0%{opacity:0;transform:translateY(-420px)}100%{opacity:1;transform:none}}
+@keyframes slideR{0%{opacity:0;transform:translateX(1200px)}100%{opacity:1;transform:none}}
+@keyframes slideL{0%{opacity:0;transform:translateX(-1200px)}100%{opacity:1;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateY(260px)}100%{opacity:1;transform:none}}
+@keyframes fade{0%{opacity:0}100%{opacity:1}}
+@keyframes stamp{0%{opacity:0;transform:scale(3.2) rotate(-14deg)}70%{opacity:1;transform:scale(.9) rotate(-14deg)}100%{opacity:1;transform:scale(1) rotate(-14deg)}}
+
+/* ---------- loops ---------- */
+.float{animation:float 2.4s ease-in-out infinite alternate}
+.pulse{animation:pulse 1s ease-in-out infinite alternate}
+.spin{animation:spin 10s linear infinite;transform-box:fill-box;transform-origin:center}
+.blink{animation:blink .8s steps(1) infinite}
+.swing{transform-origin:50% 0;animation:swing 2.2s ease-in-out infinite alternate}
+.twinkle{animation:twinkle 1.6s ease-in-out infinite alternate}
+@keyframes float{0%{transform:translateY(-14px)}100%{transform:translateY(14px)}}
+@keyframes pulse{0%{transform:scale(1)}100%{transform:scale(1.07)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%{opacity:1}50%{opacity:.25}}
+@keyframes swing{0%{transform:rotate(-7deg)}100%{transform:rotate(7deg)}}
+@keyframes twinkle{0%{opacity:.25;transform:scale(.7)}100%{opacity:1;transform:scale(1.15)}}
+
+/* ---------- letters ---------- */
+.ltr{display:inline-block;animation:letterIn .6s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes letterIn{0%{opacity:0;transform:translateY(-200px) scale(.3) rotate(-25deg)}100%{opacity:1;transform:none}}
+
+/* ---------- particles ---------- */
+.ray{position:absolute;left:0;top:0;width:0;height:0}
+.dot{position:absolute;border-radius:50%;animation:burst 1.2s cubic-bezier(.1,.75,.3,1) both}
+@keyframes burst{0%{opacity:0;transform:translateY(0) scale(.3)}6%{opacity:1;transform:translateY(-12px) scale(1)}100%{opacity:0;transform:translateY(var(--dist)) scale(.25)}}
+.conf{position:absolute;top:-60px;animation:conf linear both}
+@keyframes conf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),2050px) rotate(var(--rot))}}
+.flake{position:absolute;top:-40px;border-radius:50%;background:#fff;animation:snow linear infinite}
+@keyframes snow{0%{transform:translate(0,0)}50%{transform:translate(var(--sw),980px)}100%{transform:translate(0,2000px)}}
+
+/* ---------- scene 1 ---------- */
+.ornament{position:absolute;top:-10px}
+.string{width:4px;margin:0 auto;background:linear-gradient(#ffe9a8,#c9a227)}
+.t-yil{font-size:178px;letter-spacing:4px;color:var(--gold)}
+.t-fir{font-size:142px;letter-spacing:2px}
+
+/* ---------- scene 2 ---------- */
+.seat{width:78px;height:104px;border-radius:18px;background:rgba(255,255,255,.14);border:4px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.seat.fill{animation:seatFill .35s cubic-bezier(.3,1.7,.5,1) both}
+.seat.empty{animation:seatBlink .7s steps(1) infinite;border-color:var(--gold)}
+@keyframes seatFill{0%{background:rgba(255,255,255,.14);transform:scale(1)}50%{transform:scale(1.25)}100%{background:var(--coral);border-color:#fff;transform:scale(1)}}
+@keyframes seatBlink{0%{background:rgba(255,210,63,.55)}50%{background:rgba(255,255,255,.08)}}
+.sandTop{transform-box:fill-box;transform-origin:50% 100%;animation:sandTop 3.2s linear both}
+.sandBot{transform-box:fill-box;transform-origin:50% 100%;animation:sandBot 3.2s linear both}
+@keyframes sandTop{from{transform:scaleY(1)}to{transform:scaleY(.12)}}
+@keyframes sandBot{from{transform:scaleY(.1)}to{transform:scaleY(1)}}
+.stream{animation:stream .25s linear infinite}
+@keyframes stream{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-28}}
+.wobble{animation:wobble 1.4s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes wobble{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+.pill{display:inline-block;border-radius:999px;padding:14px 54px 6px}
+
+/* ---------- scene 3 ---------- */
+.wall{position:absolute;left:70px;width:940px;height:320px}
+.plate{position:absolute;left:44px;top:70px;width:560px;height:180px;background:#fff;border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.25);
+  color:var(--navy);font-size:128px;display:flex;align-items:center;justify-content:center;padding-top:18px}
+.strike{position:absolute;left:70px;top:150px;height:20px;width:0;background:var(--coral);border-radius:10px;animation:strike .35s ease-out both}
+@keyframes strike{to{width:500px}}
+.yok{position:absolute;right:26px;top:50px;width:330px;height:210px;border:14px solid var(--coral);border-radius:34px;background:rgba(255,255,255,.96);
+  color:var(--coral);font-size:150px;display:flex;align-items:center;justify-content:center;padding-top:22px;box-shadow:0 14px 0 rgba(0,0,0,.25)}
+.shake{animation:shake .45s linear}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-16px) rotate(-1deg)}40%{transform:translateX(16px) rotate(1deg)}60%{transform:translateX(-10px)}80%{transform:translateX(10px)}}
+.jump{animation:jump .7s cubic-bezier(.3,.8,.5,1)}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(0) scale(1.08,.9)}50%{transform:translateY(-170px) scale(.95,1.06)}85%{transform:translateY(0) scale(1.06,.94)}}
+.arm{transform-box:fill-box;transform-origin:50% 8%}
+.armL.cheer{animation:cheerL .5s ease-in-out infinite alternate}
+.armR.cheer{animation:cheerR .5s ease-in-out infinite alternate}
+@keyframes cheerL{0%{transform:rotate(130deg)}100%{transform:rotate(160deg)}}
+@keyframes cheerR{0%{transform:rotate(-130deg)}100%{transform:rotate(-160deg)}}
+.leg{transform-box:fill-box;transform-origin:50% 5%}
+
+/* ---------- scene 4 ---------- */
+.coin{position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c4,#FFD23F 40%,#e0a800);
+  border:7px solid #c98f00;color:#9a6a00;font-size:62px;display:flex;align-items:center;justify-content:center;padding-top:8px;animation:coinDrop .75s cubic-bezier(.5,0,.8,.6) both}
+@keyframes coinDrop{0%{opacity:1;transform:translateY(-760px) rotateY(0)}82%{opacity:1;transform:translateY(0) rotateY(900deg) scale(1)}100%{opacity:0;transform:translateY(40px) rotateY(900deg) scaleX(.15)}}
+.squish{animation:squish .35s ease-out}
+@keyframes squish{0%,100%{transform:scale(1)}40%{transform:scale(1.07,.93)}}
+.count{font-size:178px;color:var(--gold)}
+.count small{font-size:86px;color:#fff}
+
+/* ---------- scene 5 ---------- */
+.cal{position:absolute;left:290px;top:470px;width:500px;height:500px;border-radius:40px;background:#fff;box-shadow:0 18px 0 rgba(0,0,0,.25)}
+.cal .head{position:absolute;left:0;top:0;right:0;height:110px;background:var(--coral);border-radius:40px 40px 0 0}
+.cal .ring{position:absolute;top:-36px;width:30px;height:80px;border-radius:15px;background:#3a3f8f;border:6px solid #fff}
+.page{position:absolute;left:22px;right:22px;top:122px;height:356px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform-origin:50% 0;backface-visibility:hidden}
+.page b{font-size:230px;line-height:.8;padding-top:40px}
+.page span{font-size:72px}
+.page.flip{animation:flip .38s ease-in both}
+@keyframes flip{0%{transform:perspective(1100px) rotateX(0);opacity:1}100%{transform:perspective(1100px) rotateX(-115deg) translateY(-40px);opacity:0}}
+
+/* ---------- scene 6 ---------- */
+.rays{position:absolute;left:-260px;top:300px;width:1600px;height:1600px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,210,63,.32) 0 9deg,rgba(255,210,63,0) 9deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%)}
+.raysSpin{animation:spin 14s linear infinite}
+.wiggle{animation:wiggle .7s ease-in-out}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg) scale(1.03)}40%{transform:rotate(6deg)}60%{transform:rotate(-5deg) scale(1.04)}80%{transform:rotate(4deg)}}
+.lidOff{animation:lidOff .9s cubic-bezier(.2,.8,.4,1) both}
+@keyframes lidOff{0%{transform:none;opacity:1}100%{transform:translate(-320px,-900px) rotate(-55deg);opacity:0}}
+.cardUp{animation:cardUp 1s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes cardUp{0%{opacity:0;transform:translateY(560px) scale(.3)}25%{opacity:1}100%{opacity:1;transform:none}}
+.card{position:absolute;left:120px;top:390px;width:840px;height:620px;border-radius:56px;background:#fff;border:12px solid var(--gold);
+  box-shadow:0 20px 0 rgba(0,0,0,.25);color:var(--navy);text-align:center}
+
+/* ---------- scene 7 ---------- */
+.walk{animation:walk 2.3s cubic-bezier(.4,0,.6,1) both}
+@keyframes walk{0%{transform:translateX(-520px)}100%{transform:translateX(0)}}
+.legL.step{animation:stepL .32s ease-in-out 7 alternate}
+.legR.step{animation:stepR .32s ease-in-out 7 alternate}
+@keyframes stepL{0%{transform:rotate(-24deg)}100%{transform:rotate(24deg)}}
+@keyframes stepR{0%{transform:rotate(24deg)}100%{transform:rotate(-24deg)}}
+.bob{animation:bob .32s ease-in-out 7 alternate}
+@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-14px)}}
+.draw{stroke-dasharray:2700;stroke-dashoffset:2700;animation:draw .9s ease-out both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.contact{position:absolute;left:80px;top:1420px;width:920px;height:270px;border-radius:50px;background:#fff;box-shadow:0 16px 0 rgba(0,0,0,.28);
+  display:flex;align-items:center;gap:36px;padding:0 50px}
+.legal{position:absolute;left:60px;right:60px;top:1740px;text-align:center;font-weight:500;font-size:25px;line-height:1.35;color:rgba(255,255,255,.82)}
+
+/* ---------- ui ---------- */
+#hint{position:fixed;right:14px;bottom:12px;font:600 13px system-ui,sans-serif;color:rgba(255,255,255,.55);user-select:none}
+body.rec #hint{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <pattern id="brick" width="120" height="64" patternUnits="userSpaceOnUse">
+      <rect width="120" height="64" fill="#a8402b"/>
+      <rect x="3" y="3" width="114" height="26" rx="4" fill="#e2613f"/>
+      <rect x="-57" y="35" width="114" height="26" rx="4" fill="#d6553a"/>
+      <rect x="63" y="35" width="114" height="26" rx="4" fill="#d6553a"/>
+    </pattern>
+    <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE680"/><stop offset="1" stop-color="#F2B705"/></linearGradient>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div id="sky"></div>
+  <div id="snow"></div>
+
+  <!-- ================= SAHNE 1: AÇILIŞ ================= -->
+  <section class="scene" data-s="0" data-d="4.3">
+    <div class="tint" style="background:radial-gradient(circle at 50% 45%,rgba(155,93,229,.55),transparent 62%)"></div>
+    <div id="fw"></div>
+    <div id="orns"></div>
+    <div class="cx shadow" style="top:600px"><div class="t-yil" id="tYil"></div></div>
+    <div class="cx shadow" style="top:800px"><div class="t-fir" id="tFir"></div></div>
+    <div class="cx" style="top:1010px"><div class="ib pop" data-t="1.75">
+      <svg width="820" height="230" viewBox="0 0 820 230">
+        <polygon points="0,70 120,70 120,200 0,200 45,135" fill="#b8323a"/>
+        <polygon points="820,70 700,70 700,200 820,200 775,135" fill="#b8323a"/>
+        <polygon points="120,200 160,230 160,200" fill="#7d1f26"/><polygon points="700,200 660,230 660,200" fill="#7d1f26"/>
+        <rect x="80" y="20" width="660" height="180" rx="22" fill="#FF5A5F"/>
+        <rect x="80" y="20" width="660" height="26" rx="13" fill="#ff8a8e"/>
+        <text x="410" y="160" text-anchor="middle" font-size="138" fill="#fff" font-weight="800" style="paint-order:stroke" stroke="#b8323a" stroke-width="6">BAŞLADI!</text>
+      </svg></div></div>
+    <div id="gifts1"></div>
+  </section>
+
+  <!-- ================= SAHNE 2: SINIRLI KONTENJAN ================= -->
+  <section class="scene" data-s="4.1" data-d="3.6">
+    <div class="tint" style="background:radial-gradient(circle at 50% 50%,rgba(46,196,182,.45),transparent 65%)"></div>
+    <div class="cx shadow drop" data-t="4.25" style="top:150px;font-size:170px;color:var(--gold)">SINIRLI</div>
+    <div class="cx shadow drop" data-t="4.4" style="top:330px;font-size:118px">KONTENJANLA</div>
+    <div class="abs pop" data-t="4.5" style="left:360px;top:500px"><div class="wobble">
+      <svg width="360" height="560" viewBox="0 0 360 560">
+        <rect x="18" y="40" width="20" height="480" rx="8" fill="#a86a33"/><rect x="322" y="40" width="20" height="480" rx="8" fill="#a86a33"/>
+        <path d="M60 40 C60 200 170 230 170 280 C170 330 60 360 60 520 L300 520 C300 360 190 330 190 280 C190 230 300 200 300 40Z" fill="rgba(190,235,255,.28)" stroke="#fff" stroke-width="7"/>
+        <path class="sandTop" data-t="4.5" d="M82 110 L278 110 Q250 210 180 272 Q110 210 82 110Z" fill="#FFD23F"/>
+        <path class="sandBot" data-t="4.5" d="M74 512 L286 512 Q262 420 180 392 Q98 420 74 512Z" fill="#FFD23F"/>
+        <line class="stream" x1="180" y1="272" x2="180" y2="500" stroke="#FFD23F" stroke-width="7" stroke-dasharray="14 14"/>
+        <rect x="0" y="0" width="360" height="48" rx="16" fill="#c98345"/><rect x="0" y="512" width="360" height="48" rx="16" fill="#c98345"/>
+        <rect x="14" y="8" width="332" height="10" rx="5" fill="#e0a56c"/><rect x="14" y="520" width="332" height="10" rx="5" fill="#e0a56c"/>
+      </svg></div></div>
+    <div class="abs" id="seats" style="left:96px;top:1150px;width:888px;display:flex;gap:12px"></div>
+    <div class="cx pop" data-t="6.2" style="top:1300px"><div class="pill blink" style="background:var(--gold);color:var(--navy);font-size:64px">SON YERLER!</div></div>
+    <div class="cx pop" data-t="5.2" style="top:1500px"><div class="pill shadow" style="background:var(--teal);font-size:130px;padding:24px 80px 8px;box-shadow:0 14px 0 rgba(0,0,0,.25)">SİZLERLE!</div></div>
+  </section>
+
+  <!-- ================= SAHNE 3: PEŞİNAT / ARTIŞ / KURA YOK ================= -->
+  <section class="scene" data-s="7.6" data-d="6.1" id="s3">
+    <div class="tint" style="background:radial-gradient(circle at 50% 40%,rgba(255,90,95,.38),transparent 65%)"></div>
+  </section>
+
+  <!-- ================= SAHNE 4: ÖDEME ================= -->
+  <section class="scene" data-s="13.6" data-d="4.1">
+    <div class="tint" style="background:radial-gradient(circle at 50% 30%,rgba(255,143,171,.5),transparent 62%)"></div>
+    <div id="stacks"></div>
+    <div class="abs pop" data-t="13.75" style="left:200px;top:330px"><div class="sq" id="piggy">
+      <svg width="680" height="540" viewBox="0 0 680 540">
+        <path d="M80 270 q-60 -10 -50 -60 q10 -40 50 -20" fill="none" stroke="#FF6F91" stroke-width="16" stroke-linecap="round"/>
+        <rect x="150" y="380" width="70" height="120" rx="30" fill="#ff7aa0"/><rect x="420" y="380" width="70" height="120" rx="30" fill="#ff7aa0"/>
+        <rect x="230" y="400" width="66" height="110" rx="30" fill="#FF8FAB"/><rect x="345" y="400" width="66" height="110" rx="30" fill="#FF8FAB"/>
+        <ellipse cx="330" cy="280" rx="260" ry="190" fill="#FF8FAB"/>
+        <ellipse cx="300" cy="230" rx="180" ry="90" fill="#ffb3c6" opacity=".55"/>
+        <path d="M430 120 L470 30 L520 140Z" fill="#FF6F91"/>
+        <ellipse cx="590" cy="290" rx="70" ry="80" fill="#FF6F91"/>
+        <ellipse cx="570" cy="290" rx="12" ry="22" fill="#b83b62"/><ellipse cx="612" cy="290" rx="12" ry="22" fill="#b83b62"/>
+        <circle cx="480" cy="230" r="22" fill="#2b2250"/><circle cx="487" cy="222" r="7" fill="#fff"/>
+        <circle cx="470" cy="320" r="30" fill="#ff5c8a" opacity=".55"/>
+        <path d="M455 365 q35 28 75 4" fill="none" stroke="#b83b62" stroke-width="9" stroke-linecap="round"/>
+        <rect x="250" y="88" width="150" height="22" rx="11" fill="#9c2f55"/>
+      </svg></div></div>
+    <div id="coins"></div>
+    <div class="cx fade" data-t="13.9" style="top:900px"><div class="pill" style="background:#fff;color:var(--coral);font-size:76px">Min.</div></div>
+    <div class="cx shadow pop" data-t="13.9" style="top:1040px"><div class="count"><span id="num">0</span> TL<small>'den</small></div></div>
+    <div class="cx shadow rise" data-t="15.6" style="top:1250px;font-size:96px">başlayan ödemelerle</div>
+    <div id="spark4"></div>
+  </section>
+
+  <!-- ================= SAHNE 5: 6 AYDA TESLİMAT ================= -->
+  <section class="scene" data-s="17.6" data-d="5.0">
+    <div class="tint" style="background:radial-gradient(circle at 50% 55%,rgba(92,201,107,.45),transparent 65%)"></div>
+    <div class="cx shadow drop" data-t="17.7" style="top:90px;font-size:178px;color:var(--gold)">6 AYDA</div>
+    <div class="cx shadow drop" data-t="17.85" style="top:270px;font-size:140px">TESLİMAT</div>
+    <div class="cal pop" data-t="17.75">
+      <div class="head"></div>
+      <div class="ring" style="left:110px"></div><div class="ring" style="left:360px"></div>
+      <div id="pages"></div>
+      <div class="abs pop" data-t="20.05" style="right:-50px;bottom:-40px">
+        <svg width="170" height="170"><circle cx="85" cy="85" r="80" fill="#5CC96B" stroke="#fff" stroke-width="10"/><path d="M45 88 L75 118 L128 58" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="abs rise" data-t="20.15" style="left:60px;top:1060px">
+      <svg width="440" height="460" viewBox="0 0 440 460">
+        <rect x="300" y="60" width="50" height="110" fill="#8c4a3a"/>
+        <rect x="60" y="200" width="320" height="250" fill="#FFF1CF"/>
+        <polygon points="20,215 220,40 420,215" fill="#FF5A5F"/><polygon points="20,215 220,40 220,70 52,215" fill="#ff8086"/>
+        <rect x="170" y="310" width="100" height="140" rx="12" fill="#8B5A2B"/><circle cx="252" cy="385" r="8" fill="#FFD23F"/>
+        <circle cx="220" cy="340" r="26" fill="none" stroke="#2f9e44" stroke-width="12"/><circle cx="220" cy="366" r="8" fill="#FF5A5F"/>
+        <rect x="88" y="250" width="66" height="66" rx="8" fill="#9ee7ff" stroke="#fff" stroke-width="8"/><path d="M121 250 V316 M88 283 H154" stroke="#fff" stroke-width="6"/>
+        <rect x="286" y="250" width="66" height="66" rx="8" fill="#9ee7ff" stroke="#fff" stroke-width="8"/><path d="M319 250 V316 M286 283 H352" stroke="#fff" stroke-width="6"/>
+      </svg></div>
+    <div class="abs slideR" data-t="20.3" style="left:540px;top:1240px">
+      <svg width="460" height="280" viewBox="0 0 460 280">
+        <path d="M20 180 Q20 135 62 130 L122 124 L178 62 Q190 50 210 50 L310 50 Q332 50 346 66 L392 124 L420 132 Q442 140 442 172 L442 205 L20 205Z" fill="#2EC4B6"/>
+        <path d="M192 70 L246 70 L246 122 L146 122Z" fill="#c8f4ff"/><path d="M262 70 L318 70 Q328 70 334 78 L366 122 L262 122Z" fill="#c8f4ff"/>
+        <rect x="20" y="160" width="422" height="14" fill="#23a397"/>
+        <circle cx="430" cy="158" r="12" fill="#FFD23F"/><rect x="24" y="150" width="20" height="16" rx="5" fill="#FF5A5F"/>
+        <g class="spin" style="animation-duration:.6s"><circle cx="120" cy="205" r="46" fill="#2b2250"/><circle cx="120" cy="205" r="20" fill="#d9d9e8"/><path d="M120 165 V245 M80 205 H160" stroke="#d9d9e8" stroke-width="7"/></g>
+        <g class="spin" style="animation-duration:.6s"><circle cx="350" cy="205" r="46" fill="#2b2250"/><circle cx="350" cy="205" r="20" fill="#d9d9e8"/><path d="M350 165 V245 M310 205 H390" stroke="#d9d9e8" stroke-width="7"/></g>
+      </svg></div>
+    <div class="abs pop" data-t="20.7" style="left:400px;top:1020px"><div class="float">
+      <svg width="280" height="140" viewBox="0 0 280 140">
+        <circle cx="62" cy="70" r="52" fill="url(#goldG)" stroke="#c98f00" stroke-width="8"/><circle cx="62" cy="70" r="18" fill="#1b1f6b"/>
+        <rect x="108" y="58" width="150" height="24" rx="10" fill="url(#goldG)" stroke="#c98f00" stroke-width="6"/>
+        <rect x="200" y="78" width="22" height="34" rx="5" fill="#F2B705"/><rect x="234" y="78" width="22" height="26" rx="5" fill="#F2B705"/>
+        <path d="M30 30 L15 5 M48 22 L45 0" stroke="#fff" stroke-width="7" stroke-linecap="round" class="twinkle"/>
+      </svg></div></div>
+    <div class="cx pop" data-t="20.5" style="top:1620px"><div class="pill shadow" style="background:var(--coral);font-size:104px;padding:26px 70px 10px;box-shadow:0 14px 0 rgba(0,0,0,.25)">ALMA FIRSATI!</div></div>
+    <div id="conf5"></div>
+  </section>
+
+  <!-- ================= SAHNE 6: HEDİYE ================= -->
+  <section class="scene" data-s="22.5" data-d="4.2">
+    <div class="tint" style="background:radial-gradient(circle at 50% 55%,rgba(155,93,229,.6),transparent 65%)"></div>
+    <div class="fade" data-t="23.7" style="position:absolute;inset:0"><div class="rays raysSpin"></div></div>
+    <div class="cx shadow drop" data-t="22.65" style="top:150px;font-size:120px;color:var(--gold)">ÜSTELİK...</div>
+    <div class="card cardUp" data-t="23.85">
+      <div style="margin-top:70px;font-size:96px">REHİN / İPOTEK</div>
+      <div style="margin-top:14px;font-size:96px">MASRAFLARI</div>
+      <div id="tHed" style="margin-top:40px;font-size:200px;color:var(--coral)"></div>
+    </div>
+    <div class="abs" style="left:290px;top:1180px;width:500px;height:520px">
+      <div class="abs wiggle" data-t="22.95" style="left:0;top:0;width:500px;height:520px;transform-origin:50% 100%">
+        <svg class="abs" style="left:0;top:150px" width="500" height="370" viewBox="0 0 500 370">
+          <rect x="40" y="20" width="420" height="340" rx="22" fill="#FF5A5F"/>
+          <rect x="40" y="20" width="60" height="340" fill="#ff7c80" opacity=".5"/>
+          <rect x="220" y="20" width="60" height="340" fill="#FFD23F"/>
+          <circle cx="120" cy="150" r="14" fill="#fff" opacity=".7"/><circle cx="380" cy="260" r="14" fill="#fff" opacity=".7"/><circle cx="140" cy="300" r="10" fill="#fff" opacity=".7"/><circle cx="370" cy="110" r="10" fill="#fff" opacity=".7"/>
+        </svg>
+        <div class="abs lidOff" data-t="23.65" style="left:0;top:0">
+          <svg width="500" height="190" viewBox="0 0 500 190">
+            <ellipse cx="200" cy="70" rx="70" ry="44" fill="none" stroke="#FFD23F" stroke-width="24" transform="rotate(-20 200 70)"/>
+            <ellipse cx="300" cy="70" rx="70" ry="44" fill="none" stroke="#FFD23F" stroke-width="24" transform="rotate(20 300 70)"/>
+            <rect x="20" y="96" width="460" height="90" rx="20" fill="#e0454a"/>
+            <rect x="215" y="96" width="70" height="90" fill="#FFD23F"/>
+            <circle cx="250" cy="96" r="26" fill="#F2B705"/>
+          </svg></div>
+      </div>
+    </div>
+    <div id="conf6"></div>
+  </section>
+
+  <!-- ================= SAHNE 7: KAPANIŞ ================= -->
+  <section class="scene final" data-s="26.6" data-d="5.4">
+    <div class="tint" style="background:linear-gradient(rgba(27,31,107,.55) 0%,rgba(44,36,134,.6) 55%,rgba(59,42,140,.8) 100%)"></div>
+    <div class="cx shadow drop" data-t="26.75" style="top:90px;font-size:84px">Sen de</div>
+    <div class="cx shadow pop" data-t="26.95" style="top:208px;font-size:94px;color:var(--gold)">5 ARALIK CUMARTESİ</div>
+    <svg class="abs" style="left:30px;top:170px" width="1020" height="190" viewBox="0 0 1020 190">
+      <path class="draw" data-t="27.5" d="M520 14 C 860 6, 1012 40, 1006 96 C 1000 160, 760 182, 500 180 C 220 178, 14 158, 14 96 C 14 40, 200 12, 560 22" fill="none" stroke="#FF5A5F" stroke-width="12" stroke-linecap="round"/>
+    </svg>
+    <div class="cx shadow drop" data-t="27.2" style="top:365px;font-size:78px">gününe kadar</div>
+    <div class="cx shadow pop" data-t="27.4" style="top:450px;font-size:124px;color:#fff;text-shadow:0 8px 0 #c43c41">ŞUBEMİZE GEL!</div>
+    <div class="cx pop" data-t="28.1" style="top:620px"><div class="ib" style="background:var(--coral);border-radius:44px;padding:26px 50px 18px;box-shadow:0 12px 0 rgba(0,0,0,.25)">
+      <div style="font-size:56px">Rehin / İpotek masrafları</div>
+      <div style="font-size:64px;margin-top:6px">hediyesini <span style="color:var(--gold)">KAÇIRMA!</span></div>
+    </div></div>
+
+    <!-- street -->
+    <div class="abs" style="left:0;right:0;top:1330px;height:40px;background:#8a8fb8"></div>
+    <div class="abs" style="left:0;right:0;top:1370px;height:20px;background:#5d628f"></div>
+    <div class="abs rise" data-t="26.9" style="left:500px;top:850px">
+      <svg width="520" height="490" viewBox="0 0 520 490">
+        <rect x="30" y="110" width="460" height="370" fill="#9B5DE5"/>
+        <rect x="30" y="110" width="460" height="22" fill="#b98af0"/>
+        <rect x="50" y="10" width="420" height="110" rx="20" fill="#FFD23F" stroke="#fff" stroke-width="8"/>
+        <text x="260" y="95" text-anchor="middle" font-size="84" font-weight="800" fill="#1a1f6e">ŞUBEMİZ</text>
+        <g id="awning"></g>
+        <rect x="60" y="250" width="220" height="180" rx="12" fill="#fff6b8" stroke="#fff" stroke-width="10"/>
+        <path d="M170 250 V430" stroke="#fff" stroke-width="8"/>
+        <rect x="320" y="250" width="130" height="230" rx="12" fill="#c8f4ff" stroke="#fff" stroke-width="10"/>
+        <circle cx="430" cy="370" r="9" fill="#FFD23F"/>
+        <g id="bulbs"></g>
+      </svg></div>
+    <div class="abs" style="left:255px;top:950px;z-index:2"><div class="walk" data-t="26.8"><div class="bob" data-t="26.8" id="walker"></div></div></div>
+    <!-- christmas tree -->
+    <div class="abs pop" data-t="27.1" style="left:30px;top:1060px">
+      <svg width="200" height="280" viewBox="0 0 200 280">
+        <rect x="85" y="230" width="30" height="50" fill="#8B5A2B"/>
+        <polygon points="100,20 190,150 10,150" fill="#2f9e44"/><polygon points="100,80 196,240 4,240" fill="#2b8a3e"/>
+        <polygon points="100,0 108,18 128,18 112,30 118,50 100,38 82,50 88,30 72,18 92,18" fill="#FFD23F" class="twinkle" style="transform-box:fill-box;transform-origin:center"/>
+        <circle cx="70" cy="140" r="10" fill="#FF5A5F"/><circle cx="130" cy="120" r="10" fill="#4CC9F0"/><circle cx="60" cy="210" r="10" fill="#FFD23F"/><circle cx="140" cy="200" r="10" fill="#FF5A5F"/><circle cx="100" cy="175" r="10" fill="#9B5DE5"/>
+      </svg></div>
+
+    <div class="contact pop" data-t="28.6">
+      <div class="pulse" style="flex:none;width:170px;height:170px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 #3d9c4a">
+        <svg width="92" height="92" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      </div>
+      <div style="color:var(--navy)">
+        <div style="font-size:70px">SEZER YALÇIN</div>
+        <div style="font-size:92px;color:var(--coral);margin-top:4px">0532 292 45 28</div>
+      </div>
+    </div>
+    <div class="legal fade" data-t="28.9">Kampanya, sınırlı kontenjanla 5 Aralık 2026 Cumartesi gününe kadar geçerlidir. Belirtilen ödeme tutarı en düşük örnek tutardır; finansman tutarı ve vadeye göre değişir. Teslimat süresi, organizasyon ücreti ve sözleşme koşulları için şubemize danışınız.</div>
+  </section>
+</div>
+<div id="hint">Durdur/oynat: tıkla · Baştan: R</div>
+
+<script>
+const TOTAL = 32;
+const stage = document.getElementById('stage');
+const $ = id => document.getElementById(id);
+const COLORS = ['#FFD23F','#FF5A5F','#2EC4B6','#5CC96B','#FF9F1C','#9B5DE5','#FF8FAB','#4CC9F0'];
+let seed = 7;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const R = (a, b) => a + rnd() * (b - a);
+
+function el(parent, tag, cls, style, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (style) e.setAttribute('style', style);
+  if (html != null) e.innerHTML = html;
+  parent.appendChild(e);
+  return e;
+}
+function letters(target, text, t0, step, colors) {
+  [...text].forEach((ch, i) => {
+    const s = el(target, 'span', 'ltr', `animation-delay:${t0 + i * step}s`);
+    s.textContent = ch === ' ' ? ' ' : ch;
+    if (colors) s.style.color = colors[i % colors.length];
+  });
+}
+function burst(parent, x, y, t, opts = {}) {
+  const n = opts.n || 16, dist = opts.dist || 230, size = opts.size || 18;
+  const b = el(parent, 'div', 'abs', `left:${x}px;top:${y}px`);
+  for (let i = 0; i < n; i++) {
+    const ray = el(b, 'div', 'ray', `transform:rotate(${360 / n * i}deg)`);
+    const c = opts.color || COLORS[i % COLORS.length];
+    const s = size * (i % 2 ? 1 : .7);
+    el(ray, 'div', 'dot', `left:${-s / 2}px;top:${-s / 2}px;width:${s}px;height:${s}px;background:${c};` +
+      `box-shadow:0 0 ${s}px ${c};--dist:${-dist * (i % 2 ? 1 : .75)}px;animation-delay:${t}s;` +
+      (opts.square ? 'border-radius:4px;' : ''));
+  }
+}
+function confetti(parent, t, n) {
+  for (let i = 0; i < n; i++) {
+    const w = R(14, 26), h = R(22, 40);
+    el(parent, 'div', 'conf', `left:${R(0, 1080)}px;width:${w}px;height:${h}px;border-radius:${rnd() < .4 ? '50%' : '4px'};` +
+      `background:${COLORS[i % COLORS.length]};--dx:${R(-200, 200)}px;--rot:${R(-900, 900)}deg;` +
+      `animation-duration:${R(2.2, 3.6)}s;animation-delay:${t + R(0, .6)}s`);
+  }
+}
+function person(shirt, pants, hair) {
+  return `<svg width="240" height="400" viewBox="0 0 240 400">
+    <g class="leg legL"><rect x="78" y="240" width="38" height="130" rx="18" fill="${pants}"/><ellipse cx="92" cy="376" rx="32" ry="16" fill="#2b2250"/></g>
+    <g class="leg legR"><rect x="124" y="240" width="38" height="130" rx="18" fill="${pants}"/><ellipse cx="148" cy="376" rx="32" ry="16" fill="#2b2250"/></g>
+    <g class="arm armL"><rect x="44" y="150" width="32" height="110" rx="16" fill="${shirt}"/><circle cx="60" cy="262" r="18" fill="#FFCFA8"/></g>
+    <g class="arm armR"><rect x="164" y="150" width="32" height="110" rx="16" fill="${shirt}"/><circle cx="180" cy="262" r="18" fill="#FFCFA8"/></g>
+    <rect x="66" y="140" width="108" height="130" rx="40" fill="${shirt}"/>
+    <path d="M100 140 L120 175 L140 140" fill="#fff"/>
+    <circle cx="120" cy="80" r="64" fill="#FFCFA8"/>
+    <path d="M56 78 Q56 14 120 14 Q186 14 184 78 Q170 44 120 46 Q80 46 56 78Z" fill="${hair}"/>
+    <circle cx="98" cy="84" r="8" fill="#2b2250"/><circle cx="142" cy="84" r="8" fill="#2b2250"/>
+    <circle cx="86" cy="104" r="10" fill="#ff9e9e" opacity=".6"/><circle cx="154" cy="104" r="10" fill="#ff9e9e" opacity=".6"/>
+    <path d="M98 108 Q120 132 142 108" fill="#fff" stroke="#2b2250" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+function giftSVG(w, body, ribbon) {
+  return `<svg width="${w}" height="${w}" viewBox="0 0 100 100">
+    <ellipse cx="38" cy="22" rx="13" ry="8" fill="none" stroke="${ribbon}" stroke-width="5" transform="rotate(-25 38 22)"/>
+    <ellipse cx="62" cy="22" rx="13" ry="8" fill="none" stroke="${ribbon}" stroke-width="5" transform="rotate(25 62 22)"/>
+    <rect x="10" y="40" width="80" height="58" rx="6" fill="${body}"/><rect x="5" y="28" width="90" height="18" rx="5" fill="${body}" style="filter:brightness(.88)"/>
+    <rect x="44" y="28" width="12" height="70" fill="${ribbon}"/></svg>`;
+}
+
+function build() {
+  /* sky stars + snow */
+  for (let i = 0; i < 26; i++) {
+    const s = R(4, 9);
+    el($('sky'), 'div', 'abs twinkle', `left:${R(0, 1080)}px;top:${R(0, 1900)}px;width:${s}px;height:${s}px;border-radius:50%;background:#fff;animation-delay:${-R(0, 2)}s;animation-duration:${R(1.2, 2.4)}s`);
+  }
+  for (let i = 0; i < 46; i++) {
+    const s = R(6, 16);
+    el($('snow'), 'div', 'flake', `left:${R(0, 1080)}px;width:${s}px;height:${s}px;opacity:${R(.45, .9)};--sw:${R(-60, 60)}px;animation-duration:${R(7, 13)}s;animation-delay:${-R(0, 13)}s`);
+  }
+
+  /* scene 1 */
+  const fw = $('fw');
+  [[230, 480, .25], [850, 420, .6], [540, 300, 1.0], [180, 1430, 1.4], [900, 1380, 1.8], [320, 300, 2.3], [780, 1500, 2.7], [540, 1450, 3.1]]
+    .forEach(([x, y, t], i) => burst(fw, x, y, t, { n: 18, dist: R(180, 260), size: 20, color: i % 3 === 2 ? null : COLORS[(i * 3) % COLORS.length] }));
+  [[80, 150, '#FF5A5F'], [290, 260, '#2EC4B6'], [540, 120, '#FFD23F'], [790, 280, '#9B5DE5'], [1000, 170, '#5CC96B']].forEach(([x, len, c], i) => {
+    const o = el($('orns'), 'div', 'ornament drop', `left:${x - 55}px;animation-delay:${.1 + i * .12}s`);
+    const sw = el(o, 'div', 'swing', `animation-duration:${R(1.8, 2.6)}s;animation-delay:${-R(0, 2)}s`);
+    sw.innerHTML = `<div class="string" style="height:${len}px"></div><svg width="110" height="125" viewBox="0 0 110 125">
+      <rect x="40" y="0" width="30" height="20" rx="4" fill="#d9b44a"/><circle cx="55" cy="70" r="52" fill="${c}"/>
+      <path d="M8 62 Q55 82 102 62" stroke="#fff" stroke-width="6" fill="none" opacity=".7"/><circle cx="36" cy="50" r="12" fill="#fff" opacity=".55"/></svg>`;
+  });
+  letters($('tYil'), 'YILSONU', .35, .07);
+  letters($('tFir'), 'FIRSATLARI', .9, .06, ['#FFFFFF', '#4CC9F0', '#FF8FAB', '#5CC96B', '#FF9F1C']);
+  [[120, 1450, 200, '#2EC4B6', '#FFD23F', 2.0], [420, 1380, 260, '#FF5A5F', '#FFFFFF', 2.2], [780, 1460, 190, '#9B5DE5', '#5CC96B', 2.4]].forEach(([x, y, w, b, r, t]) => {
+    const g = el($('gifts1'), 'div', 'abs pop', `left:${x}px;top:${y}px;animation-delay:${t}s`);
+    el(g, 'div', 'float', `animation-delay:${-R(0, 2)}s`, giftSVG(w, b, r));
+  });
+
+  /* scene 2 seats */
+  const person8 = '<svg width="44" height="62" viewBox="0 0 44 62"><circle cx="22" cy="14" r="12" fill="#fff"/><rect x="4" y="30" width="36" height="32" rx="16" fill="#fff"/></svg>';
+  for (let i = 0; i < 10; i++) {
+    if (i < 8) el($('seats'), 'div', 'seat fill', `animation-delay:${4.7 + i * .2}s`, person8);
+    else el($('seats'), 'div', 'seat empty', `animation-delay:${6.3 + (i - 8) * .35}s`);
+  }
+
+  /* scene 3 walls */
+  const s3 = $('s3');
+  ['PEŞİNAT', 'ARTIŞ', 'KURA'].forEach((word, i) => {
+    const T = 7.85 + i * 1.7, top = 150 + i * 400;
+    const w = el(s3, 'div', 'wall slideR', `top:${top}px;animation-delay:${T}s`);
+    const sh = el(w, 'div', 'shake', `position:absolute;inset:0;animation-delay:${T + .55}s`);
+    sh.innerHTML = `<svg width="940" height="320"><rect width="940" height="320" rx="34" fill="url(#brick)" stroke="#7d2c1e" stroke-width="10"/></svg>`;
+    el(sh, 'div', 'plate', '', word);
+    el(sh, 'div', 'strike', `animation-delay:${T + .85}s`);
+    el(w, 'div', 'yok stamp', `animation-delay:${T + .95}s`, 'YOK!');
+    burst(w, 790, 160, T + 1.0, { n: 14, dist: 260, size: 30, color: '#e2613f', square: true });
+    burst(w, 790, 160, T + 1.05, { n: 12, dist: 200, size: 16 });
+  });
+  const hero = el(s3, 'div', 'abs pop', 'left:420px;top:1400px;animation-delay:7.9s');
+  const hj = el(hero, 'div', 'jump', `animation-delay:${[8.8, 10.5, 12.2].map(x => x + 's').join(',')};animation-name:jump,jump,jump;animation-duration:.7s,.7s,.7s`);
+  hj.innerHTML = person('#2EC4B6', '#1a1f6e', '#4a2c1a');
+  hj.querySelectorAll('.arm').forEach(a => a.classList.add('cheer'));
+  el(s3, 'div', 'abs', 'left:330px;top:1800px;width:420px;height:40px;border-radius:50%;background:rgba(0,0,0,.25)');
+
+  /* scene 4 coins + stacks */
+  for (let i = 0; i < 6; i++) el($('coins'), 'div', 'coin', `left:${470 + (i % 2 ? 8 : -8)}px;top:330px;animation-delay:${13.95 + i * .3}s`, '₺');
+  $('piggy').style.animation = Array(6).fill('squish .35s ease-out').join(',');
+  $('piggy').style.animationDelay = Array.from({ length: 6 }, (_, i) => (14.6 + i * .3) + 's').join(',');
+  [[70, 1440, 7, 14.2], [230, 1520, 5, 14.5], [760, 1480, 6, 14.35], [900, 1540, 4, 14.65]].forEach(([x, y, n, t]) => {
+    const s = el($('stacks'), 'div', 'abs rise', `left:${x}px;top:${y}px;animation-delay:${t}s`);
+    let svg = `<svg width="130" height="${n * 26 + 60}">`;
+    for (let k = n - 1; k >= 0; k--) { const yy = k * 26 + 30; svg += `<ellipse cx="65" cy="${yy + 18}" rx="60" ry="20" fill="#c98f00"/><rect x="5" y="${yy}" width="120" height="18" fill="#e0a800"/><ellipse cx="65" cy="${yy}" rx="60" ry="20" fill="#FFD23F" stroke="#c98f00" stroke-width="3"/>`; }
+    s.innerHTML = svg + '</svg>';
+  });
+  burst($('spark4'), 540, 1130, 15.95, { n: 22, dist: 420, size: 22 });
+
+  /* scene 5 pages */
+  const pc = ['#FF9F1C', '#4CC9F0', '#9B5DE5', '#FF8FAB', '#2EC4B6', '#5CC96B'];
+  for (let i = 6; i >= 1; i--) {
+    const p = el($('pages'), 'div', 'page' + (i < 6 ? ' flip' : ''), `background:${pc[i - 1]};${i < 6 ? `animation-delay:${17.95 + (i - 1) * .4}s` : ''}`);
+    p.innerHTML = `<b>${i}</b><span>. AY</span>`;
+  }
+  confetti($('conf5'), 20.25, 80);
+  burst($('conf5'), 540, 720, 20.1, { n: 20, dist: 380, size: 22 });
+
+  /* scene 6 */
+  letters($('tHed'), 'HEDİYE!', 24.5, .08, ['#FF5A5F', '#9B5DE5', '#2EC4B6', '#FF9F1C', '#5CC96B', '#4CC9F0', '#FF5A5F']);
+  confetti($('conf6'), 23.75, 90);
+  burst($('conf6'), 540, 1300, 23.7, { n: 22, dist: 420, size: 24 });
+
+  /* scene 7 */
+  let aw = '';
+  for (let i = 0; i < 8; i++) aw += `<path d="M${30 + i * 57.5} 140 h57.5 v60 a28.75 28.75 0 0 1 -57.5 0z" fill="${i % 2 ? '#fff' : '#FF5A5F'}"/>`;
+  document.getElementById('awning').innerHTML = aw;
+  let bl = '';
+  for (let i = 0; i < 12; i++) bl += `<circle cx="${50 + i * 38}" cy="${i % 2 ? 6 : 2}" r="10" fill="${COLORS[i % COLORS.length]}" class="twinkle" style="transform-box:fill-box;transform-origin:center;animation-delay:${-(i % 4) * .4}s"/>`;
+  document.getElementById('bulbs').innerHTML = bl;
+  const wk = $('walker');
+  wk.innerHTML = person('#FF9F1C', '#1a1f6e', '#2b2250');
+  wk.querySelector('.legL').classList.add('step');
+  wk.querySelector('.legR').classList.add('step');
+  wk.querySelectorAll('.leg').forEach(l => l.style.animationDelay = '26.8s');
+  const armR = wk.querySelector('.armR');
+  armR.style.animation = 'cheerR .45s ease-in-out 29.2s infinite alternate';
+
+  /* data-t delays and scene timings */
+  document.querySelectorAll('[data-t]').forEach(e => { if (!e.style.animationDelay) e.style.animationDelay = e.dataset.t + 's'; });
+  document.querySelectorAll('.scene').forEach(s => { s.style.animationDelay = s.dataset.s + 's'; s.style.animationDuration = s.dataset.d + 's'; });
+}
+
+/* ---------- timeline ---------- */
+let anims = [], playing = true, t0 = 0, tNow = 0;
+const num = $('num');
+const ease = x => 1 - Math.pow(1 - x, 3);
+function seek(t) {
+  tNow = t;
+  const ms = t * 1000;
+  for (const a of anims) a.currentTime = ms;
+  const p = Math.min(1, Math.max(0, (t - 13.95) / 2));
+  num.textContent = Math.round(26667 * ease(p)).toLocaleString('tr-TR');
+}
+function fit() {
+  const s = document.body.classList.contains('rec') ? 1 : Math.min(innerWidth / 1080, innerHeight / 1920);
+  stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+function loop(now) {
+  if (playing) seek(((now - t0) / 1000) % TOTAL);
+  requestAnimationFrame(loop);
+}
+window.seek = seek;
+window.TOTAL = TOTAL;
+
+build();
+const rec = new URLSearchParams(location.search).has('record');
+if (rec) document.body.classList.add('rec');
+fit(); addEventListener('resize', fit);
+document.fonts.ready.then(() => {
+  anims = document.getAnimations();
+  anims.forEach(a => a.pause());
+  seek(0);
+  window.ready = true;
+  if (!rec) {
+    t0 = performance.now();
+    requestAnimationFrame(loop);
+    addEventListener('click', () => { playing = !playing; if (playing) t0 = performance.now() - tNow * 1000; });
+    addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') { t0 = performance.now(); playing = true; } });
+  }
+});
+</script>
+</body>
+</html>
