@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display&family=Inter:wght@400;600;800;900&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Inter,sans-serif;position:relative}
+.f{position:absolute;inset:0;padding:120px 84px 110px;display:flex;flex-direction:column}
+.tag{font-size:34px;font-weight:600}
+.src{position:absolute;left:84px;right:84px;bottom:64px;font-size:24px;line-height:1.35;opacity:.75}
+.handle{position:absolute;right:84px;top:64px;font-size:30px;font-weight:800}
+/* telefon çizimi (marka logosu yok) */
+.ph{width:300px;height:620px;border-radius:56px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ph .bump{position:absolute;left:26px;top:26px;width:150px;border-radius:38px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph .bump.pro{width:250px;left:26px;right:26px;height:auto;grid-template-columns:1fr 1fr 1fr}
+.ph .l{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6b7cff 0 12%,#141420 14% 55%,#3a3a48 57%)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.cmp{width:100%;border-collapse:collapse;font-size:36px}
+.cmp td{padding:20px 0}
+.cmp td:nth-child(2),.cmp td:nth-child(3){text-align:center;font-weight:800;width:31%}
+.cmp td:first-child{font-size:28px;opacity:.75}
+
+/* ---------- A: Skorbord ---------- */
+.A{background:#0b0b10;color:#fff}
+.A .acc{color:#c6ff3d}.A .acc2{color:#ff3d7f}
+.A h1{font-family:Anton;font-weight:400;font-size:150px;line-height:1.02}
+.A .ph{background:linear-gradient(160deg,#c9d3e0,#7d8899)}.A .ph .bump{background:#aab3c2}
+.A .ph.pm{background:linear-gradient(160deg,#ff9a4d,#c4501a)}.A .ph.pm .bump{background:#e0732f}
+.A .big{font-family:Inter;font-weight:900;letter-spacing:-12px;font-size:300px;line-height:.9;color:#c6ff3d}
+.A .chip{display:inline-block;border:3px solid #c6ff3d;color:#c6ff3d;border-radius:999px;padding:10px 26px;font-size:34px;font-weight:800;margin:0 12px 16px 0}
+.A .bar{height:14px;background:#c6ff3d;border-radius:7px}
+.A .cmp td{border-bottom:2px solid #262633}
+.A .vs{font-family:Anton;font-size:120px;color:#ff3d7f}
+.A .diff{background:#c6ff3d;color:#0b0b10;font-family:Anton;font-size:84px;padding:18px 34px;border-radius:20px;display:inline-block}
+
+/* ---------- B: Manşet ---------- */
+.B{background:#fbfbf7;color:#111}
+.B .acc,.B .acc2{color:#d90a0a}
+.B h1{font-family:"DM Serif Display";font-weight:400;font-size:132px;line-height:1.0}
+.B .rule{border-top:6px solid #111;border-bottom:2px solid #111;height:14px;margin:26px 0}
+.B .mast{font-family:"DM Serif Display";font-size:64px;text-align:center}
+.B .ph{background:linear-gradient(160deg,#f1f1ee,#c9c9c2);border:4px solid #111}.B .ph .bump{background:#dcdcd5;border:3px solid #111}
+.B .ph.pm{background:linear-gradient(160deg,#4a4a4a,#111)}.B .ph.pm .bump{background:#333}
+.B .big{font-family:"DM Serif Display";font-size:300px;line-height:.9;color:#d90a0a}
+.B .chip{display:block;font-size:38px;font-weight:600;padding:14px 0;border-bottom:2px solid #111}
+.B .chip b{color:#d90a0a;margin-right:16px}
+.B .cmp td{border-bottom:2px solid #111}
+.B .vs{font-family:"DM Serif Display";font-size:110px;font-style:italic;color:#d90a0a}
+.B .diff{border:5px solid #d90a0a;color:#d90a0a;font-family:"DM Serif Display";font-size:84px;padding:12px 34px;display:inline-block}
+
+/* ---------- C: Pastel kart ---------- */
+.C{background:linear-gradient(170deg,#c8b6ff 0%,#ffc8dd 55%,#ffe3c2 100%);color:#1b1340;font-family:Poppins}
+.C .acc,.C .acc2{color:#6a3df0}
+.C h1{font-weight:800;font-size:120px;line-height:1.02}
+.C .card{background:rgba(255,255,255,.82);border-radius:48px;padding:48px;box-shadow:0 20px 50px rgba(80,40,160,.18)}
+.C .ph{background:linear-gradient(160deg,#ffffff,#d9d2ff)}.C .ph .bump{background:#ece8ff}
+.C .ph.pm{background:linear-gradient(160deg,#5b4bb5,#2a1f6b)}.C .ph.pm .bump{background:#4a3c9c}
+.C .big{font-weight:800;font-size:280px;line-height:.9;color:#6a3df0}
+.C .chip{display:inline-block;background:#1b1340;color:#fff;border-radius:999px;padding:14px 30px;font-size:32px;font-weight:700;margin:0 12px 16px 0}
+.C .cmp td{border-bottom:2px dashed #b9a8f0}
+.C .vs{font-weight:800;font-size:100px;color:#ff5c9a}
+.C .diff{background:#1b1340;color:#fff;font-weight:800;font-size:72px;padding:18px 40px;border-radius:999px;display:inline-block}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+const q=new URLSearchParams(location.search),S=q.get('s')||'A',F=q.get('f')||'1';
+const phone=(pro)=>`<div class="ph ${pro?'pm':''}"><div class="bump ${pro?'pro':''}">${'<div class="l"></div>'.repeat(pro?3:2)}</div></div>`;
+const SRC1='Kaynak: Counterpoint Research, Küresel Model Satış Takibi 2026 Ç1–Ç2';
+const frames={
+'1':()=>`<div class="handle">@herkesintercihi</div>
+  ${S==='B'?'<div class="mast">Herkesin Tercihi</div><div class="rule"></div>':''}
+  <div class="tag acc" style="margin-top:${S==='B'?40:160}px">Ocak–Haziran 2026 küresel satış verileri</div>
+  <h1 style="margin-top:30px">2026'da dünyada en çok satan telefon <span class="acc2">hangisi?</span></h1>
+  <div style="flex:1;display:flex;align-items:flex-end;justify-content:center;gap:50px;padding-bottom:80px">
+    <div style="transform:rotate(-8deg)">${phone(false)}</div><div style="transform:rotate(8deg) translateY(-40px)">${phone(true)}</div></div>
+  <div class="src">${SRC1}</div>`,
+'2':()=>`<div class="handle">@herkesintercihi</div>
+  ${S==='B'?'<div class="mast">Herkesin Tercihi</div><div class="rule"></div>':''}
+  <div ${S==='C'?'class="card"':''} style="margin-top:${S==='B'?10:80}px">
+  <div class="row"><div><div class="tag acc">Dünyada 1 numara</div>
+    <h1 style="margin-top:24px">iPhone 17</h1></div>${S==='C'?'':`<div style="transform:scale(.62);transform-origin:right top;margin-bottom:-240px">${phone(false)}</div>`}</div>
+  <div class="row" style="align-items:flex-end;margin-top:30px"><div class="big">%6</div>
+    <div style="font-size:40px;font-weight:700;line-height:1.25;width:52%;padding-bottom:30px">Satılan her 100 akıllı telefondan 6'sı</div></div>
+  ${S==='A'?'<div style="display:flex;gap:10px;margin:10px 0 30px">'+Array.from({length:20},(_,i)=>`<div class="bar" style="flex:1;opacity:${i<1?1:.18}"></div>`).join('')+'</div>':''}
+  <div style="font-size:38px;font-weight:600;margin:20px 0 34px">≈ 16,6 milyon adet / çeyrek<span style="opacity:.6">*</span></div>
+  <div class="tag" style="margin-bottom:18px;opacity:.75">Neden bu kadar tercih ediliyor?</div>
+  ${['<b>01</b>120 Hz ekran artık temel modelde','<b>02</b>256 GB ile başlıyor','<b>03</b>İki adet 48 MP kamera','<b>04</b>A19 çip, aynı başlangıç fiyatı'].map(x=>`<span class="chip">${S==='B'?x:x.replace(/<b>.*?<\/b>/,'')}</span>`).join('')}
+  <div class="row" style="margin-top:40px;font-size:40px"><span style="opacity:.75">Türkiye fiyatı</span><b class="acc">99.999 TL</b></div>
+  </div>
+  <div class="src">${SRC1}. *IDC'nin Ç2 2026 pazar toplamı (276,3 mn) ile tahmin. Fiyat: Apple Türkiye 256 GB liste fiyatı, Kasım 2026.</div>`,
+'3':()=>`<div class="handle">@herkesintercihi</div>
+  ${S==='B'?'<div class="mast">Herkesin Tercihi</div><div class="rule"></div>':''}
+  <div ${S==='C'?'class="card"':''} style="margin-top:${S==='B'?10:60}px">
+  <div class="tag acc" style="text-align:center">1. ile 2. arasındaki fark</div>
+  <div class="row" style="margin:30px 0 10px;justify-content:space-around">
+    <div style="text-align:center"><div style="transform:scale(.6);transform-origin:center bottom;margin-top:-250px">${phone(false)}</div><div style="font-size:40px;font-weight:800;margin-top:14px">#1 iPhone 17</div></div>
+    <div class="vs">VS</div>
+    <div style="text-align:center"><div style="transform:scale(.6);transform-origin:center bottom;margin-top:-250px">${phone(true)}</div><div style="font-size:40px;font-weight:800;margin-top:14px">#2 17 Pro Max</div></div></div>
+  <table class="cmp">
+   <tr><td>Ekran</td><td>6,3"</td><td>6,9"</td></tr>
+   <tr><td>İşlemci</td><td>A19</td><td>A19 Pro</td></tr>
+   <tr><td>Arka kamera</td><td>2 × 48 MP</td><td>3 × 48 MP</td></tr>
+   <tr><td>Yakınlaştırma</td><td>2×</td><td>8×</td></tr>
+   <tr><td>Türkiye fiyatı</td><td class="acc">99.999 TL</td><td class="acc2">106.999 TL</td></tr>
+  </table>
+  <div style="text-align:center;margin-top:44px"><div class="tag" style="margin-bottom:12px;opacity:.75">Fiyat farkı</div><div class="diff">≈ 7.000 TL</div></div>
+  </div>
+  <div class="src">Sıralama: Counterpoint Research 2026 Ç1–Ç2. Fiyatlar: Apple TR liste (iPhone 17, 256 GB), Akakçe en düşük satıcı 18.11.2026 (17 Pro Max, 256 GB).</div>`
+};
+document.body.className=S;
+document.getElementById('root').innerHTML=`<div class="f">${frames[F]()}</div>`;
+</script></body></html>
