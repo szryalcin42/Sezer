@@ -23,17 +23,22 @@
 
 ## Paylaşım metni (caption)
 
-Dua ettin, bekledin… ama cevap gecikti. 🌙
+Allah neden bazen geciktirir? 🌙
 
-Gecikme ret değildir. Hiçbir dua boşa gitmez: ya hemen verilir, ya ahirete saklanır, ya da senden bir kötülük uzaklaştırılır.
+Dua ettin, bekledin… ama cevap gecikti. Unutma: gecikme ret değildir.
+
+Peygamberimiz (s.a.v.) buyurdu: "Sizden biri 'Dua ettim de kabul olunmadı' diye acele etmedikçe duası kabul olunur." (Buhârî, Müslim)
+
+Hiçbir dua boşa gitmez. Ya hemen verilir, ya ahirete saklanır, ya da senden bir kötülük uzaklaştırılır. (Ahmed b. Hanbel)
 
 "Hoşlanmadığınız bir şey sizin için hayırlı olabilir. Allah bilir, siz bilmezsiniz." (Bakara, 216)
 
 Sabırla dua etmeye devam et. En güzel vakit, O'nun takdir ettiği vakittir. 🤲
 
-Bu videoyu duası gecikmiş birine gönder. 💛
+💛 Duası gecikmiş birine gönder.
+🔖 Kaydet, umudun azaldığında yeniden izle.
 
-#dua #sabır #tevekkül #ayet #hadis #islam #birduraktv #dini #reels #manevi #huzur
+#dua #sabır #tevekkül #ayet #birduraktv
 
 ## Yeniden üretmek
 
