@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAKLI KİM? Marka Kitabı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, sharp, playful: a sports-arena rulebook for a debate page
+   IDEA a match poster: two corners (Kırmızı köşe vs Mavi köşe), a scoreboard and a judge's stamp
+   PICTURE a live Instagram post mock-up of a case, split in two colours, with a vote bar you can press
+   COLOUR white ground, ink #121212, red corner #ff3b2f, blue corner #2747ff, verdict yellow #ffd400
+   TYPE Archivo 900 for display, Inter for text
+   LAYOUT laptop: title + manifesto left, phone post right inside a split colour band; phone: title, post, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#121212,#f2f2f2);--mute:light-dark(#5b5b63,#a4a4ad);--line:light-dark(#e4e4e8,#2a2a31);--card:light-dark(#f6f6f8,#18181d);--red:#ff3b2f;--blue:#2747ff;--yel:#ffd400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--mute)}
+/* hero */
+.hero{background:linear-gradient(90deg,var(--red) 0 50%,var(--blue) 50% 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(56px,9vw,112px)}
+.hero h1 span{display:block;font-size:.34em;font-weight:700;letter-spacing:0;margin-top:14px;max-width:16ch}
+.hero p{font-size:17px;color:#fff;max-width:46ch}
+.pill{display:inline-block;background:#fff;color:#121212;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;margin:4px 6px 0 0}
+/* post mock */
+.phone{background:#fff;color:#121212;border-radius:28px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);max-width:400px;justify-self:center;width:100%}
+.ph-top{display:flex;align-items:center;gap:10px;padding:2px 4px 10px;font-size:14px;font-weight:600}
+.av{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--red) 0 50%,var(--blue) 50%);display:grid;place-items:center;color:#fff;font:900 12px Archivo,sans-serif}
+.post{aspect-ratio:4/5;border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr 1fr;position:relative;background:#121212;color:#fff}
+.case{padding:16px;font:700 18px/1.2 Archivo,sans-serif;text-align:center;background:#121212}
+.case small{display:block;font:600 12px Inter,sans-serif;color:var(--yel);margin-bottom:6px}
+.side{border:0;cursor:pointer;color:#fff;font:900 clamp(20px,5vw,28px)/1.1 Archivo,sans-serif;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px;position:relative}
+.side small{font:500 13px Inter,sans-serif;opacity:.9}
+.side.a{background:var(--red)}.side.b{background:var(--blue)}
+.side:focus-visible{outline:4px solid var(--yel);outline-offset:-4px}
+.side .pct{position:absolute;right:14px;bottom:10px;font-size:34px;opacity:0;transition:opacity .3s}
+.voted .side .pct{opacity:1}
+.stamp{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%) rotate(-12deg);border:4px solid var(--yel);color:var(--yel);font:900 22px Archivo,sans-serif;padding:4px 14px;border-radius:8px;background:rgba(18,18,18,.85);opacity:0;pointer-events:none}
+.voted .stamp{opacity:1;animation:stamp .35s ease-out}
+@keyframes stamp{from{transform:translate(-50%,-50%) rotate(-12deg) scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.voted .stamp{animation:none}}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:12px 4px 6px}
+.bar i{display:block;transition:width .5s}
+.ph-meta{font-size:13px;padding:4px;color:#444}
+.ph-meta b{color:#121212}
+/* nav */
+.nav{display:flex;gap:6px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:99px;background:var(--card)}
+.nav a:hover{background:var(--line)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+/* shift */
+.shift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.shift div{border-radius:16px;padding:20px;background:var(--card)}
+.shift div:last-child{background:#121212;color:#fff}
+.shift ul{margin:8px 0 0;padding-left:18px}
+.shift li{margin:6px 0}
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px;counter-reset:s}
+.st{border-radius:16px;padding:16px;background:var(--card);position:relative}
+.st b{display:block;font:900 22px Archivo,sans-serif;margin-bottom:6px}
+.st:nth-child(odd) b{color:var(--red)}.st:nth-child(even) b{color:var(--blue)}
+.st:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:16px;font-weight:900;color:var(--mute)}
+/* formats */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:20px}
+.fm{border-radius:16px;padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;color:#fff}
+.tag.r{background:var(--red)}.tag.b{background:var(--blue)}.tag.y{background:var(--yel);color:#121212}
+.ex{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px;margin-top:auto}
+/* pillars */
+.rows{margin-top:18px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.5em;gap:12px;align-items:center}
+.row .tr{height:26px;background:var(--card);border-radius:6px;overflow:hidden}
+.row .tr i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.row:nth-child(odd) .tr i{background:var(--red)}
+.row span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.row small{display:block;color:var(--mute);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.no{background:var(--card);border-radius:16px;padding:20px}
+.no li{margin:6px 0}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td:first-child{font-weight:700;white-space:nowrap}
+/* identity */
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.sw div{border-radius:14px;padding:14px;height:110px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;font-weight:600;color:#fff}
+.voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.voice div{border-radius:12px;padding:12px 14px;font-size:15px}
+.yes{background:color-mix(in srgb,var(--blue) 12%,var(--bg))}.nope{background:color-mix(in srgb,var(--red) 12%,var(--bg));text-decoration:line-through;text-decoration-color:var(--red)}
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:16px;padding:0;list-style:none}
+.qs li{background:var(--card);border-radius:12px;padding:14px 16px;font-weight:600}
+.qs li small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:4px}
+/* phases */
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.ph>div{border-top:6px solid var(--red);padding-top:12px}
+.ph>div:nth-child(2){border-color:var(--yel)}.ph>div:nth-child(3){border-color:var(--blue)}
+.ph ul{padding-left:18px;margin:6px 0 0}.ph li{margin:5px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:16px}
+.kpi div{border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font:900 26px Archivo,sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.copy{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.copy:focus-visible,.nav a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+pre{background:var(--card);border-radius:12px;padding:16px;white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;margin:12px 0 0}
+footer{background:#121212;color:#fff}
+footer h2{color:#fff}
+footer p{color:#ccc}
+@media(max-width:900px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.st::after{display:none}.ph{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero{background:linear-gradient(180deg,var(--red) 0 55%,var(--blue) 55% 100%)}.hero .wrap,.two,.shift{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}.row{grid-template-columns:minmax(0,1fr) 3em}.row .tr{grid-column:1/-1;grid-row:2}.voice{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>HAKLI KİM?<span>Soru sorulan değil, taraf tutulan sayfa.</span></h1>
+      <p style="margin-top:22px">Her gönderi bir dava, her takipçi bir hakem. Sayfa cevap vermez: iki köşeyi kurar, insanları taraf seçmeye, yorumda savunmaya ve “bak işte!” diye arkadaşına göndermeye zorlar. Ertesi gün mahkeme kararını açıklar.</p>
+      <div><span class="pill">Kırmızı köşe vs Mavi köşe</span><span class="pill">Topluluk kararı</span><span class="pill">Gönderilmek için yapılmış</span></div>
+    </div>
+    <div class="phone" id="phone">
+      <div class="ph-top"><div class="av">H?</div>haklikim<span style="margin-left:auto;color:#888;font-weight:500">Dava #014</span></div>
+      <div class="post">
+        <div class="case"><small>HAKEM SENSİN · Takipçi davası</small>Arkadaşım 3 kişilik hesapta sadece kendi yediğini ödemek istiyor.</div>
+        <button class="side a" data-v="a" aria-label="Kırmızı köşeye oy ver">A · Haklı<small>Ne yediysen onu ödersin.</small><span class="pct" id="pa"></span></button>
+        <button class="side b" data-v="b" aria-label="Mavi köşeye oy ver">B · Haksız<small>Masa bir bütündür, eşit bölünür.</small><span class="pct" id="pb"></span></button>
+        <div class="stamp" id="stamp">KARAR</div>
+      </div>
+      <div class="bar"><i id="ba" style="width:50%;background:var(--red)"></i><i id="bb" style="width:50%;background:var(--blue)"></i></div>
+      <div class="ph-meta" id="meta"><b>Bir köşe seç.</b> Yorumda tarafını A ya da B ile başlat. Hep hesabı bölen arkadaşına gönder.</div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Bölümler">
+  <a href="#konum">Konum</a><a href="#dongu">Döngü</a><a href="#kimlik">Kimlik</a><a href="#formatlar">Formatlar</a><a href="#konular">Konular</a><a href="#takvim">Takvim</a><a href="#plan">90 gün</a><a href="#gelir">Gelir</a><a href="#ilk">İlk 12 dava</a>
+</nav>
+
+<section class="band" id="konum"><div class="wrap">
+  <h2>Soru-cevap hesabı değil, bir arena</h2>
+  <p class="lede">Soru-cevap hesabını insanlar okur ve geçer. Arenada ise taraf tutar, kaybetmemek için geri gelir. Fark bu üç şeyde: her içerik iki seçenekle biter, söz topluluktadır ve her dava bir sonuçla kapanır.</p>
+  <div class="shift">
+    <div><h3>Sıradan soru-cevap hesabı</h3><ul><li>“Sizce hangisi?” diye sorar, cevabı kimse hatırlamaz</li><li>Yorumlar dağınık, kimse kimseye cevap vermez</li><li>Sonuç yok, hikâye yarıda kalır</li><li>Beğeni toplar, paylaşım toplamaz</li></ul></div>
+    <div><h3>HAKLI KİM?</h3><ul><li>Her dava iki köşe: Kırmızı (A) ve Mavi (B)</li><li>Yorumlar tarafa göre ayrılır, en iyi savunma ödüllenir</li><li>48 saat içinde “Karar” gönderisi: davayı kapatır</li><li>Arkadaşına göndermek bir hamle: “sen de bunu yapıyorsun”</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="dongu" style="background:var(--card)"><div class="wrap">
+  <h2>Her dava aynı beş adımlık döngüden geçer</h2>
+  <p class="lede">Algoritma paylaşımı, yorumu ve geri dönüşü ödüllendirir. Döngünün her adımı bunlardan birini üretir.</p>
+  <div class="loop">
+    <div class="st" style="background:var(--bg)"><b>1. Dava</b>Bir cümlelik, iki tarafı da savunulabilir bir durum. Takipçiden gelirse daha iyi.</div>
+    <div class="st" style="background:var(--bg)"><b>2. Taraf</b>Story anketi ve gönderide A/B. Seçim tek dokunuş, düşünmeden yapılır.</div>
+    <div class="st" style="background:var(--bg)"><b>3. Savunma</b>Yorum “A:” veya “B:” ile başlar. Karşı tarafa cevap vermek teşvik edilir.</div>
+    <div class="st" style="background:var(--bg)"><b>4. Gönder</b>“Bunu hep yapan arkadaşına gönder.” Paylaşım, dava kanıtı gibi kullanılır.</div>
+    <div class="st" style="background:var(--bg)"><b>5. Karar</b>Oy yüzdesi, haftanın avukatı yorumu ve kaybeden tarafın en iyi argümanı.</div>
+  </div>
+</div></section>
+
+<section class="band" id="kimlik"><div class="wrap two">
+  <div>
+    <h2>Kimlik: iki köşe, bir hakem</h2>
+    <p>Görsel dil tek bir fikre dayanır: ekran ikiye bölünür. Kırmızı ve mavi asla karışmaz, sarı yalnızca karar anında görünür. Akışta tek kare görüldüğünde bile hesap tanınır.</p>
+    <div class="sw">
+      <div style="background:var(--red)">Kırmızı köşe · A<br>#FF3B2F</div>
+      <div style="background:var(--blue)">Mavi köşe · B<br>#2747FF</div>
+      <div style="background:var(--yel);color:#121212">Karar damgası<br>#FFD400</div>
+      <div style="background:#121212;border:1px solid var(--line)">Dava zemini<br>#121212</div>
+    </div>
+    <p><b>Kullanıcı adı:</b> @haklikim, yedekler @hakli.kim, @haklikimtr. <b>Yazı:</b> Archivo Black başlık, Inter metin. <b>Logo:</b> ortadan ikiye bölünmüş “H?” rozeti.</p>
+    <p><b>Bio:</b> Her gün bir dava. Hakem sensin. ⚖️ Davanı DM'den gönder, kararı 48 saatte açıklıyoruz.</p>
+  </div>
+  <div>
+    <h3>Ses tonu: hakem, taraf değil</h3>
+    <p>Sayfa kimsenin tarafını tutmaz, kışkırtır ama küçümsemez. Mahalle maçının hakemi gibi: esprili, adil, biraz şov yapan.</p>
+    <div class="voice">
+      <div class="yes">“Kırmızı köşe sahaya çıktı. Mavi, savunman hazır mı?”</div>
+      <div class="nope">“Sizce de bu çok saçma değil mi?”</div>
+      <div class="yes">“Mahkeme kararını verdi: %71 haklı. İtiraz eden yoruma.”</div>
+      <div class="nope">“Bu davranışı yapanlar gerçekten kötü insanlar.”</div>
+      <div class="yes">“Azınlık raporu: Kaybeden tarafın en sağlam savunması bu.”</div>
+      <div class="nope">“Yorum yapmayı unutmayın, beğenmeyi unutmayın!”</div>
+    </div>
+    <p class="note">Sabit terimler: dava, köşe, hakem, savunma, karar, itiraz, avukat. Takipçilere “jüri” denir.</p>
+  </div>
+</div></section>
+
+<section class="band" id="formatlar" style="background:var(--card)"><div class="wrap">
+  <h2>Yedi tekrar eden format, her biri bir işe yarar</h2>
+  <p class="lede">Seri isimleri sabit kalır ki takipçi neyle karşılaşacağını bilsin ve geri gelsin.</p>
+  <div class="grid" id="fmts"></div>
+</div></section>
+
+<section class="band" id="konular"><div class="wrap two">
+  <div>
+    <h2>Konular: herkesin yaşadığı, kimsenin emin olmadığı</h2>
+    <p>İyi dava iki kriteri geçer: herkes bir kez yaşamıştır ve iki taraf da savunulabilir. %90'a %10 biten dava kötü davadır; hedef %40 ile %60 arası.</p>
+    <div class="rows" id="rows"></div>
+  </div>
+  <div class="no">
+    <h3>Kırmızı çizgiler</h3>
+    <p>Marka güvenliği ve topluluğun sağlığı için bu davalar açılmaz:</p>
+    <ul>
+      <li>Siyaset, din, etnik köken ve cinsel yönelim üzerinden taraf tutturmak</li>
+      <li>Gerçek, tanınabilir özel kişiler: takipçi davalarında isim, yüz ve ekran görüntüsündeki bilgiler silinir</li>
+      <li>Şiddet, istismar veya hukuki suç içeren durumlar “taraf” konusu olamaz</li>
+      <li>Ünlüleri linç etmeye dönüşen gündem davaları</li>
+    </ul>
+    <h3 style="margin-top:16px">Yorum kuralları (sabitlenmiş story)</h3>
+    <ul><li>Fikre saldır, kişiye değil</li><li>Hakaret eden yorum gizlenir, tekrarında engellenir</li><li>Gizli kelime filtresi açık: küfür ve hedef gösterme</li></ul>
+  </div>
+</div></section>
+
+<section class="band" id="takvim" style="background:var(--card)"><div class="wrap">
+  <h2>Haftalık takvim: günde bir dava, her dava kapanır</h2>
+  <p class="lede">Her gün en az bir story anketi. Pazartesi açılan dava, salı kararla kapanır; ritim takipçiyi her gün geri çağırır.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Gün</th><th>Akış gönderisi</th><th>Story</th><th>Amaç</th></tr></thead>
+    <tbody id="cal"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>İlk 90 gün: önce alışkanlık, sonra topluluk, sonra ölçek</h2>
+  <div class="ph">
+    <div><h3>1–30. gün · Arenayı kur</h3><ul><li>Açılıştan önce 12 gönderi hazır (aşağıdaki liste)</li><li>Günde 1 reels/carousel + 3–5 story anketi</li><li>Her yoruma ilk saatte cevap; kanıtlı tartışmayı ateşle</li><li>Öne çıkanlar: Davalar · Kararlar · Avukatlar · Dava Gönder</li></ul></div>
+    <div><h3>31–60. gün · Jüriyi büyüt</h3><ul><li>Takipçi davası oranını %50'ye çıkar</li><li>“Haftanın Avukatı” rozeti ve story'de etiketleme</li><li>Sokak röportajı formatı “Yüzleşme” başlar</li><li>Benzer kitleli 3 hesapla ortak gönderi (Collab)</li></ul></div>
+    <div><h3>61–90. gün · Ligi aç</h3><ul><li>“Davalar Ligi”: 8 klasik dava eleme usulü, her gün bir maç</li><li>İçerik üreticilerle “konuk hakem” bölümleri</li><li>İlk marka davası denemesi (gelir bölümü)</li><li>En iyi 10 davadan yıllık “Büyük Duruşma” planı</li></ul></div>
+  </div>
+  <h3 style="margin-top:28px">Takip edilecek ölçüler</h3>
+  <p>Beğeni ikincil. Bu sayfanın kaderini paylaşım ve yorum belirler.</p>
+  <div class="kpi">
+    <div><b>Paylaşım / erişim</b><span>Gönderinin kaç kez gönderildiği. Ana ölçü; formatları buna göre sırala.</span></div>
+    <div><b>Yorum / erişim</b><span>Yorumların kaçı cevap içeriyor? Zincir uzadıkça dava iyidir.</span></div>
+    <div><b>Oy dengesi</b><span>Story anketi %40–60 arasında mı? Değilse dava çok kolaydı.</span></div>
+    <div><b>Gelen dava</b><span>Haftalık DM ile gelen dava sayısı. Topluluğun sahiplendiğinin işareti.</span></div>
+  </div>
+  <p class="note">Hedef değerleri ilk 4 haftanın kendi ortalamana göre koy; her ay en zayıf %20'lik formatı değiştir.</p>
+</div></section>
+
+<section class="band" id="gelir" style="background:var(--card)"><div class="wrap two">
+  <div>
+    <h2>Gelir: markalar da dava açar</h2>
+    <p>Reklam, formatın içine girer: marka bir davanın konusu olur, sayfanın sesi değişmez. Her zaman “İş birliği” etiketiyle.</p>
+    <ul>
+      <li><b>Sponsorlu dava:</b> Yemek uygulaması → “Ananas pizzaya konur mu?” · Bankacılık → “Hesabı bölmek mi, sırayla ısmarlamak mı?”</li>
+      <li><b>Lig sponsoru:</b> Davalar Ligi'nin her maçında tek marka</li>
+      <li><b>Ürün:</b> “Haklıyım” / “Haksızım” kupaları, tişörtleri, ikili set</li>
+      <li><b>Sonrası:</b> Arkadaş grupları için masa oyunu ya da kart destesi</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Açılış gönderisi metni</h3>
+    <pre id="cap">Mahkeme açıldı. ⚖️
+
+Burada kimse cevap vermez. İki köşe var:
+🔴 A – Kırmızı köşe
+🔵 B – Mavi köşe
+
+Tarafını seç, yorumu A: ya da B: ile başlat, savun.
+En iyi savunma “Haftanın Avukatı” olur.
+48 saat sonra karar açıklanır.
+
+Davan mı var? DM'den gönder, kimliğini saklarız.
+Bu sayfayı tartışmayı en çok seven arkadaşına gönder.
+
+#haklıkim #hangitaraftasın #tartışma</pre>
+    <p style="margin-top:10px"><button class="copy" id="cp">Metni kopyala</button> <span id="cpm" class="note" aria-live="polite"></span></p>
+  </div>
+</div></section>
+
+<section class="band" id="ilk"><div class="wrap">
+  <h2>Açılış için ilk 12 dava</h2>
+  <p class="lede">Hepsi dengeli, herkesin yaşadığı ve gönderilmeye uygun. Altlarında her iki köşenin cümlesi var.</p>
+  <ul class="qs" id="qs"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <h2>Sıradaki adım</h2>
+  <p>Bu kitaptaki renk ve dille ilk 3 dava için carousel ve reels şablonu, ardından açılış haftasının 7 story anketi.</p>
+</div></footer>
+
+<script>
+{
+const F=[
+ ["Hakem Sensin","r","Takipçiden gelen gerçek durum, anonim. Sayfanın kalbi ve DM'leri dolduran format.","“Sevgilim doğum günümde arkadaşlarıyla maça gitti.”"],
+ ["50/50","b","Carousel: her kartta bir mini dava, A/B. Kaydedilip arkadaş grubunda oynanır.","10 kart: “Sinemada kolçak kimin?” ve dokuz benzeri"],
+ ["Karar","y","Dünkü davanın sonucu: yüzde, en iyi savunma, damga. Döngüyü kapatır, geri dönüşü öğretir.","“KARAR: %63 haksız. Avukat: @…”"],
+ ["Yüzleşme","r","Reels: iki kişi kameraya karşı, 30 saniyede kendi köşesini savunur. Sokakta ya da stüdyoda.","İki ev arkadaşı: bulaşık kimde?"],
+ ["Azınlık Raporu","b","Kaybeden tarafın en sağlam argümanı. Kaybetmenin de değerli olduğunu gösterir, yorumu besler.","“%22 ama haklı olabilirler, çünkü…”"],
+ ["Haftanın Davası","y","Story'de 5 adım: olay, iki tanık, anket, itiraz kutusu. Pazar günü büyük karar.","Düğünde zarf miktarı neye göre belirlenir?"],
+ ["Davalar Ligi","r","8 klasik dava eleme usulü kapışır. Aylık turnuva, her gün bir maç.","Çeyrek final: “Mesajı görüp cevap vermemek” vs “Sesli mesaj”"]];
+document.getElementById('fmts').innerHTML=F.map(f=>`<div class="fm"><span class="tag ${f[1]}">${f[0]}</span><p style="margin:4px 0 8px">${f[2]}</p><div class="ex">${f[3]}</div></div>`).join('');
+
+const P=[["İlişkiler ve flört","sevgili, eski, ilk buluşma",30],["Arkadaşlık","hesap, sır, söz",20],["Aile ve akraba","bayram, düğün, kaynana",15],["İş ve okul","patron, grup ödevi, mesai",15],["Gündelik görgü","toplu taşıma, sinema, komşu",15],["Hafif gündem","dizi finali, maç, trend",5]];
+document.getElementById('rows').innerHTML=P.map(p=>`<div class="row"><span><b>${p[0]}</b><small>${p[1]}</small></span><span class="tr"><i style="width:${p[2]/30*100}%"></i></span><span>%${p[2]}</span></div>`).join('');
+
+const C=[["Pazartesi","Hakem Sensin (carousel)","Anket + “itiraz” soru kutusu","Haftayı güçlü bir davayla aç"],["Salı","Karar + Azınlık Raporu","Haftanın Davası 1. adım","Döngüyü kapat"],["Çarşamba","Yüzleşme (reels)","Bu mu o mu? anket serisi","Keşfet erişimi"],["Perşembe","50/50 (10 kartlı carousel)","Kartlardan 3'ü anket olarak","Kaydetme ve paylaşım"],["Cuma","Hakem Sensin (reels, dış ses)","Haftanın Davası tanıklar","Hafta sonu öncesi gönderim"],["Cumartesi","Davalar Ligi maçı","Lig tablosu","Seri izleme alışkanlığı"],["Pazar","Haftanın Davası büyük karar","Haftanın Avukatı ilanı","Topluluğu ödüllendir"]];
+document.getElementById('cal').innerHTML=C.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const Q=[["Ananas pizzaya konur mu?","A: Tatlı tuzlu güzeldir · B: Pizzaya saygısızlık"],["Kim davet ettiyse o mu öder?","A: Davet eden öder · B: Herkes kendi payını"],["Sevgilinin telefonunu karıştırmak","A: Asla, güven meselesi · B: Şüphe varsa hakkın"],["Eski sevgiliyle arkadaş kalınır mı?","A: Olgun insanlar kalır · B: Biten bitmiştir"],["Görüldü atıp sonra cevap vermek","A: Herkesin işi var · B: Saygısızlık"],["Uçakta koltuğu yatırmak","A: Bilet benim · B: Arkadakini düşün"],["Grup ödevinde hiçbir şey yapmayanın adını yazmak","A: Yazılmaz, hak etmedi · B: Grup grup sayılır"],["Bayramda el öpmek yerine tokalaşmak","A: Zaman değişti · B: Gelenek gelenektir"],["Sesli mesaj göndermek","A: Hızlı ve samimi · B: Yaz bunu, dinleyemem"],["Mesai sonrası iş mesajına cevap vermek","A: Takım ruhu · B: Mesai bitti"],["Düğüne davetsiz +1 götürmek","A: Bir kişi fark etmez · B: Masa sayılı"],["Dizinin sonunu spoiler yemeden izlemeyen arkadaş","A: Bir hafta yeter · B: Herkes kendi hızında"]];
+document.getElementById('qs').innerHTML=Q.map(q=>`<li>${q[0]}<small>${q[1]}</small></li>`).join('');
+
+const phone=document.getElementById('phone');
+const set=(a)=>{const b=100-a;document.getElementById('ba').style.width=a+'%';document.getElementById('bb').style.width=b+'%';document.getElementById('pa').textContent='%'+a;document.getElementById('pb').textContent='%'+b};
+let votes={a:1384,b:2161};
+const vote=(v)=>{votes[v]++;const a=Math.round(votes.a/(votes.a+votes.b)*100);set(a);phone.classList.add('voted');
+ const st=document.getElementById('stamp');st.textContent=a>=50?'KARAR: HAKLI':'KARAR: HAKSIZ';
+ document.getElementById('meta').innerHTML=`<b>${(votes.a+votes.b).toLocaleString('tr-TR')} jüri oy verdi.</b> Sen ${v==='a'?'Kırmızı':'Mavi'} köşedesin. Örnek oy sayıları.`;
+ try{localStorage.setItem('hk-vote',v)}catch(e){}};
+document.querySelectorAll('.side').forEach(b=>b.addEventListener('click',()=>{if(!phone.classList.contains('voted'))vote(b.dataset.v)}));
+try{const s=localStorage.getItem('hk-vote');if(s==='a'||s==='b'){votes[s]--;vote(s)}}catch(e){}
+
+document.getElementById('cp').addEventListener('click',async()=>{const m=document.getElementById('cpm');try{await navigator.clipboard.writeText(document.getElementById('cap').textContent);m.textContent='Kopyalandı.'}catch(e){m.textContent='Kopyalanamadı; metni seçip kopyala.'}});
+}
+</script>
+</body>
+</html>
