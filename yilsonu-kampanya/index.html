@@ -232,25 +232,9 @@ body.rec #hint{display:none}
   <section class="scene" data-s="13.6" data-d="4.1">
     <div class="tint" style="background:radial-gradient(circle at 50% 30%,rgba(255,143,171,.5),transparent 62%)"></div>
     <div id="stacks"></div>
-    <div class="abs pop" data-t="13.75" style="left:200px;top:330px"><div class="sq" id="piggy">
-      <svg width="680" height="540" viewBox="0 0 680 540">
-        <path d="M80 270 q-60 -10 -50 -60 q10 -40 50 -20" fill="none" stroke="#FF6F91" stroke-width="16" stroke-linecap="round"/>
-        <rect x="150" y="380" width="70" height="120" rx="30" fill="#ff7aa0"/><rect x="420" y="380" width="70" height="120" rx="30" fill="#ff7aa0"/>
-        <rect x="230" y="400" width="66" height="110" rx="30" fill="#FF8FAB"/><rect x="345" y="400" width="66" height="110" rx="30" fill="#FF8FAB"/>
-        <ellipse cx="330" cy="280" rx="260" ry="190" fill="#FF8FAB"/>
-        <ellipse cx="300" cy="230" rx="180" ry="90" fill="#ffb3c6" opacity=".55"/>
-        <path d="M430 120 L470 30 L520 140Z" fill="#FF6F91"/>
-        <ellipse cx="590" cy="290" rx="70" ry="80" fill="#FF6F91"/>
-        <ellipse cx="570" cy="290" rx="12" ry="22" fill="#b83b62"/><ellipse cx="612" cy="290" rx="12" ry="22" fill="#b83b62"/>
-        <circle cx="480" cy="230" r="22" fill="#2b2250"/><circle cx="487" cy="222" r="7" fill="#fff"/>
-        <circle cx="470" cy="320" r="30" fill="#ff5c8a" opacity=".55"/>
-        <path d="M455 365 q35 28 75 4" fill="none" stroke="#b83b62" stroke-width="9" stroke-linecap="round"/>
-        <rect x="250" y="88" width="150" height="22" rx="11" fill="#9c2f55"/>
-      </svg></div></div>
-    <div id="coins"></div>
-    <div class="cx fade" data-t="13.9" style="top:900px"><div class="pill" style="background:#fff;color:var(--coral);font-size:76px">Min.</div></div>
-    <div class="cx shadow pop" data-t="13.9" style="top:1040px"><div class="count"><span id="num">0</span> TL<small>'den</small></div></div>
-    <div class="cx shadow rise" data-t="15.6" style="top:1250px;font-size:96px">başlayan ödemelerle</div>
+    <div class="cx fade" data-t="13.9" style="top:600px"><div class="pill" style="background:#fff;color:var(--coral);font-size:76px">Min.</div></div>
+    <div class="cx shadow pop" data-t="13.9" style="top:740px"><div class="count"><span id="num">0</span> TL<small>'den</small></div></div>
+    <div class="cx shadow rise" data-t="15.6" style="top:950px;font-size:96px">başlayan ödemelerle</div>
     <div id="spark4"></div>
   </section>
 
@@ -506,16 +490,13 @@ function build() {
   el(s3, 'div', 'abs', 'left:330px;top:1800px;width:420px;height:40px;border-radius:50%;background:rgba(0,0,0,.25)');
 
   /* scene 4 coins + stacks */
-  for (let i = 0; i < 6; i++) el($('coins'), 'div', 'coin', `left:${470 + (i % 2 ? 8 : -8)}px;top:330px;animation-delay:${13.95 + i * .3}s`, '₺');
-  $('piggy').style.animation = Array(6).fill('squish .35s ease-out').join(',');
-  $('piggy').style.animationDelay = Array.from({ length: 6 }, (_, i) => (14.6 + i * .3) + 's').join(',');
   [[70, 1440, 7, 14.2], [230, 1520, 5, 14.5], [760, 1480, 6, 14.35], [900, 1540, 4, 14.65]].forEach(([x, y, n, t]) => {
     const s = el($('stacks'), 'div', 'abs rise', `left:${x}px;top:${y}px;animation-delay:${t}s`);
     let svg = `<svg width="130" height="${n * 26 + 60}">`;
     for (let k = n - 1; k >= 0; k--) { const yy = k * 26 + 30; svg += `<ellipse cx="65" cy="${yy + 18}" rx="60" ry="20" fill="#c98f00"/><rect x="5" y="${yy}" width="120" height="18" fill="#e0a800"/><ellipse cx="65" cy="${yy}" rx="60" ry="20" fill="#FFD23F" stroke="#c98f00" stroke-width="3"/>`; }
     s.innerHTML = svg + '</svg>';
   });
-  burst($('spark4'), 540, 1130, 15.95, { n: 22, dist: 420, size: 22 });
+  burst($('spark4'), 540, 830, 15.95, { n: 22, dist: 420, size: 22 });
 
   /* scene 5 pages */
   const pc = ['#FF9F1C', '#4CC9F0', '#9B5DE5', '#FF8FAB', '#2EC4B6', '#5CC96B'];
