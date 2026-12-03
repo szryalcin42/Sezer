@@ -1,0 +1,216 @@
+{
+ "version": "1.0",
+ "project_id": "turk-kahvesi-kopuk-v2",
+ "decisions": [
+  {
+   "decision_id": "d1",
+   "stage": "proposal",
+   "category": "concept_selection",
+   "subject": "Concept",
+   "selected": "A",
+   "reason": "Kullanıcı seçimi",
+   "options_considered": [
+    {
+     "option_id": "A",
+     "label": "Kabarcığın yolculuğu",
+     "score": 1.0,
+     "reason": "hikâye + ayrışma"
+    },
+    {
+     "option_id": "B",
+     "label": "Kinetik tipografi",
+     "score": 0.7,
+     "reason": "hızlı format",
+     "rejected_because": "kullanıcı A'yı seçti"
+    },
+    {
+     "option_id": "C",
+     "label": "Laboratuvar kartları",
+     "score": 0.6,
+     "reason": "önceki yapının cilası",
+     "rejected_because": "kullanıcı A'yı seçti"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d2",
+   "stage": "proposal",
+   "category": "render_runtime_selection",
+   "subject": "Render runtime",
+   "selected": "hyperframes",
+   "reason": "Organik kabarcık hareketi ve serbest tipografi HTML/GSAP'a daha uygun; kullanıcı onayladı",
+   "options_considered": [
+    {
+     "option_id": "hyperframes",
+     "label": "HyperFrames",
+     "score": 1.0,
+     "reason": "HTML/GSAP organik hareket"
+    },
+    {
+     "option_id": "remotion",
+     "label": "Remotion",
+     "score": 0.7,
+     "reason": "kart/grafik bileşenleri, kelime bazlı altyazı",
+     "rejected_because": "kullanıcı HyperFrames seçti"
+    },
+    {
+     "option_id": "ffmpeg",
+     "label": "FFmpeg",
+     "score": 0.1,
+     "reason": "yalnız kesme/birleştirme",
+     "rejected_because": "hareket odaklı brief için yetersiz"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d3",
+   "stage": "proposal",
+   "category": "composition_mode",
+   "subject": "Composition authoring mode",
+   "selected": "atelier",
+   "reason": "Önceki reel'den belirgin farklı, sıfırdan görsel dil",
+   "options_considered": [
+    {
+     "option_id": "atelier",
+     "label": "Atelier",
+     "score": 1.0,
+     "reason": "özgün"
+    },
+    {
+     "option_id": "templated",
+     "label": "Templated",
+     "score": 0.5,
+     "reason": "hızlı",
+     "rejected_because": "aynı görünüm riski"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d4",
+   "stage": "proposal",
+   "category": "voice_selection",
+   "subject": "Narration TTS provider",
+   "selected": "reuse_existing_elevenlabs",
+   "reason": "Ücretsiz ve hazır; kullanıcı onayladı",
+   "options_considered": [
+    {
+     "option_id": "reuse_existing_elevenlabs",
+     "label": "Mevcut ElevenLabs kaydı",
+     "score": 1.0,
+     "reason": "ücretsiz"
+    },
+    {
+     "option_id": "elevenlabs_new",
+     "label": "Yeni ElevenLabs",
+     "score": 0.5,
+     "reason": "yeni metin",
+     "rejected_because": "kredi harcar"
+    },
+    {
+     "option_id": "piper_tr",
+     "label": "Piper Türkçe",
+     "score": 0.3,
+     "reason": "yerel",
+     "rejected_because": "model indirme ağ izni gerektiriyordu"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d5",
+   "stage": "proposal",
+   "category": "music_source",
+   "subject": "Background music",
+   "selected": "pixabay_music",
+   "reason": "Telifsiz, ücretsiz; kullanıcı onayladı",
+   "options_considered": [
+    {
+     "option_id": "pixabay_music",
+     "label": "Pixabay",
+     "score": 1.0,
+     "reason": "telifsiz"
+    },
+    {
+     "option_id": "none",
+     "label": "Müziksiz",
+     "score": 0.3,
+     "reason": "sade",
+     "rejected_because": "kullanıcı müzik istedi"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d6",
+   "stage": "script",
+   "category": "approval_policy",
+   "subject": "Remaining gates",
+   "selected": "pre_authorized",
+   "reason": "Kullanıcı: 'Onay , 1 kalan onayları atla' — metin onaylandı, kalan kapılar önceden yetkilendirildi",
+   "options_considered": [
+    {
+     "option_id": "pre_authorized",
+     "label": "Kalan onayları atla",
+     "score": 1.0,
+     "reason": "kullanıcı isteği"
+    },
+    {
+     "option_id": "per_gate",
+     "label": "Her kapıda onay",
+     "score": 0.2,
+     "reason": "varsayılan",
+     "rejected_because": "kullanıcı atlamayı seçti"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d7",
+   "stage": "script",
+   "category": "music_source",
+   "subject": "Background music",
+   "selected": "elevenlabs_music_v2_5",
+   "reason": "Pixabay otomatik istekleri 403 ile reddediyor (bot koruması); kullanıcı seçenek 1'i onayladı",
+   "options_considered": [
+    {
+     "option_id": "elevenlabs_music_v2_5",
+     "label": "ElevenLabs Music v2.5 (≈$0.16)",
+     "score": 1.0,
+     "reason": "en iyi sonuç"
+    },
+    {
+     "option_id": "pixabay_music",
+     "label": "Pixabay",
+     "score": 0.0,
+     "reason": "telifsiz",
+     "rejected_because": "pixabay.com otomatik istekleri 403 ile reddediyor"
+    },
+    {
+     "option_id": "byo",
+     "label": "Kullanıcı parçası",
+     "score": 0.5,
+     "reason": "ücretsiz",
+     "rejected_because": "kullanıcı 1'i seçti"
+    },
+    {
+     "option_id": "none",
+     "label": "Müziksiz",
+     "score": 0.3,
+     "reason": "sade",
+     "rejected_because": "kullanıcı 1'i seçti"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  }
+ ]
+}
