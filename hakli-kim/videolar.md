@@ -1,159 +1,158 @@
 # HAKLI KİM? — Video Senaryoları (Sezon 1)
 
-Her video aynı iskeletle akar (30–40 sn, 9:16):
+Ton: Arkadaş sohbeti gibi. Sayfa kimsenin tarafını tutmaz, iki görüşü de en güçlü haliyle anlatır ve sözü izleyiciye bırakır.
+
+Her video aynı akışla ilerler (30–40 sn, 9:16):
 
 | Süre | Bölüm | Ekranda |
 |---|---|---|
-| 0–3 sn | **Kanca** | Siyah zemin, büyük beyaz soru, altında "HAKLI KİM?" |
-| 3–10 sn | **Dava** | Kısa, tanıdık bir olay (takipçi davası gibi anlatılır) |
-| 10–18 sn | **🔴 Kırmızı köşe (A)** | Ekran kırmızı, A tarafının en güçlü savunması |
-| 18–26 sn | **🔵 Mavi köşe (B)** | Ekran mavi, B tarafının en güçlü savunması |
-| 26–32 sn | **Hakem notu** | Sarı damga: bir bilgi, bir ters köşe ya da kritik soru |
-| 32–38 sn | **Çağrı** | "A mı B mi? Yorumda savun. Karar 48 saat sonra." |
+| 0–3 sn | **Soru** | Büyük harflerle soru |
+| 3–10 sn | **Olay** | Herkesin bir yerden tanıdığı kısa bir hikâye |
+| 10–18 sn | **🔴 Bir taraf** | Kırmızı ekran, birinci görüş |
+| 18–26 sn | **🔵 Öbür taraf** | Mavi ekran, ikinci görüş |
+| 26–32 sn | **Düşündüren soru** | Meseleyi bir adım ileri taşıyan tek cümle |
+| 32–38 sn | **Sen?** | "Sen hangi taraftasın? Yorumlara yaz." |
 
-Sabit kapanış cümlesi (dış ses):
-> "Tarafını seç, yorumu A ya da B ile başlat. Bunu tartışman gereken kişiye gönder. Karar 48 saat sonra."
+Sabit kapanış (dış ses):
+> "Sen hangi taraftasın? Yorumlara yaz, bunu konuşman gereken kişiye de gönder."
+
+Ertesi gün: story'de anket sonucu ve en çok beğenilen iki yorum (biri her taraftan).
 
 ---
 
 ## 1 · Eşinin telefonunu karıştırmak suç mu?
 
-**Kanca:** "Eşinin telefonunu karıştırmak… suç mu?"
+**Soru:** "Eşinin telefonunu karıştırmak… suç mu?"
 
-**Dava:** "Ayşe, kocasının telefonunda gece yarısı gelen mesajları merak etti. O uyurken şifreyi girdi ve okudu. Sabah kocası fark etti, kıyamet koptu."
+**Olay:** "Ayşe, kocasının telefonuna gece yarısı gelen mesajları merak etti. O uyurken şifreyi girdi, mesajları okudu. Sabah kocası fark etti ve ortalık karıştı."
 
-**🔴 A — Hakkı var:** "Evlilikte gizli saklı olmaz. Saklayacak bir şeyin yoksa neden kızıyorsun? Şüphe varsa öğrenmek en doğal hak."
+**🔴 Karıştırabilir:** "Evlilikte gizli saklı olmaz. Saklayacak bir şeyin yoksa neden kızıyorsun? İçinde şüphe varsa öğrenmek istemek çok doğal."
 
-**🔵 B — Hakkı yok:** "Evli olmak, birinin özel alanını ortadan kaldırmaz. Güvenmiyorsan konuşursun, gizlice karıştırmazsın. Asıl ihanet güveni bozmaktır."
+**🔵 Karıştıramaz:** "Evlenmek, birinin özel alanını ortadan kaldırmaz. Güvenmiyorsan konuşursun, gizlice telefonuna bakmazsın. Güveni asıl bozan bu."
 
-**Hakem notu:** "Hukuken ince bir çizgi: izinsiz telefon karıştırmak, eşin bile olsa, özel hayatın gizliliğini ihlal kapsamında suç sayılabiliyor."
-> ⚠️ Yayından önce bir avukata teyit ettir (TCK 134 ve ilgili maddeler). Yanlış hukuki bilgi sayfanın güvenilirliğini bitirir.
+**Düşündüren soru:** "Bir de işin kanun tarafı var: izinsiz telefon karıştırmak, eşin bile olsa suç sayılabiliyor. Bunu biliyor muydun?"
+> ⚠️ Bu cümleyi yayından önce bir avukata doğrulat (TCK 134). Emin değilsen "Peki aynısını o sana yapsa?" ile değiştir.
 
-**Açıklama:** Şüphe mi haklı, mahremiyet mi? 🔴 A: Hakkı var · 🔵 B: Hakkı yok. Yorumu A: ya da B: ile başlat. Bunu eşine gönder 👀
-**Story anketi:** "Eşinin telefonunu karıştırır mısın?" → Gerekirse evet / Asla
-**Sabit yorum:** "Haftanın Avukatı bu davadan seçilecek. En iyi savunmayı yaz ⚖️"
+**Açıklama:** Merak mı haklı, mahremiyet mi? 🔴 Karıştırabilir · 🔵 Karıştıramaz. Yorumlara yaz, eşine de gönder 👀
+**Story anketi:** "Eşinin telefonuna bakar mısın?" → Gerekirse evet / Asla
 
 ---
 
 ## 2 · Hesabı her zaman erkek mi ödemeli?
 
-**Kanca:** "İlk buluşma. Hesap geldi. Kim ödeyecek?"
+**Soru:** "İlk buluşma. Hesap geldi. Kim ödemeli?"
 
-**Dava:** "Can ile Elif üçüncü kez buluşuyor. Hesap masaya gelince Elif cüzdanına bile uzanmadı. Can 'Hep ben mi ödeyeceğim?' diye sordu."
+**Olay:** "Can ile Elif üçüncü kez buluşuyor. Hesap masaya gelince Elif cüzdanına uzanmadı bile. Can da 'Hep ben mi ödeyeceğim?' diye sordu."
 
-**🔴 A — Evet, erkek öder:** "Bu bir centilmenlik, bir gelenek. Davet eden ve kur yapan taraf öder. Kadın da başka şekillerde emek veriyor."
+**🔴 Erkek öder:** "Bu bir incelik, bir gelenek. Davet eden öder. Kadın da ilişkiye başka şekillerde emek veriyor."
 
-**🔵 B — Hayır, eşit olmalı:** "Kadın da çalışıyor, kazanıyor. 2026'dayız. Eşitlik isteyen, hesapta da eşitliği kabul eder. Sırayla ya da yarı yarıya."
+**🔵 Eşit olmalı:** "Kadın da çalışıyor, kazanıyor. Eşitlik istiyorsak hesapta da eşit olmalı. Ya sırayla ya yarı yarıya."
 
-**Hakem notu:** "Çoğu çift ilk buluşmada erkeğin ödemesini bekliyor ama ilişki ilerledikçe 'hep o ödüyor' en sık kavga sebeplerinden biri oluyor. Asıl soru: ne zamana kadar?"
+**Düşündüren soru:** "İlk buluşmada belki erkek öder… Peki bir yıl sonra da hep o mu ödemeli?"
 
-**Açıklama:** Centilmenlik mi, eşitlik mi? 🔴 A: Erkek öder · 🔵 B: Eşit bölünür. Hep hesaptan kaçan arkadaşını etiketle 😏
+**Açıklama:** İncelik mi, eşitlik mi? 🔴 Erkek öder · 🔵 Eşit bölünür. Hep hesaptan kaçan arkadaşını etiketle 😏
 **Story anketi:** "İlk buluşmada hesap?" → Erkek öder / Yarı yarıya
-**Ek anket (ertesi gün):** "Peki 1 yıl sonra?"
 
 ---
 
 ## 3 · Arkadaşına borç verdin, geri istedin. Ayıp mı?
 
-**Kanca:** "Arkadaşına borç verdin. Geri istemek… ayıp mı?"
+**Soru:** "Arkadaşına borç verdin. Geri istemek ayıp mı?"
 
-**Dava:** "Mert, en yakın arkadaşına 15 bin lira verdi. Aradan 8 ay geçti, arkadaşı tatile gitti, yeni telefon aldı ama borçtan hiç söz etmedi. Mert sordu, arkadaşı 'Bu kadar mı önemliydi?' dedi ve küstü."
+**Olay:** "Mert en yakın arkadaşına 15 bin lira verdi. Aradan 8 ay geçti. Arkadaşı tatile gitti, yeni telefon aldı ama borçtan hiç söz etmedi. Mert sorunca arkadaşı 'Bu kadar mı önemliydi?' deyip küstü."
 
-**🔴 A — Ayıp değil, hakkı:** "Borç borçtur. Asıl ayıp, tatile gidip borcunu unutmak. İstemek değil, istetmek ayıp."
+**🔴 Ayıp değil:** "Borç borçtur. Asıl ayıp tatile gidip borcunu unutmak. İstemek değil, istetmek ayıp."
 
-**🔵 B — Yolu vardı:** "Arkadaşlıkta zamanlama önemli. Biraz daha sabır, daha nazik bir dil… Para için dostluk bitirilir mi?"
+**🔵 Biraz ayıp:** "Arkadaşlıkta zamanlama önemli. Biraz daha sabır, biraz daha nazik bir dil… Para yüzünden dostluk biter mi?"
 
-**Hakem notu:** "Atasözü bunun için var: 'Borç veren dostunu kaybeder.' Ama soru şu: Kaybettiğin gerçekten dost muydu?"
+**Düşündüren soru:** "'Borç veren dostunu kaybeder' derler. Ama kaybettiğin gerçekten dost muydu?"
 
-**Açıklama:** 🔴 A: İstemek hakkı · 🔵 B: Dostluk paradan önemli. Sana borcu olan arkadaşına gönder, belki anlar 😅
+**Açıklama:** 🔴 İstemek hakkı · 🔵 Dostluk paradan önemli. Sana borcu olan arkadaşına gönder, belki anlar 😅
 **Story anketi:** "Borcunu unutan arkadaşa ne yaparsın?" → Açıkça isterim / Beklerim
 
 ---
 
 ## 4 · Kayınvalide her şeye karışabilir mi?
 
-**Kanca:** "Kayınvalide… her şeye karışabilir mi?"
+**Soru:** "Kayınvalide her şeye karışabilir mi?"
 
-**Dava:** "Zeynep'in kayınvalidesi haber vermeden geliyor, buzdolabını açıyor, perdeleri değiştirmeyi öneriyor, torununun adını bile kendisi koymak istiyor. Eşi ise 'Annem iyi niyetli' diyor."
+**Olay:** "Zeynep'in kayınvalidesi haber vermeden geliyor, buzdolabını açıyor, perdeleri değiştirmeyi öneriyor. Torununun adını bile kendisi koymak istiyor. Eşi ise 'Annem iyi niyetli' diyor."
 
-**🔴 A — Karışabilir, büyüğüdür:** "Tecrübeli, oğlunu büyütmüş, aileyi düşünüyor. Saygı gösterilir; söylediklerini dinlemek kimseyi küçültmez."
+**🔴 Karışabilir:** "O bir büyük, tecrübeli, oğlunu büyütmüş. Aileyi düşünüyor. Söylediklerini dinlemek kimseyi küçültmez."
 
-**🔵 B — Sınır şart:** "Evlilik iki kişiliktir. Yeni bir yuva kuruldu, kararlar orada verilir. Sınırı çizmesi gereken de eşi."
+**🔵 Karışamaz:** "Evlilik iki kişilik. Yeni bir yuva kuruldu, kararlar orada verilir. Sınırı çizmesi gereken de eşi."
 
-**Hakem notu:** "Bu davada asıl sanık belki de kayınvalide değil, araya girmeyen eş. Sence?"
+**Düşündüren soru:** "Belki asıl sorun kayınvalide değil, araya girmeyen eştir. Sence?"
 
-**Açıklama:** 🔴 A: Büyüğüdür, karışır · 🔵 B: Sınır şart. Kayınvalidene değil, eşine gönder 😄
+**Açıklama:** 🔴 Büyüğüdür, karışır · 🔵 Sınır şart. Kayınvalidene değil, eşine gönder 😄
 **Story anketi:** "Haber vermeden gelen kayınvalide?" → Kapı her zaman açık / Önce arasın
-**Not:** Takipçi kayınvalide hikâyeleri çok gelir, "Hakem Sensin" serisi için ayrı bir klasöre topla.
 
 ---
 
 ## 5 · Aldatan birini affetmek hata mı?
 
-**Kanca:** "Aldatıldın. Affetmek… hata mı?"
+**Soru:** "Aldatıldın. Affetmek hata mı?"
 
-**Dava:** "Selin, 6 yıllık eşinin onu aldattığını öğrendi. Eşi pişman, ağlıyor, terapiye gitmeye hazır. İki çocukları var. Selin'in ailesi 'Affet' diyor, arkadaşları 'Sakın' diyor."
+**Olay:** "Selin, 6 yıllık eşinin onu aldattığını öğrendi. Eşi pişman, ağlıyor, terapiye gitmeye hazır. İki çocukları var. Selin'in ailesi 'Affet' diyor, arkadaşları 'Sakın' diyor."
 
-**🔴 A — Hata, bir kere giden yine gider:** "Güven kırılan cam gibidir, yapıştırırsın ama çatlak kalır. Affeden, her gece aynı soruyla uyur."
+**🔴 Hata:** "Güven kırılan cam gibidir, yapıştırırsın ama çatlak kalır. Affeden, her gece aynı soruyla uyur."
 
-**🔵 B — Hata değil, herkes ikinci şansı hak eder:** "Bir hata bir hayatı tanımlamaz. Gerçekten pişmansa ve emek veriyorsa, aileyi kurtarmak cesarettir, zayıflık değil."
+**🔵 Hata değil:** "Tek bir hata bütün bir hayatı tanımlamaz. Gerçekten pişmansa ve emek veriyorsa, aileyi kurtarmaya çalışmak cesarettir."
 
-**Hakem notu:** "Burada doğru cevap yok, ama kritik bir fark var: tek seferlik hata mı, uzun süreli ikili hayat mı? Senin kararını bu değiştirir mi?"
+**Düşündüren soru:** "Bir kerelik hata ile yıllarca süren bir ikili hayat aynı şey mi? Senin cevabını bu değiştirir mi?"
 
-**Açıklama:** 🔴 A: Affetmek hata · 🔵 B: İkinci şans hakkı. Bu davada nezaketle tartışalım 🤍
+**Açıklama:** 🔴 Affetmek hata · 🔵 Herkes ikinci şansı hak eder. Bu konuda nazik tartışalım 🤍
 **Story anketi:** "Aldatan eşi affeder misin?" → Asla / Duruma göre
-**Moderasyon:** Hassas konu. Gizli kelime filtresini kontrol et, kişisel saldırıları hemen gizle.
+**Not:** Hassas konu. O gün yorum filtresini sıkı tut, kişisel saldırıları hemen gizle.
 
 ---
 
 ## 6 · Düğüne çağrılmayan arkadaş küsmekte haklı mı?
 
-**Kanca:** "Düğününe çağırmadın. Arkadaşın küstü. Haklı mı?"
+**Soru:** "Düğününe çağırmadın, arkadaşın küstü. Haklı mı?"
 
-**Dava:** "Burak, düğününü 80 kişilik yaptı. Lise arkadaşı Emre listede yoktu. Emre fotoğrafları Instagram'da gördü ve Burak'ı her yerden engelledi."
+**Olay:** "Burak düğününü 80 kişilik yaptı. Lise arkadaşı Emre listede yoktu. Emre fotoğrafları Instagram'da gördü ve Burak'ı her yerden engelledi."
 
-**🔴 A — Haklı, küser:** "Yıllarca aynı sıra, aynı maç, aynı dertler… Ve hayatının en önemli gününde yoksun. Bu, 'sen benim için önemli değilsin' demek."
+**🔴 Haklı:** "Yıllarca aynı sıra, aynı maç, aynı dertler… Ve hayatının en önemli gününde yoksun. Bu, 'sen benim için önemli değilsin' demek."
 
-**🔵 B — Haksız, anlaması lazım:** "Bütçe var, mekân var, aile listesi var. Herkesi çağırmak mümkün değil. Bir davetiye, yıllık dostluktan önemli olamaz."
+**🔵 Haksız:** "Bütçe var, mekân var, ailenin listesi var. Herkesi çağırmak mümkün değil. Bir davetiye, yılların arkadaşlığından önemli olamaz."
 
-**Hakem notu:** "Belki asıl mesele davet değil, haber vermemek. Önceden bir telefon açılsaydı, bu dava açılır mıydı?"
+**Düşündüren soru:** "Belki asıl mesele davet değil, haber vermemek. Önceden bir telefon açılsaydı küser miydi?"
 
-**Açıklama:** 🔴 A: Küsmekte haklı · 🔵 B: Abartıyor. Düğününe çağırmadığın arkadaşına gönder… cesaretin varsa 😬
-**Story anketi:** "Davet edilmedin, ne yaparsın?" → Küserim / Anlarım
+**Açıklama:** 🔴 Küsmekte haklı · 🔵 Abartıyor. Düğününe çağırmadığın arkadaşına gönder… cesaretin varsa 😬
+**Story anketi:** "Düğüne çağrılmasan?" → Küserim / Anlarım
 
 ---
 
-## Sırada bekleyen davalar (aynı ton: evlilik, aile, para, sadakat)
+## Sıradaki konular (aynı ton: evlilik, aile, para, sadakat)
 
-| No | Başlık | 🔴 A | 🔵 B |
+| No | Başlık | 🔴 | 🔵 |
 |---|---|---|---|
 | 7 | Eşinin maaşını bilmek hakkın mı? | Evlilikte her şey ortak | Kazancı onun |
 | 8 | Düğün takıları kimin? Gelinin mi, çiftin mi? | Gelinin | Ortak |
 | 9 | Evliyken karşı cinsten arkadaşla görüşmek | Normal | Sınırı aşar |
 | 10 | Bayramda önce kimin ailesine gidilir? | Erkeğin | Sırayla |
-| 11 | Sevgilinin eski sevgilisini takip etmesi | Sorun değil | Hemen bırakmalı |
+| 11 | Sevgilinin, eski sevgilisini takip etmesi | Sorun değil | Hemen bırakmalı |
 | 12 | Kardeşine kefil olmamak ayıp mı? | Ayıp | Akıllıca |
 | 13 | Annesini her gün arayan eş | Vefa | Fazla |
 | 14 | Evlilikte ortak hesap mı, ayrı hesap mı? | Ortak | Ayrı |
 | 15 | Eşinin şifrelerini bilmek şart mı? | Şart | Gereksiz |
-| 16 | Hediye beğenmediğini söylemek | Dürüstlük | Kalp kırmak |
-| 17 | Bebeğin adını kimin ailesi koyar? | Büyükler | Sadece anne baba |
+| 16 | Hediyeyi beğenmediğini söylemek | Dürüstlük | Kalp kırmak |
+| 17 | Bebeğin adını kim koyar? | Büyükler | Sadece anne baba |
 | 18 | Evlenmeden önce aynı evde yaşamak | Mantıklı | Doğru değil |
-| 19 | Eşinin ailesine "anne, baba" demek zorunda mısın? | Saygı gereği | Zorunlu değil |
-| 20 | Eski sevgiliden gelen düğün davetine gitmek | Olgunluk | Gidilmez |
-
-> Not: 8 numaralı davada (düğün takıları) yerleşik bir Yargıtay içtihadı var. Hakem notunda kullanmadan önce bir avukata doğrulat.
+| 19 | Eşinin anne babasına "anne, baba" demek zorunda mısın? | Saygı gereği | Zorunlu değil |
+| 20 | Eski sevgilinin düğün davetine gitmek | Olgunluk | Gidilmez |
 
 ---
 
-## Yayın sırası önerisi (ilk 2 hafta)
+## Yayın sırası önerisi (ilk hafta)
 
 | Gün | Video | Neden |
 |---|---|---|
 | 1 | 2 · Hesabı erkek mi ödemeli? | En geniş kitle, en hızlı yorum |
-| 2 | Karar: 2 + yeni dava 3 · Borç | Döngüyü kur |
+| 2 | 3 · Borç geri istemek | Herkesin yaşadığı bir durum |
 | 3 | 6 · Düğüne çağrılmayan arkadaş | Etiketleme potansiyeli yüksek |
-| 4 | 4 · Kayınvalide | Kadın kitlesinde yüksek paylaşım |
-| 5 | 1 · Telefon karıştırmak | Hukuki ters köşe, kaydetme alır |
-| 6 | 10 · Bayramda kimin ailesi | Hafif, eğlenceli |
-| 7 | 5 · Aldatan affedilir mi? | Haftanın büyük davası, pazar |
+| 4 | 4 · Kayınvalide | Paylaşılma potansiyeli yüksek |
+| 5 | 1 · Telefon karıştırmak | Şaşırtan bilgi, kaydedilir |
+| 6 | 10 · Bayramda kimin ailesi | Hafif ve eğlenceli |
+| 7 | 5 · Aldatan affedilir mi? | Haftanın en güçlü konusu |
