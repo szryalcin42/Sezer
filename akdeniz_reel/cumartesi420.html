@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#061a2b;}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    font-family:"Inter","Inter Display",sans-serif;color:#fff;}
+  canvas{position:absolute;left:0;top:0;}
+  .scene{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;
+    display:flex;flex-direction:column;align-items:center;}
+  .kicker{font-size:40px;font-weight:600;letter-spacing:8px;color:#5fd3c6;text-transform:uppercase;text-align:center;}
+  .h1{font-family:"Inter Display","Inter";font-weight:800;font-size:130px;line-height:1.02;text-align:center;letter-spacing:-2px;}
+  .h2{font-weight:700;font-size:60px;text-align:center;line-height:1.15;}
+  .sub{font-size:40px;font-weight:500;color:#b9d4e6;text-align:center;line-height:1.35;}
+  .gold{color:#f5c451;} .teal{color:#5fd3c6;}
+  .big{font-family:"Inter Display","Inter";font-weight:900;font-size:300px;line-height:1;letter-spacing:-8px;
+    font-variant-numeric:tabular-nums;}
+  .card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:36px;
+    padding:34px 44px;width:920px;box-sizing:border-box;}
+  .row{display:flex;justify-content:space-between;align-items:baseline;}
+  .lbl{font-size:38px;font-weight:600;color:#b9d4e6;}
+  .val{font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .brand{position:absolute;left:0;right:0;bottom:90px;text-align:center;font-size:34px;font-weight:600;
+    letter-spacing:4px;color:rgba(255,255,255,.55);}
+  #progress{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,#5fd3c6,#f5c451);}
+  .r{display:flex;align-items:center;width:980px;height:94px;}
+  .r .n{width:190px;font-size:36px;font-weight:700;}
+  .r .seg{width:74px;height:46px;border-radius:12px;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-right:18px;}
+  .r .bw{flex:1;height:42px;border-radius:21px;background:rgba(255,255,255,.07);position:relative;}
+  .r .bw>div{position:absolute;left:0;top:0;bottom:0;border-radius:21px;}
+  .r .v{width:220px;text-align:right;font-variant-numeric:tabular-nums;}
+  .r .v b{display:block;font-size:38px;font-weight:900;}
+  .r .v span{display:block;font-size:25px;font-weight:600;color:#b9d4e6;}
+  .ppl{display:flex;gap:4px;flex:1;align-items:center;}
+  .ppl i{display:block;width:22px;height:34px;border-radius:11px 11px 6px 6px;background:rgba(255,255,255,.12);}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+
+  <!-- S1 -->
+  <div class="scene" id="s1" style="justify-content:center;gap:36px">
+    <div class="kicker" id="s1k">Akdeniz Bölge · Cumartesi</div>
+    <div class="h1" id="s1t" style="font-size:110px">CUMARTESİ<br>HEDEFİ</div>
+    <div class="big gold" id="s1n">0</div>
+    <div class="h2" id="s1u">MİLYON TL</div>
+    <div class="sub" id="s1s" style="margin-top:20px"><b class="teal">12</b> şube · <b class="teal">120</b> personel · tek hedef</div>
+  </div>
+
+  <!-- S2: yöntem -->
+  <div class="scene" id="s2" style="padding-top:260px;gap:40px">
+    <div class="kicker">Hedef Dağılımı Nasıl Yapıldı?</div>
+    <div class="card" id="s2a"><div class="row"><span class="lbl">Şube hedefleri toplamı</span><span class="val">2.785 <span class="lbl">Mn</span></span></div></div>
+    <div class="card" id="s2b"><div class="row"><span class="lbl">Cumartesi hedefi</span><span class="val gold">420 <span class="lbl">Mn</span></span></div></div>
+    <div id="s2c" style="text-align:center;margin-top:30px">
+      <div class="sub">Her şube kendi hedefinin</div>
+      <div class="big teal" style="font-size:220px">%<span id="s2p">0</span></div>
+      <div class="sub">kadarını Cumartesi üretecek</div>
+    </div>
+    <div class="card" id="s2d" style="border-color:#f5c451"><div class="row"><span class="lbl">Kişi başı ortalama</span><span class="val gold"><span id="s2v">0</span> <span class="lbl">Mn TL</span></span></div></div>
+  </div>
+
+  <!-- S3: şube dağılımı -->
+  <div class="scene" id="s3" style="padding-top:150px">
+    <div class="kicker">Şube Cumartesi Hedefleri</div>
+    <div class="sub" style="font-size:32px;margin-top:12px">Şube hedefi × %15,08 · Mn TL</div>
+    <div id="t3" style="margin-top:36px"></div>
+  </div>
+
+  <!-- S4: kişi başı -->
+  <div class="scene" id="s4" style="padding-top:150px">
+    <div class="kicker">Kişi Başı Hedef</div>
+    <div class="sub" style="font-size:32px;margin-top:12px">Şube Cumartesi hedefi ÷ personel sayısı</div>
+    <div id="t4" style="margin-top:36px"></div>
+  </div>
+
+  <!-- S5: öne çıkanlar -->
+  <div class="scene" id="s5" style="padding-top:250px;gap:44px">
+    <div class="kicker">Yükü Taşıyanlar</div>
+    <div class="card" id="s5a" style="border-color:#f5c451">
+      <div class="lbl">3 A+ şube: Nalçacı · Denizli · Kepez</div>
+      <div class="row" style="margin-top:14px"><span class="val gold"><span id="s5v">0</span> <span class="lbl">Mn TL</span></span><span class="val teal">%<span id="s5p">0</span></span></div>
+      <div class="sub" style="text-align:left;font-size:32px">toplam hedefin payı</div>
+    </div>
+    <div class="card" id="s5b">
+      <div class="lbl">En yüksek kişi başı hedef</div>
+      <div class="row" style="margin-top:14px"><span class="val">Kepez</span><span class="val gold">4,25 <span class="lbl">Mn</span></span></div>
+    </div>
+    <div class="card" id="s5c">
+      <div class="lbl">En kalabalık ekip</div>
+      <div class="row" style="margin-top:14px"><span class="val">Nalçacı</span><span class="val teal">17 <span class="lbl">kişi</span></span></div>
+    </div>
+  </div>
+
+  <!-- S6: kapanış -->
+  <div class="scene" id="s6" style="justify-content:center;gap:40px">
+    <div id="s6cup" style="font-size:230px;line-height:1">🏆</div>
+    <div class="kicker" id="s6k">Emlak Katılım Güvencesiyle</div>
+    <div class="h1" id="s6t" style="font-size:110px">CUMARTESİ<br><span class="gold">420 MİLYON</span></div>
+    <div class="sub" id="s6s">Kişi başı ortalama 3,5 Mn TL</div>
+    <div class="h2" id="s6q" style="font-size:84px;margin-top:20px">Kazanan<br>kim olacak<span class="gold">?</span></div>
+  </div>
+
+  <div class="brand">AKDENİZ BÖLGE · EMLAK KATILIM</div>
+  <div id="progress"></div>
+</div>
+
+<script>
+// ===== VERİ =====
+const CMT = 420e6;
+const SUBE = [ // ad, segment, personel, şube hedefi (TL) — tablodan
+  ['Alanya','C',9,155e6],['Çallı','C',7,130e6],['Buca','B+',7,140e6],['Kepez','A+',14,395e6],
+  ['Isparta','B+',7,170e6],['Mevlana','B+',11,265e6],['Ereğli','C',8,130e6],['Karaman','C',6,140e6],
+  ['Nalçacı','A+',17,400e6],['Manavgat','A',8,210e6],['Antalya','A',10,250e6],['Denizli','A+',16,400e6]];
+// ================
+const TOPH = SUBE.reduce((a,s)=>a+s[3],0), TOPP = SUBE.reduce((a,s)=>a+s[2],0), ORAN = CMT/TOPH;
+const rows = SUBE.map(([n,g,p,h])=>({n,g,p,h,c:h*ORAN,k:h*ORAN/p}));
+
+const DUR = 32;
+window.BOUNDS = [0, 4, 9, 16, 23, 27.5, 32];
+const S = { s1:[0,4.2], s2:[3.8,9.2], s3:[8.8,16.2], s4:[15.8,23.2], s5:[22.8,27.7], s6:[27.3,33] };
+
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3);
+const eOutBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const fmt=(n,d=0)=>n.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const $=id=>document.getElementById(id);
+const bg=$('bg').getContext('2d');
+const SEGC={'A+':['#f5c451','#061a2b'],'A':['#ffd98a','#061a2b'],'B+':['#5fd3c6','#061a2b'],'C':['rgba(185,212,230,.35)','#fff']};
+const seg=g=>`<div class="seg" style="background:${SEGC[g][0]};color:${SEGC[g][1]}">${g}</div>`;
+
+const r3=[...rows].sort((a,b)=>b.c-a.c), M3=r3[0].c;
+r3.forEach((r,i)=>$('t3').insertAdjacentHTML('beforeend',
+  `<div class="r" id="a${i}"><div class="n">${r.n}</div>${seg(r.g)}<div class="bw"><div id="ab${i}" style="background:linear-gradient(90deg,#5fd3c6,#f5c451)"></div></div>
+   <div class="v"><b class="gold" id="av${i}">0</b><span>%${fmt(r.h/TOPH*100,1)} pay</span></div></div>`));
+const r4=[...rows].sort((a,b)=>b.k-a.k);
+r4.forEach((r,i)=>$('t4').insertAdjacentHTML('beforeend',
+  `<div class="r" id="b${i}"><div class="n">${r.n}</div>${seg(r.g)}<div class="ppl" id="bp${i}">${'<i></i>'.repeat(r.p)}</div>
+   <div class="v"><b id="bv${i}">0</b><span>${r.p} kişi</span></div></div>`));
+const TOP3 = rows.filter(r=>r.g==='A+').reduce((a,r)=>a+r.c,0);
+
+function sceneAlpha(t,[a,b]){ return Math.min(lin(t,a,a+0.35), 1-lin(t,b-0.35,b)); }
+function pop(el,t,start,dy=60,dur=0.6){
+  const p=lin(t,start,start+dur); const e=eOutBack(p);
+  el.style.opacity=clamp(p*1.6); el.style.transform=`translateY(${(1-e)*dy}px) scale(${0.9+0.1*e})`;
+}
+function drawBg(t){
+  const g=bg.createLinearGradient(0,0,0,1920);
+  g.addColorStop(0,'#04131f'); g.addColorStop(.55,'#082a40'); g.addColorStop(1,'#0b4a5e');
+  bg.fillStyle=g; bg.fillRect(0,0,1080,1920);
+  const r=bg.createRadialGradient(540+Math.sin(t*.4)*200,600,50,540,600,900);
+  r.addColorStop(0,'rgba(95,211,198,.18)'); r.addColorStop(1,'rgba(95,211,198,0)');
+  bg.fillStyle=r; bg.fillRect(0,0,1080,1920);
+  for(let k=0;k<4;k++){
+    bg.beginPath(); const base=1650+k*70, amp=22-k*3, sp=.8+k*.3; bg.moveTo(0,1920);
+    for(let x=0;x<=1080;x+=12) bg.lineTo(x, base+Math.sin(x/140+t*sp+k)*amp+Math.sin(x/60-t*1.3)*6);
+    bg.lineTo(1080,1920); bg.closePath(); bg.fillStyle=`rgba(95,211,198,${0.07+k*0.035})`; bg.fill();
+  }
+}
+
+function render(t){
+  drawBg(t);
+  for(const k in S) $(k).style.opacity=clamp(sceneAlpha(t,S[k]));
+  // S1
+  pop($('s1k'),t,0.2); pop($('s1t'),t,0.4,90,0.7); pop($('s1n'),t,0.9,80,0.7); pop($('s1u'),t,1.2); pop($('s1s'),t,1.8);
+  $('s1n').textContent=fmt(CMT/1e6*eInOut(lin(t,0.9,2.6)));
+  // S2
+  pop($('s2a'),t,4.1); pop($('s2b'),t,4.6); pop($('s2c'),t,5.3,60,0.7); pop($('s2d'),t,7.0);
+  $('s2p').textContent=fmt(ORAN*100*eOut(lin(t,5.4,6.8)),2);
+  $('s2v').textContent=fmt(CMT/TOPP/1e6*eOut(lin(t,7.1,8.2)),1);
+  // S3
+  r3.forEach((r,i)=>{ const st=9.2+i*0.3; pop($('a'+i),t,st,40,0.5);
+    const p=eOut(lin(t,st+0.2,st+1.2)); $('ab'+i).style.width=(r.c/M3*100*p)+'%'; $('av'+i).textContent=fmt(r.c/1e6*p,1)+' Mn'; });
+  // S4
+  r4.forEach((r,i)=>{ const st=16.2+i*0.3; pop($('b'+i),t,st,40,0.5);
+    const lit=Math.floor(r.p*eOut(lin(t,st+0.1,st+1.0)));
+    [...$('bp'+i).children].forEach((e,j)=>e.style.background=j<lit?(i===0?'#f5c451':'#5fd3c6'):'rgba(255,255,255,.12)');
+    $('bv'+i).textContent=fmt(r.k/1e6*eOut(lin(t,st+0.2,st+1.2)),2)+' Mn'; $('bv'+i).style.color=i===0?'#f5c451':'#fff'; });
+  // S5
+  pop($('s5a'),t,23.1,70,0.7); pop($('s5b'),t,24.2,70,0.7); pop($('s5c'),t,25.0,70,0.7);
+  $('s5v').textContent=fmt(TOP3/1e6*eOut(lin(t,23.3,24.5)),1);
+  $('s5p').textContent=fmt(TOP3/CMT*100*eOut(lin(t,23.3,24.5)),1);
+  // S6
+  pop($('s6cup'),t,27.7,120,0.9); pop($('s6k'),t,28.0); pop($('s6t'),t,28.2,90,0.8); pop($('s6s'),t,28.8); pop($('s6q'),t,29.4,80,0.8);
+  if(t>27.7) $('s6cup').style.transform+=` rotate(${Math.sin(t*3)*6}deg)`;
+  if(t>30.3) $('s6q').style.transform+=` scale(${1+0.04*Math.sin((t-30.3)*8)})`;
+  $('progress').style.width=(clamp(t/DUR)*1080)+'px';
+}
+window.render=render; window.DUR=DUR;
+if(!navigator.webdriver){ const st=performance.now(); (function loop(){ render(((performance.now()-st)/1000)%DUR); requestAnimationFrame(loop); })(); }
+</script>
+</body>
+</html>
