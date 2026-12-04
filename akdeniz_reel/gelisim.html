@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#061a2b;}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    font-family:"Inter","Inter Display",sans-serif;color:#fff;}
+  canvas{position:absolute;left:0;top:0;}
+  .scene{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;
+    display:flex;flex-direction:column;align-items:center;}
+  .kicker{font-size:40px;font-weight:600;letter-spacing:8px;color:#5fd3c6;text-transform:uppercase;text-align:center;}
+  .h1{font-family:"Inter Display","Inter";font-weight:800;font-size:130px;line-height:1.02;text-align:center;letter-spacing:-2px;}
+  .h2{font-weight:700;font-size:60px;text-align:center;line-height:1.15;}
+  .sub{font-size:40px;font-weight:500;color:#b9d4e6;text-align:center;line-height:1.35;}
+  .gold{color:#f5c451;} .teal{color:#5fd3c6;} .red{color:#ff7a6b;} .green{color:#7be08f;}
+  .big{font-family:"Inter Display","Inter";font-weight:900;font-size:220px;line-height:1;letter-spacing:-6px;
+    font-variant-numeric:tabular-nums;}
+  .card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:36px;
+    padding:34px 44px;width:920px;box-sizing:border-box;}
+  .row{display:flex;justify-content:space-between;align-items:baseline;}
+  .lbl{font-size:38px;font-weight:600;color:#b9d4e6;}
+  .val{font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .pill{display:inline-block;padding:16px 40px;border-radius:999px;font-size:56px;font-weight:900;
+    background:rgba(123,224,143,.15);border:3px solid #7be08f;color:#7be08f;font-variant-numeric:tabular-nums;}
+  .brand{position:absolute;left:0;right:0;bottom:90px;text-align:center;font-size:34px;font-weight:600;
+    letter-spacing:4px;color:rgba(255,255,255,.55);}
+  #progress{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,#5fd3c6,#f5c451);}
+  .legend{display:flex;gap:40px;font-size:32px;font-weight:600;color:#b9d4e6;margin-top:18px;}
+  .legend i{display:inline-block;width:30px;height:20px;border-radius:6px;margin-right:12px;vertical-align:middle;}
+  .gb{display:flex;align-items:center;width:960px;height:92px;}
+  .gb .n{width:200px;font-size:36px;font-weight:700;}
+  .gb .bars{flex:1;display:flex;flex-direction:column;gap:8px;}
+  .gb .k,.gb .a{height:26px;border-radius:13px;}
+  .gb .k{background:rgba(185,212,230,.45);} .gb .a{background:linear-gradient(90deg,#f5c451,#ffb347);}
+  .gb .v{width:200px;text-align:right;font-variant-numeric:tabular-nums;}
+  .gb .v b{display:block;font-size:34px;font-weight:900;color:#f5c451;}
+  .gb .v span{display:block;font-size:26px;font-weight:600;color:#b9d4e6;}
+  .dv{display:flex;align-items:center;width:960px;height:92px;}
+  .dv .n{width:200px;font-size:36px;font-weight:700;}
+  .dv .axis{position:relative;flex:1;height:44px;}
+  .dv .axis:before{content:"";position:absolute;left:16%;top:-24px;bottom:-24px;width:3px;background:rgba(255,255,255,.25);}
+  .dv .bar{position:absolute;top:0;bottom:0;border-radius:10px;}
+  .dv .v{width:190px;text-align:right;font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .two{display:flex;flex-direction:column;gap:34px;}
+  .chip{display:flex;justify-content:space-between;font-size:46px;font-weight:800;padding:10px 0;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+
+  <!-- S1 -->
+  <div class="scene" id="s1" style="justify-content:center;gap:40px">
+    <div class="kicker" id="s1k">Akdeniz Bölge · Şube Gelişimi</div>
+    <div class="h1" id="s1t">KASIM<br><span class="gold">vs</span><br>ARALIK</div>
+    <div class="sub" id="s1s">1–5 Kasım &nbsp;↔&nbsp; 1–4 Aralık<br><b class="teal">İkisi de 4 iş günü</b></div>
+  </div>
+
+  <!-- S2: toplam -->
+  <div class="scene" id="s2" style="padding-top:230px">
+    <div class="kicker">Bölge Toplam Ciro</div>
+    <div class="card" id="s2a" style="margin-top:60px">
+      <div class="row"><span class="lbl">1–5 Kasım</span><span class="val"><span id="s2k">0</span> <span class="lbl">Mn TL</span></span></div>
+    </div>
+    <div class="card" id="s2b" style="margin-top:30px;border-color:#f5c451">
+      <div class="row"><span class="lbl">1–4 Aralık</span><span class="val gold"><span id="s2r">0</span> <span class="lbl">Mn TL</span></span></div>
+    </div>
+    <div id="s2p" style="margin-top:80px"><span class="pill">▲ %<span id="s2pn">0</span></span></div>
+    <div class="sub" id="s2d" style="margin-top:60px">Günlük ortalama<br><b>25,2 Mn</b> → <b class="gold">39,8 Mn TL</b></div>
+  </div>
+
+  <!-- S3: şube karşılaştırma -->
+  <div class="scene" id="s3" style="padding-top:160px">
+    <div class="kicker">Şube Şube Ciro (Mn TL)</div>
+    <div class="legend"><span><i style="background:rgba(185,212,230,.6)"></i>1–5 Kasım</span><span><i style="background:#f5c451"></i>1–4 Aralık</span></div>
+    <div id="gb" style="margin-top:30px"></div>
+  </div>
+
+  <!-- S4: büyüme sıralaması -->
+  <div class="scene" id="s4" style="padding-top:160px">
+    <div class="kicker">Gelişim Oranı</div>
+    <div class="sub" style="font-size:34px;margin-top:14px">Aralık / Kasım değişim</div>
+    <div id="dv" style="margin-top:40px"></div>
+  </div>
+
+  <!-- S5: yıldızlar / dikkat -->
+  <div class="scene" id="s5" style="padding-top:230px;gap:50px">
+    <div class="card" id="s5a" style="border-color:#7be08f">
+      <div class="kicker" style="color:#7be08f;text-align:left">⭐ Yıldızlar</div>
+      <div class="chip"><span>Alanya</span><span class="green">+%195</span></div>
+      <div class="chip"><span>Kepez</span><span class="green">+%179</span></div>
+      <div class="chip"><span>Buca</span><span class="green">+%124</span></div>
+      <div class="chip"><span>Çallı</span><span class="green">+%100</span></div>
+    </div>
+    <div class="card" id="s5b" style="border-color:#ff7a6b">
+      <div class="kicker" style="color:#ff7a6b;text-align:left">⚠️ Odaklanılacak</div>
+      <div class="chip"><span>Nalçacı</span><span class="red">−%35</span></div>
+      <div class="chip"><span>Karaman</span><span class="red">−%22</span></div>
+      <div class="chip"><span>Ereğli</span><span class="red">−%9</span></div>
+    </div>
+  </div>
+
+  <!-- S6: tahmin -->
+  <div class="scene" id="s6" style="padding-top:230px">
+    <div class="kicker">Aralık Böyle Giderse</div>
+    <div class="sub" style="margin-top:20px">Tahmini ay sonu ciro</div>
+    <div class="big gold" id="s6n" style="margin-top:40px">0</div>
+    <div class="h2">MİLYON TL</div>
+    <div class="sub" style="font-size:32px;margin-top:16px">günde 39,8 Mn × 23 iş günü</div>
+    <div class="two" style="margin-top:80px">
+      <div class="card" id="s6a"><div class="row"><span class="lbl">Şube ortalaması (12)</span><span class="val teal"><span id="s6v">0</span> <span class="lbl">Mn</span></span></div></div>
+      <div class="card" id="s6b"><div class="row"><span class="lbl">Cumartesiler dahil</span><span class="val"><span id="s6c">0</span> <span class="lbl">Mn</span></span></div></div>
+    </div>
+  </div>
+
+  <!-- S7: şube tahminleri -->
+  <div class="scene" id="s7" style="padding-top:160px">
+    <div class="kicker">Tahmini Aralık Sonu</div>
+    <div class="sub" style="font-size:34px;margin-top:14px">Şube bazında, 23 iş günü (Mn TL)</div>
+    <div id="pj" style="margin-top:40px"></div>
+  </div>
+
+  <!-- S8: kapanış -->
+  <div class="scene" id="s8" style="justify-content:center;gap:40px">
+    <div id="s8cup" style="font-size:230px;line-height:1">🚀</div>
+    <div class="kicker" id="s8k">Emlak Katılım Güvencesiyle</div>
+    <div class="h1" id="s8t" style="font-size:110px">ARALIK<br><span class="gold">REKOR AYI</span></div>
+    <div class="sub" id="s8s">Aralık tahmini: <b class="gold">914,7 Mn TL</b></div>
+    <div class="h2" id="s8q" style="font-size:84px;margin-top:20px">Kazanan<br>kim olacak<span class="gold">?</span></div>
+  </div>
+
+  <div class="brand">AKDENİZ BÖLGE · EMLAK KATILIM</div>
+  <div id="progress"></div>
+</div>
+
+<script>
+// ===== VERİ (Mn TL) =====
+const KASIM = {'Nalçacı':15.24,'Mevlana':12.35,'Çallı':10.5,'Kepez':9.5,'Karaman':8.5,'Alanya':7.1,'Ereğli':5.5,'Antalya':5.3,'Isparta':5.11,'Manavgat':4.1,'Buca':9,'Denizli':8.72};
+const ARALIK= {'Nalçacı':9.95,'Mevlana':13.25,'Çallı':21,'Kepez':26.47,'Karaman':6.6,'Alanya':20.95,'Ereğli':5,'Antalya':9.6,'Isparta':9.4,'Manavgat':6.2,'Buca':20.15,'Denizli':10.5};
+const TOP_K = 100.933679, TOP_A = 159.075658;
+const GUN = 4, IS_GUNU = 23, CMT_DAHIL = 27; // Aralık 2026: 23 iş günü, +4 Cumartesi
+// =========================
+const PROJ = TOP_A/GUN*IS_GUNU, PROJ_C = TOP_A/GUN*CMT_DAHIL;
+
+const DUR = 40;
+window.BOUNDS = [0, 4, 9, 15, 21, 25.5, 30.5, 36, 40];
+const S = { s1:[0,4.2], s2:[3.8,9.2], s3:[8.8,15.2], s4:[14.8,21.2], s5:[20.8,25.7], s6:[25.3,30.7], s7:[30.3,36.2], s8:[35.8,41] };
+
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3);
+const eOutBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const fmt=(n,d=0)=>n.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const $=id=>document.getElementById(id);
+const bg=$('bg').getContext('2d');
+
+const names=Object.keys(ARALIK);
+const byA=[...names].sort((a,b)=>ARALIK[b]-ARALIK[a]);
+const ch=n=>(ARALIK[n]/KASIM[n]-1)*100;
+const byG=[...names].sort((a,b)=>ch(b)-ch(a));
+const MAXV=Math.max(...names.map(n=>Math.max(KASIM[n],ARALIK[n])));
+byA.forEach((n,i)=>$('gb').insertAdjacentHTML('beforeend',
+  `<div class="gb" id="g${i}"><div class="n">${n}</div><div class="bars"><div class="k" id="gk${i}"></div><div class="a" id="ga${i}"></div></div>
+   <div class="v"><b id="gv${i}">0</b><span>Kasım ${fmt(KASIM[n],2)}</span></div></div>`));
+// diverging: 0 noktası eksenin %16'sında
+const span=255, zero=16;
+byG.forEach((n,i)=>$('dv').insertAdjacentHTML('beforeend',
+  `<div class="dv" id="d${i}"><div class="n">${n}</div><div class="axis"><div class="bar" id="db${i}"></div></div>
+   <div class="v" id="dvv${i}" style="color:${ch(n)>=0?'#7be08f':'#ff7a6b'}">0</div></div>`));
+const byP=[...names].sort((a,b)=>ARALIK[b]-ARALIK[a]);
+const MAXP=ARALIK[byP[0]]/GUN*IS_GUNU;
+byP.forEach((n,i)=>$('pj').insertAdjacentHTML('beforeend',
+  `<div class="gb" id="p${i}"><div class="n">${n}</div><div class="bars"><div class="a" id="pb${i}" style="height:40px;border-radius:20px;background:linear-gradient(90deg,#5fd3c6,#f5c451)"></div></div>
+   <div class="v"><b id="pv${i}" style="font-size:40px">0</b></div></div>`));
+
+function sceneAlpha(t,[a,b]){ return Math.min(lin(t,a,a+0.35), 1-lin(t,b-0.35,b)); }
+function pop(el,t,start,dy=60,dur=0.6){
+  const p=lin(t,start,start+dur); const e=eOutBack(p);
+  el.style.opacity=clamp(p*1.6); el.style.transform=`translateY(${(1-e)*dy}px) scale(${0.9+0.1*e})`;
+}
+function drawBg(t){
+  const g=bg.createLinearGradient(0,0,0,1920);
+  g.addColorStop(0,'#04131f'); g.addColorStop(.55,'#082a40'); g.addColorStop(1,'#0b4a5e');
+  bg.fillStyle=g; bg.fillRect(0,0,1080,1920);
+  const r=bg.createRadialGradient(540+Math.sin(t*.4)*200,600,50,540,600,900);
+  r.addColorStop(0,'rgba(95,211,198,.18)'); r.addColorStop(1,'rgba(95,211,198,0)');
+  bg.fillStyle=r; bg.fillRect(0,0,1080,1920);
+  for(let k=0;k<4;k++){
+    bg.beginPath(); const base=1650+k*70, amp=22-k*3, sp=.8+k*.3; bg.moveTo(0,1920);
+    for(let x=0;x<=1080;x+=12) bg.lineTo(x, base+Math.sin(x/140+t*sp+k)*amp+Math.sin(x/60-t*1.3)*6);
+    bg.lineTo(1080,1920); bg.closePath(); bg.fillStyle=`rgba(95,211,198,${0.07+k*0.035})`; bg.fill();
+  }
+}
+
+function render(t){
+  drawBg(t);
+  for(const k in S) $(k).style.opacity=clamp(sceneAlpha(t,S[k]));
+  // S1
+  pop($('s1k'),t,0.2); pop($('s1t'),t,0.4,90,0.8); pop($('s1s'),t,1.2);
+  // S2
+  pop($('s2a'),t,4.1); pop($('s2b'),t,4.9);
+  $('s2k').textContent=fmt(TOP_K*eOut(lin(t,4.2,5.4)),1);
+  $('s2r').textContent=fmt(TOP_A*eOut(lin(t,5.0,6.4)),1);
+  pop($('s2p'),t,6.5,60,0.7); $('s2pn').textContent=fmt((TOP_A/TOP_K-1)*100*eOut(lin(t,6.5,7.6)),1);
+  pop($('s2d'),t,7.4);
+  // S3
+  byA.forEach((n,i)=>{ const st=9.2+i*0.22; pop($('g'+i),t,st,40,0.5);
+    const pk=eOut(lin(t,st+0.2,st+1.0)), pa=eOut(lin(t,st+0.6,st+1.6));
+    $('gk'+i).style.width=(KASIM[n]/MAXV*100*pk)+'%'; $('ga'+i).style.width=(ARALIK[n]/MAXV*100*pa)+'%';
+    $('gv'+i).textContent=fmt(ARALIK[n]*pa,2); });
+  // S4
+  byG.forEach((n,i)=>{ const st=15.2+i*0.22; pop($('d'+i),t,st,40,0.5);
+    const p=eOut(lin(t,st+0.3,st+1.3)), v=ch(n)*p, w=Math.abs(v)/span*100, el=$('db'+i);
+    el.style.width=w+'%'; el.style.left=(v>=0?zero:zero-w)+'%';
+    el.style.background=v>=0?'linear-gradient(90deg,#5fd3c6,#7be08f)':'linear-gradient(90deg,#ff7a6b,#ff9e7a)';
+    $('dvv'+i).textContent=(v>=0?'+':'−')+'%'+fmt(Math.abs(v)); });
+  // S5
+  pop($('s5a'),t,21.1,80,0.7); pop($('s5b'),t,22.4,80,0.7);
+  // S6
+  $('s6n').textContent=fmt(PROJ*eInOut(lin(t,25.6,27.6)),1);
+  pop($('s6a'),t,27.8); pop($('s6b'),t,28.5);
+  $('s6v').textContent=fmt(PROJ/12*eOut(lin(t,27.9,29.0)),1);
+  $('s6c').textContent=fmt(PROJ_C*eOut(lin(t,28.6,29.7)),1);
+  // S7
+  byP.forEach((n,i)=>{ const st=30.6+i*0.22; pop($('p'+i),t,st,40,0.5);
+    const v=ARALIK[n]/GUN*IS_GUNU, p=eOut(lin(t,st+0.2,st+1.2));
+    $('pb'+i).style.width=(v/MAXP*100*p)+'%'; $('pv'+i).textContent=fmt(v*p,1); });
+  // S8
+  pop($('s8cup'),t,36.1,120,0.9); pop($('s8k'),t,36.4); pop($('s8t'),t,36.6,90,0.8); pop($('s8s'),t,37.1); pop($('s8q'),t,37.6,80,0.8);
+  if(t>36.1) $('s8cup').style.transform+=` translateY(${Math.sin(t*3)*12}px)`;
+  if(t>38.5) $('s8q').style.transform+=` scale(${1+0.04*Math.sin((t-38.5)*8)})`;
+  $('progress').style.width=(clamp(t/DUR)*1080)+'px';
+}
+window.render=render; window.DUR=DUR;
+if(!navigator.webdriver){ const st=performance.now(); (function loop(){ render(((performance.now()-st)/1000)%DUR); requestAnimationFrame(loop); })(); }
+</script>
+</body>
+</html>

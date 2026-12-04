@@ -44,11 +44,15 @@ const dur = f => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entri
 
   // 1) dış ses kanalı
   const wav = path.join(vdir, '_mix.wav');
+  fs.mkdirSync(vdir, { recursive: true });
   const args = ['-y', '-loglevel', 'error'];
   voices.forEach(v => args.push('-i', v.f));
+  if (!voices.length) args.push('-f', 'lavfi', '-t', total.toFixed(3), '-i', 'anullsrc=r=44100:cl=stereo', '-c:a', 'pcm_s16le', wav);
+  else {
   const fc = voices.map((v, i) => `[${i}:a]aresample=44100,adelay=${Math.round(v.at * 1000)}:all=1[a${i}]`).join(';')
     + ';' + voices.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${voices.length}:normalize=0,apad,atrim=0:${total.toFixed(3)},loudnorm=I=-14:TP=-1.5[out]`;
   args.push('-filter_complex', fc, '-map', '[out]', '-ar', '44100', wav);
+  }
   execFileSync('ffmpeg', args);
 
   // 2) görüntü + ses
