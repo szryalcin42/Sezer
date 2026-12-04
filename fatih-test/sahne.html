@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ya Öyle Olsaydı? — Bölüm 1 test sahnesi</title>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0b0d1e;
+    font-family: 'Inter', 'DejaVu Sans', sans-serif; color: #fff; }
+  .layer { position: absolute; inset: 0; }
+  svg { position: absolute; inset: 0; }
+  .serif { font-family: 'DejaVu Serif', serif; }
+
+  /* Başlık */
+  #title { background: radial-gradient(circle at 50% 50%, #1d1440 0%, #07061a 70%); display: flex; align-items: center; justify-content: center; }
+  #title .yr { position: absolute; top: 300px; width: 100%; text-align: center; font: 800 170px 'Inter'; letter-spacing: 6px;
+    color: #ffd27a; text-shadow: 0 0 40px rgba(255, 190, 90, .6); }
+  #title .name { position: absolute; top: 560px; width: 100%; text-align: center; font: 700 96px 'DejaVu Serif'; letter-spacing: 4px; }
+  #title .ep { position: absolute; top: 700px; width: 100%; text-align: center; font: 500 40px 'Inter'; color: #c9c2ff; letter-spacing: 3px; }
+
+  /* Konum kartı */
+  #loc { left: 90px; top: 80px; right: auto; bottom: auto; padding: 22px 34px 24px; background: rgba(10, 10, 30, .62);
+    border-left: 8px solid #d9a441; backdrop-filter: blur(4px); }
+  #loc .a { font: 800 54px 'Inter'; letter-spacing: 4px; }
+  #loc .b { font: 500 32px 'Inter'; color: #f3d9a6; margin-top: 6px; }
+
+  /* Altyazı */
+  #sub { left: 0; right: 0; top: auto; bottom: 64px; text-align: center; }
+  #sub .box { display: inline-block; max-width: 1500px; padding: 18px 34px 22px; background: rgba(0, 0, 0, .66); border-radius: 18px; }
+  #sub .who { display: inline-block; font: 800 26px 'Inter'; letter-spacing: 3px; padding: 4px 14px; border-radius: 8px; margin-bottom: 10px; }
+  #sub .txt { font: 600 44px/1.25 'Inter'; }
+
+  /* Telefon ekranı */
+  #phone { left: 40px; top: 110px; right: auto; bottom: auto; width: 520px; height: 600px; border-radius: 46px; background: #111;
+    border: 10px solid #222; box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 60px rgba(120, 200, 255, .35); overflow: hidden; }
+  #phone .scr { position: absolute; inset: 0; background: #f4f6fb; color: #1b1e2b; padding: 26px 26px; }
+  #phone .bar { display: flex; justify-content: space-between; font: 700 22px 'Inter'; color: #333; }
+  #phone .bat { color: #d7261e; }
+  #phone .search { margin-top: 26px; background: #fff; border-radius: 30px; padding: 16px 22px; font: 500 26px 'Inter'; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  #phone .res { margin-top: 30px; font: 400 27px/1.38 'Inter'; }
+  #phone .res b { display: block; font: 700 30px 'Inter'; color: #1a4fb8; margin-bottom: 10px; }
+  #phone .res mark { background: #ffe68a; padding: 0 4px; }
+  #phone .dead { position: absolute; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+  #phone .dead .big { font: 800 60px 'Inter'; color: #d7261e; }
+  #phone .dead .batt { width: 150px; height: 70px; border: 8px solid #d7261e; border-radius: 14px; position: relative; }
+  #phone .dead .batt:after { content: ''; position: absolute; right: -22px; top: 16px; width: 12px; height: 22px; background: #d7261e; border-radius: 3px; }
+
+  /* Oylama */
+  #vote { background: radial-gradient(circle at 50% 30%, #1b2a5a 0%, #0a0f24 75%); }
+  #vote .frame { position: absolute; inset: 40px; border: 3px solid #c9a24a; border-radius: 18px; }
+  #vote .hdr { position: absolute; top: 90px; left: 140px; display: flex; align-items: center; gap: 26px; }
+  #vote .hdr .t { font: 800 66px 'Inter'; letter-spacing: 6px; color: #f3d9a6; }
+  #vote .tag { font: 800 30px 'Inter'; background: #d7261e; color: #fff; padding: 6px 16px; border-radius: 8px; letter-spacing: 4px; }
+  #vote .q { position: absolute; top: 210px; left: 140px; font: 600 50px 'DejaVu Serif'; color: #fff; }
+  #vote .row { position: absolute; left: 140px; width: 1640px; height: 130px; }
+  #vote .row .lab { position: absolute; left: 0; top: 0; font: 700 38px 'Inter'; }
+  #vote .row .track { position: absolute; left: 0; top: 56px; width: 1400px; height: 64px; background: rgba(255,255,255,.08); border-radius: 12px; overflow: hidden; }
+  #vote .row .fill { height: 100%; border-radius: 12px; }
+  #vote .row .pct { position: absolute; left: 1430px; top: 46px; font: 800 72px 'Inter'; }
+  #vote .foot { position: absolute; left: 140px; top: 720px; font: 500 32px 'Inter'; color: #b9c0e0; }
+  #vote .meter { position: absolute; left: 140px; top: 820px; width: 1000px; }
+  #vote .meter .ml { font: 800 30px 'Inter'; letter-spacing: 4px; color: #f3d9a6; }
+  #vote .meter .mt { margin-top: 14px; height: 30px; border-radius: 15px; background: linear-gradient(90deg, #2e8b57, #e0b43a 50%, #d7261e); position: relative; }
+  #vote .meter .nd { position: absolute; top: -12px; width: 8px; height: 54px; background: #fff; border-radius: 4px; box-shadow: 0 0 12px #fff; }
+  #vote .meter .mv { position: absolute; left: 1030px; top: 34px; font: 800 52px 'Inter'; }
+  #stamp { position: absolute; left: 360px; top: 420px; white-space: nowrap; padding: 18px 40px; border: 10px solid #e2332a; color: #e2332a; font: 900 96px 'Inter';
+    letter-spacing: 6px; border-radius: 14px; background: rgba(10, 15, 36, .82); }
+
+  /* Kapanış */
+  #end { background: #07061a; }
+  #end .c { position: absolute; top: 330px; width: 100%; text-align: center; font: 700 110px 'DejaVu Serif'; color: #ffd27a; }
+  #end .n { position: absolute; top: 500px; width: 100%; text-align: center; font: 600 44px 'Inter'; color: #c9c2ff; }
+  #end .d { position: absolute; bottom: 70px; width: 100%; text-align: center; font: 400 28px 'Inter'; color: #8d8aa8; }
+
+  #flash { background: #fff; pointer-events: none; }
+  #vignette { pointer-events: none; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="world" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#141838"/><stop offset=".55" stop-color="#3f2f63"/>
+        <stop offset=".85" stop-color="#a5577a"/><stop offset="1" stop-color="#f09a64"/>
+      </linearGradient>
+      <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6b5a8e"/><stop offset="1" stop-color="#1d2346"/>
+      </linearGradient>
+      <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4a3c2a"/><stop offset="1" stop-color="#231b12"/>
+      </linearGradient>
+      <radialGradient id="gGlow"><stop offset="0" stop-color="#ffcf6a" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gPortal"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#9fe6ff"/><stop offset="1" stop-color="#5b4bff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gMoon"><stop offset="0" stop-color="#fff9e6"/><stop offset=".6" stop-color="#fff2c8" stop-opacity=".5"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="L_sky"></g>
+    <g id="L_city"></g>
+    <g id="L_hill"></g>
+    <g id="L_fg"></g>
+    <g id="L_front"></g>
+  </svg>
+  <div id="vignette" class="layer"></div>
+  <div id="loc" class="layer"><div class="a">GALATA SIRTLARI</div><div class="b">21 Nisan 1453, gece · Kuşatmanın 16. günü</div></div>
+  <div id="phone" class="layer">
+    <div class="scr">
+      <div class="bar"><span>23:47</span><span class="bat">▮ %3</span></div>
+      <div class="search">🔍 haliç zinciri 1453</div>
+      <div class="res"><b>İstanbul Kuşatması (1453)</b>
+        Haliç girişi zincirle kapatılınca Osmanlı donanması
+        <mark>22 Nisan'da gemileri karadan yürüterek</mark> Haliç'e indirdi…</div>
+    </div>
+    <div class="dead"><div class="batt"></div><div class="big">%0</div></div>
+  </div>
+  <div id="sub" class="layer"><div class="box"><div class="who"></div><div class="txt"></div></div></div>
+  <div id="vote" class="layer">
+    <div class="frame"></div>
+    <div class="hdr"><span class="t">DİVAN OYLAMASI</span><span class="tag">KURGU</span></div>
+    <div class="q">“Gemiler karadan Haliç'e yürütülsün mü?”</div>
+    <div class="row" id="r1" style="top:330px"><div class="lab" style="color:#f3d9a6">EVET · Gemiler karadan yürüsün</div>
+      <div class="track"><div class="fill" style="background:linear-gradient(90deg,#1e5a3c,#d4a845)"></div></div><div class="pct">0%</div></div>
+    <div class="row" id="r2" style="top:500px"><div class="lab" style="color:#ffb26b">HAYIR · Zinciri bekleyelim</div>
+      <div class="track"><div class="fill" style="background:linear-gradient(90deg,#b8561a,#f28c28)"></div></div><div class="pct">0%</div></div>
+    <div class="foot">Oy kullanan: 12 vezir ve paşa · 1 zaman yolcusu <i>(oyu geçersiz sayıldı)</i></div>
+    <div class="meter"><div class="ml">TARİH SAPMA ÖLÇER</div><div class="mt"><div class="nd"></div></div><div class="mv">%0</div></div>
+    <div id="stamp">KARAR DEĞİŞMEDİ</div>
+  </div>
+  <div id="end" class="layer">
+    <div class="c">Devam edecek…</div>
+    <div class="n">Bölüm 2: Bir sonraki karar, bir sonraki ikna denemesi</div>
+    <div class="d">Bu video kurgudur. Tarihi olaylardan esinlenilmiştir; diyaloglar ve oylama hayal ürünüdür.</div>
+  </div>
+  <div id="title" class="layer">
+    <svg id="tunnel" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+    <div class="yr">2026</div>
+    <div class="name">YA ÖYLE OLSAYDI?</div>
+    <div class="ep">BÖLÜM 1 · FATİH VE KARADAN YÜRÜYEN GEMİLER</div>
+  </div>
+  <div id="flash" class="layer"></div>
+</div>
+
+<script src="timeline.js"></script>
+<script>
+// ---------------------------------------------------------------- yardımcılar
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ss = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const prog = (t, a, b) => ss((t - a) / (b - a));
+const outBack = (x) => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b, f = 0.35) => Math.min(prog(t, a, a + f), 1 - prog(t, b - f, b)); // a..b arası görünürlük
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const NS = 'http://www.w3.org/2000/svg';
+function el(parent, tag, attrs = {}) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+
+// Konuşma zarfı: o an kim konuşuyorsa ağız açıklığı (0..1)
+function speak(who, t) {
+  for (const c of TL.clips) {
+    if (c.who !== who) continue;
+    const i = Math.floor((t - c.start) * TL.fps);
+    if (i >= 0 && i < c.env.length) return c.env[i];
+  }
+  return 0;
+}
+function activeClip(t) { return TL.clips.find((c) => t >= c.start - 0.15 && t <= c.start + c.dur + 0.35); }
+
+// ---------------------------------------------------------------- arka plan
+const hillY = (x) => 430 + Math.pow(x - 420, 2) * 0.000737;
+function buildWorld() {
+  const sky = $('#L_sky');
+  el(sky, 'rect', { x: -900, y: -300, width: 3700, height: 1100, fill: 'url(#gSky)' });
+  for (let i = 0; i < 140; i++) el(sky, 'circle', { cx: -800 + rnd() * 3500, cy: -200 + rnd() * 620, r: 0.8 + rnd() * 2.2, fill: '#fff', class: 'star', 'data-p': rnd() * 6.28, opacity: .8 });
+  el(sky, 'circle', { cx: 1560, cy: 170, r: 140, fill: 'url(#gMoon)' });
+  el(sky, 'circle', { cx: 1560, cy: 170, r: 46, fill: '#fff6de' });
+
+  // Karşı kıyı: surlar, Ayasofya (1453'te minaresiz), kuleler
+  const city = $('#L_city');
+  const sil = '#2b2445';
+  el(city, 'path', { d: 'M-900 640 L-900 600 Q-400 560 100 610 L900 615 L2800 612 L2800 700 L-900 700 Z', fill: '#2a2140' });
+  const cg = el(city, 'g', { fill: sil });
+  el(cg, 'rect', { x: 950, y: 560, width: 1900, height: 70 });
+  for (let x = 950; x < 2850; x += 26) el(cg, 'rect', { x, y: 548, width: 14, height: 14 });
+  for (let x = 1000; x < 2850; x += 170) { el(cg, 'rect', { x, y: 510, width: 50, height: 120 }); for (let k = 0; k < 3; k++) el(cg, 'rect', { x: x + k * 18, y: 498, width: 12, height: 14 }); }
+  // Ayasofya
+  el(cg, 'rect', { x: 1380, y: 470, width: 260, height: 100 });
+  el(cg, 'path', { d: 'M1420 472 A90 78 0 0 1 1600 472 Z' });
+  el(cg, 'path', { d: 'M1350 500 A50 40 0 0 1 1450 500 Z' });
+  el(cg, 'path', { d: 'M1570 500 A50 40 0 0 1 1670 500 Z' });
+  el(cg, 'rect', { x: 1505, y: 380, width: 10, height: 20 });
+  // diğer kubbeler ve evler
+  [[1180, 520, 50], [1760, 515, 46], [1900, 525, 38], [2100, 522, 44], [1080, 530, 30]].forEach(([x, y, r]) => {
+    el(cg, 'rect', { x: x - r, y, width: r * 2, height: 80 }); el(cg, 'path', { d: `M${x - r * .8} ${y + 2} A${r * .8} ${r * .7} 0 0 1 ${x + r * .8} ${y + 2} Z` });
+  });
+  for (let i = 0; i < 60; i++) el(city, 'rect', { x: 980 + rnd() * 1800, y: 520 + rnd() * 90, width: 5, height: 7, fill: '#ffcf7a', class: 'win', 'data-p': rnd() * 6.28 });
+
+  // Haliç suyu + zincir
+  el(city, 'rect', { x: -900, y: 628, width: 3700, height: 700, fill: 'url(#gWater)' });
+  for (let i = 0; i < 70; i++) el(city, 'rect', { x: -800 + rnd() * 3500, y: 640 + rnd() * 80, width: 30 + rnd() * 70, height: 3, rx: 1.5, fill: '#e9b7a0', opacity: .35, class: 'shim', 'data-p': rnd() * 6.28 });
+  const ch = el(city, 'g', {});
+  for (let x = 1000; x <= 1300; x += 30) { el(ch, 'circle', { cx: x, cy: 660 + 6 * Math.sin(x / 40), r: 7, fill: '#5a4a3a' }); }
+  el(ch, 'path', { d: 'M1000 660 Q1150 680 1300 660', stroke: '#1a1410', 'stroke-width': 4, fill: 'none', 'stroke-dasharray': '10 6' });
+
+  // Tepe, çadırlar, meşaleler, gemiler
+  const hill = $('#L_hill');
+  let d = 'M-900 760 L-900 640 ';
+  for (let x = -900; x <= 1200; x += 20) d += `L${x} ${hillY(x)} `;
+  d += 'L1200 1300 L-900 1300 Z';
+  el(hill, 'path', { d, fill: '#233228' });
+  const tents = el(hill, 'g', {});
+  [[560, 0.9], [650, 1.1], [760, 0.95], [880, 1.05], [-60, 0.9], [-200, 1]].forEach(([x, s]) => {
+    const y = Math.min(hillY(x), 700) + 6;
+    const g = el(tents, 'g', { transform: `translate(${x} ${y}) scale(${s})` });
+    el(g, 'path', { d: 'M-46 0 L-30 -46 L0 -70 L30 -46 L46 0 Z', fill: '#efe4cf' });
+    el(g, 'path', { d: 'M-30 -46 L0 -70 L30 -46 Z', fill: '#b3262a' });
+    el(g, 'path', { d: 'M-8 0 L0 -30 L8 0 Z', fill: '#3a2a1a' });
+    el(g, 'line', { x1: 0, y1: -70, x2: 0, y2: -92, stroke: '#3a2a1a', 'stroke-width': 3 });
+    el(g, 'path', { d: 'M0 -92 L24 -86 L0 -80 Z', fill: '#c0302a', class: 'flag' });
+  });
+  const torches = el(hill, 'g', {});
+  [[600, 1], [720, 1], [840, 1], [300, 1], [130, 1], [-120, 1]].forEach(([x]) => {
+    const y = Math.min(hillY(x), 700) - 4;
+    el(torches, 'circle', { cx: x, cy: y - 34, r: 34, fill: 'url(#gGlow)', class: 'glow', 'data-p': rnd() * 6.28 });
+    el(torches, 'line', { x1: x, y1: y, x2: x, y2: y - 30, stroke: '#2b1d12', 'stroke-width': 4 });
+    el(torches, 'circle', { cx: x, cy: y - 34, r: 6, fill: '#ffd27a' });
+  });
+  const ships = el(hill, 'g', { id: 'ships' });
+  for (let i = 0; i < 3; i++) {
+    const g = el(ships, 'g', { class: 'ship' });
+    el(g, 'path', { d: 'M-80 -10 Q0 18 80 -10 L92 -30 L70 -22 L-70 -22 L-95 -34 Z', fill: '#4a2f1c', stroke: '#22160c', 'stroke-width': 3 });
+    el(g, 'line', { x1: 0, y1: -22, x2: 0, y2: -120, stroke: '#2a1b10', 'stroke-width': 5 });
+    el(g, 'path', { d: 'M0 -115 Q34 -80 4 -40 L0 -40 Z', fill: '#e8dcc2' });
+    el(g, 'path', { d: 'M0 -120 L28 -114 L0 -108 Z', fill: '#c0302a' });
+    for (let k = -60; k <= 60; k += 15) el(g, 'line', { x1: k, y1: -8, x2: k - 8, y2: 10, stroke: '#2a1b10', 'stroke-width': 2 });
+    for (let k = -50; k <= 50; k += 33) el(g, 'circle', { cx: k, cy: 14, r: 6, fill: '#6b4a2a' }); // kızaklar
+  }
+
+  // Ön plan zemin
+  const fg = $('#L_fg');
+  el(fg, 'path', { d: 'M-900 1100 L-900 770 Q-300 740 200 790 Q900 830 1500 780 Q2100 740 2800 790 L2800 1100 Z', fill: 'url(#gGround)' });
+  for (let i = 0; i < 90; i++) { const x = -800 + rnd() * 3500, y = 800 + rnd() * 260; el(fg, 'path', { d: `M${x} ${y} l-6 -18 M${x} ${y} l2 -22 M${x} ${y} l9 -16`, stroke: '#5f6b3a', 'stroke-width': 3, fill: 'none', opacity: .7 }); }
+  el(fg, 'ellipse', { id: 'portal', cx: 640, cy: 720, rx: 10, ry: 10, fill: 'url(#gPortal)', opacity: 0 });
+  el(fg, 'g', { id: 'deniz' });
+  el(fg, 'g', { id: 'fatih' });
+
+  // En ön: koyu çalılar (derinlik için)
+  const fr = $('#L_front');
+  el(fr, 'path', { d: 'M-600 1100 Q-500 930 -380 980 Q-300 880 -180 960 Q-120 900 -40 1000 L60 1100 Z', fill: '#0f120d' });
+  el(fr, 'path', { d: 'M2000 1100 Q2050 950 2160 990 Q2230 900 2340 970 Q2420 920 2500 1100 Z', fill: '#0f120d' });
+}
+
+// ---------------------------------------------------------------- karakterler
+function arm(parent, id, px, py, color, cuff, len = 150, w = 30) {
+  const g = el(parent, 'g', { id, transform: `translate(${px} ${py})` });
+  const r = el(g, 'g', { class: 'rot' });
+  el(r, 'path', { d: `M${-w / 2} 0 Q${-w / 2 - 4} ${len / 2} ${-w / 2 + 2} ${len} L${w / 2 - 2} ${len} Q${w / 2 + 4} ${len / 2} ${w / 2} 0 Z`, fill: color, stroke: '#1a1410', 'stroke-width': 4 });
+  if (cuff) el(r, 'rect', { x: -w / 2 - 1, y: len - 14, width: w + 2, height: 14, fill: cuff, stroke: '#1a1410', 'stroke-width': 3 });
+  el(r, 'circle', { cx: 0, cy: len + 14, r: 17, fill: '#e9bb90', stroke: '#1a1410', 'stroke-width': 4 });
+  return r;
+}
+
+function buildDeniz() {
+  const root = $('#deniz');
+  el(root, 'ellipse', { cx: 0, cy: 0, rx: 90, ry: 16, fill: '#000', opacity: .35 });
+  const body = el(root, 'g', { id: 'dz_body' });
+  const S = '#1a1410';
+  // arka kol
+  arm(body, 'dz_armB', -42, -330, '#d9731a', '#b85e12', 140, 30);
+  // bacaklar
+  el(body, 'path', { d: 'M-40 -205 L-36 -12 L-6 -12 L-4 -205 Z', fill: '#2f4f86', stroke: S, 'stroke-width': 4 });
+  el(body, 'path', { d: 'M4 -205 L8 -12 L38 -12 L40 -205 Z', fill: '#2f4f86', stroke: S, 'stroke-width': 4 });
+  el(body, 'path', { d: 'M-42 -14 L-2 -14 Q16 -14 18 0 L-42 0 Z', fill: '#f4f4f4', stroke: S, 'stroke-width': 4 });
+  el(body, 'path', { d: 'M2 -14 L42 -14 Q62 -14 64 0 L2 0 Z', fill: '#f4f4f4', stroke: S, 'stroke-width': 4 });
+  // kapüşonlu
+  el(body, 'path', { d: 'M-58 -350 Q0 -372 58 -350 L66 -200 Q0 -186 -66 -200 Z', fill: '#f28c28', stroke: S, 'stroke-width': 4 });
+  el(body, 'path', { d: 'M-40 -260 L40 -260 L34 -214 L-34 -214 Z', fill: '#e07818', stroke: S, 'stroke-width': 3 });
+  el(body, 'path', { d: 'M-46 -356 Q-60 -390 -20 -392 L-8 -360 Z', fill: '#e07818', stroke: S, 'stroke-width': 4 });
+  el(body, 'line', { x1: 2, y1: -352, x2: -2, y2: -300, stroke: '#fff', 'stroke-width': 4 });
+  el(body, 'line', { x1: 18, y1: -352, x2: 22, y2: -306, stroke: '#fff', 'stroke-width': 4 });
+  // baş
+  const head = el(body, 'g', { id: 'dz_head', transform: 'translate(0 -360)' });
+  const hr = el(head, 'g', { class: 'rot' });
+  el(hr, 'rect', { x: -12, y: -20, width: 26, height: 28, fill: '#e9b48a', stroke: S, 'stroke-width': 4 });
+  el(hr, 'circle', { cx: 8, cy: -64, r: 54, fill: '#f1c39b', stroke: S, 'stroke-width': 4 });
+  el(hr, 'ellipse', { cx: -26, cy: -60, rx: 10, ry: 14, fill: '#e9b48a', stroke: S, 'stroke-width': 4 });
+  el(hr, 'path', { d: 'M-48 -66 Q-58 -120 -10 -126 L-4 -140 L14 -122 L30 -142 L36 -118 L58 -128 L54 -104 Q66 -96 60 -84 Q30 -100 10 -92 Q-10 -96 -22 -80 L-36 -52 Z', fill: '#1d1a1a', stroke: S, 'stroke-width': 3 });
+  el(hr, 'ellipse', { cx: 22, cy: -70, rx: 11, ry: 14, fill: '#fff', stroke: S, 'stroke-width': 3, class: 'eye' });
+  el(hr, 'ellipse', { cx: 48, cy: -70, rx: 10, ry: 13, fill: '#fff', stroke: S, 'stroke-width': 3, class: 'eye' });
+  el(hr, 'circle', { cx: 26, cy: -68, r: 5, fill: '#111', class: 'pup' });
+  el(hr, 'circle', { cx: 51, cy: -68, r: 5, fill: '#111', class: 'pup' });
+  el(hr, 'path', { id: 'dz_lid', d: 'M8 -86 L64 -86 L64 -86 L8 -86 Z', fill: '#f1c39b' });
+  el(hr, 'path', { id: 'dz_brow1', d: 'M12 -92 L32 -98', stroke: '#1d1a1a', 'stroke-width': 6, 'stroke-linecap': 'round' });
+  el(hr, 'path', { id: 'dz_brow2', d: 'M40 -98 L58 -92', stroke: '#1d1a1a', 'stroke-width': 6, 'stroke-linecap': 'round' });
+  el(hr, 'path', { d: 'M58 -62 Q70 -52 58 -46', stroke: S, 'stroke-width': 3, fill: 'none' });
+  el(hr, 'ellipse', { id: 'dz_mouth', cx: 38, cy: -32, rx: 12, ry: 3, fill: '#6b1f1f', stroke: S, 'stroke-width': 3 });
+  el(hr, 'path', { id: 'dz_sweat', d: 'M-30 -120 Q-22 -104 -30 -96 Q-38 -104 -30 -120 Z', fill: '#8fd3ff', stroke: '#2b6c91', 'stroke-width': 2, opacity: 0 });
+  // ön kol + telefon
+  const fa = arm(body, 'dz_armF', 44, -330, '#f28c28', '#e07818', 140, 30);
+  const ph = el(fa, 'g', { transform: 'translate(0 160)' });
+  el(ph, 'rect', { x: -16, y: -8, width: 32, height: 54, rx: 6, fill: '#151515', stroke: '#000', 'stroke-width': 3 });
+  el(ph, 'rect', { id: 'dz_screen', x: -12, y: -4, width: 24, height: 44, rx: 3, fill: '#8fd3ff' });
+  el(fa, 'circle', { cx: 0, cy: 154, r: 17, fill: '#f1c39b', stroke: S, 'stroke-width': 4 });
+}
+
+function buildFatih() {
+  const root = $('#fatih');
+  const S = '#1a1410';
+  el(root, 'ellipse', { cx: 0, cy: 0, rx: 130, ry: 18, fill: '#000', opacity: .35 });
+  const body = el(root, 'g', { id: 'fh_body' });
+  arm(body, 'fh_armB', 74, -372, '#1e5a3c', '#d4a845', 175, 40);
+  el(body, 'path', { d: 'M-70 -14 L-14 -14 L-12 0 L-78 0 Q-82 -8 -70 -14 Z', fill: '#6d1e1e', stroke: S, 'stroke-width': 4 });
+  el(body, 'path', { d: 'M10 -14 L64 -14 L60 0 L2 0 Q-2 -8 10 -14 Z', fill: '#6d1e1e', stroke: S, 'stroke-width': 4 });
+  // entari (iç kırmızı)
+  el(body, 'path', { d: 'M-60 -380 L56 -380 L80 -14 L-84 -14 Z', fill: '#a8322d', stroke: S, 'stroke-width': 4 });
+  // kaftan
+  el(body, 'path', { d: 'M-84 -384 Q0 -404 84 -384 L128 -16 L-6 -16 L-24 -250 L-38 -16 L-130 -16 Z', fill: '#1e5a3c', stroke: S, 'stroke-width': 4 });
+  el(body, 'path', { d: 'M-24 -250 L-6 -16 M-24 -250 L-38 -16', stroke: '#d4a845', 'stroke-width': 7, fill: 'none' });
+  // çintemani motifleri
+  [[-90, -150], [70, -110], [40, -300], [-70, -300], [90, -230], [-100, -60], [80, -50], [10, -340]].forEach(([x, y]) => {
+    const g = el(body, 'g', { transform: `translate(${x} ${y})`, fill: '#d4a845' });
+    el(g, 'circle', { cx: -7, cy: -4, r: 5 }); el(g, 'circle', { cx: 7, cy: -4, r: 5 }); el(g, 'circle', { cx: 0, cy: 7, r: 5 });
+  });
+  // kuşak
+  el(body, 'path', { d: 'M-70 -282 Q0 -270 70 -282 L72 -246 Q0 -236 -72 -246 Z', fill: '#d4a845', stroke: S, 'stroke-width': 4 });
+  el(body, 'path', { d: 'M-71 -266 Q0 -256 71 -266', stroke: '#a8322d', 'stroke-width': 6, fill: 'none' });
+  // kürk yaka
+  el(body, 'path', { d: 'M-92 -372 Q-60 -410 0 -402 Q60 -410 92 -372 Q60 -360 30 -380 L0 -350 L-30 -380 Q-60 -360 -92 -372 Z', fill: '#7a5233', stroke: S, 'stroke-width': 4 });
+  // baş
+  const head = el(body, 'g', { id: 'fh_head', transform: 'translate(0 -395)' });
+  const hr = el(head, 'g', { class: 'rot' });
+  el(hr, 'rect', { x: -16, y: -26, width: 30, height: 30, fill: '#d9a97e', stroke: S, 'stroke-width': 4 });
+  el(hr, 'ellipse', { cx: -4, cy: -64, rx: 50, ry: 58, fill: '#e2b58c', stroke: S, 'stroke-width': 4 });
+  el(hr, 'ellipse', { cx: 30, cy: -62, rx: 10, ry: 15, fill: '#d9a97e', stroke: S, 'stroke-width': 4 });
+  // sakal
+  el(hr, 'path', { d: 'M34 -60 Q36 -20 6 10 Q-20 38 -34 44 Q-44 20 -58 -6 Q-62 -26 -52 -40 Q-30 -28 -6 -34 Q20 -40 34 -60 Z', fill: '#4a2e1a', stroke: S, 'stroke-width': 4 });
+  el(hr, 'ellipse', { id: 'fh_mouth', cx: -30, cy: -22, rx: 11, ry: 2, fill: '#3a1010', stroke: S, 'stroke-width': 3 });
+  el(hr, 'path', { d: 'M-64 -36 Q-50 -48 -30 -42 Q-10 -48 4 -36 Q-10 -30 -30 -34 Q-50 -28 -64 -36 Z', fill: '#4a2e1a', stroke: S, 'stroke-width': 3 });
+  // burun (kemerli)
+  el(hr, 'path', { d: 'M-34 -86 Q-46 -70 -64 -54 Q-66 -46 -56 -44 Q-48 -44 -42 -50', fill: '#e2b58c', stroke: S, 'stroke-width': 4 });
+  // gözler
+  el(hr, 'path', { d: 'M-30 -80 Q-20 -90 -8 -80 Q-20 -74 -30 -80 Z', fill: '#fff', stroke: S, 'stroke-width': 3 });
+  el(hr, 'path', { d: 'M-62 -78 Q-54 -88 -44 -80 Q-54 -74 -62 -78 Z', fill: '#fff', stroke: S, 'stroke-width': 3 });
+  el(hr, 'circle', { cx: -23, cy: -81, r: 4, fill: '#111' });
+  el(hr, 'circle', { cx: -56, cy: -80, r: 4, fill: '#111' });
+  el(hr, 'path', { id: 'fh_lid', d: 'M-66 -92 L-4 -92 L-4 -92 L-66 -92 Z', fill: '#e2b58c' });
+  el(hr, 'path', { id: 'fh_brow1', d: 'M-68 -92 L-44 -94', stroke: '#2e1c10', 'stroke-width': 7, 'stroke-linecap': 'round' });
+  el(hr, 'path', { id: 'fh_brow2', d: 'M-34 -96 L-6 -94', stroke: '#2e1c10', 'stroke-width': 7, 'stroke-linecap': 'round' });
+  // kavuk + sarık
+  el(hr, 'path', { d: 'M-40 -150 Q-40 -200 -4 -204 Q32 -200 32 -150 Z', fill: '#b3262a', stroke: S, 'stroke-width': 4 });
+  el(hr, 'ellipse', { cx: -4, cy: -128, rx: 82, ry: 46, fill: '#f4efe4', stroke: S, 'stroke-width': 4 });
+  el(hr, 'path', { d: 'M-80 -122 Q-4 -168 76 -138 M-78 -108 Q-4 -150 80 -124 M-70 -96 Q0 -130 74 -108', stroke: '#c9bfa9', 'stroke-width': 4, fill: 'none' });
+  // ön kol
+  arm(body, 'fh_armF', -78, -372, '#1e5a3c', '#d4a845', 175, 40);
+}
+
+// ---------------------------------------------------------------- başlık tüneli
+function buildTunnel() {
+  const s = $('#tunnel');
+  for (let i = 0; i < 14; i++) el(s, 'circle', { cx: 960, cy: 540, r: 50, fill: 'none', stroke: i % 2 ? '#7b5cff' : '#ffd27a', 'stroke-width': 3, class: 'ring' });
+  const ticks = el(s, 'g', { id: 'clock' });
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; el(ticks, 'line', { x1: 960 + 330 * Math.cos(a), y1: 540 + 330 * Math.sin(a), x2: 960 + 370 * Math.cos(a), y2: 540 + 370 * Math.sin(a), stroke: '#ffd27a', 'stroke-width': 6, opacity: .6 }); }
+  el(ticks, 'line', { id: 'hand', x1: 960, y1: 540, x2: 960, y2: 230, stroke: '#ffd27a', 'stroke-width': 8, 'stroke-linecap': 'round', opacity: .7 });
+}
+
+// ---------------------------------------------------------------- kamera
+const CAM = [
+  [3.0, 330, 520, 1.45], [9.6, 960, 540, 1.0], [10.9, 960, 560, 1.04], [11.6, 820, 640, 1.12], [15.6, 820, 640, 1.12],
+  [16.3, 1110, 630, 1.12], [19.4, 1110, 630, 1.12], [20.1, 820, 640, 1.14], [26.9, 820, 640, 1.14], [27.6, 1150, 610, 1.2], [32.6, 1170, 600, 1.27],
+];
+function cam(t) {
+  if (t <= CAM[0][0]) return CAM[0].slice(1);
+  for (let i = 0; i < CAM.length - 1; i++) {
+    const a = CAM[i], b = CAM[i + 1];
+    if (t <= b[0]) { const k = ss((t - a[0]) / (b[0] - a[0])); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; }
+  }
+  return CAM[CAM.length - 1].slice(1);
+}
+function setLayer(id, f, c) {
+  const z = 1 + (c[2] - 1) * (0.4 + 0.6 * f);
+  const cx = 960 + (c[0] - 960) * f, cy = 540 + (c[1] - 540) * f;
+  $(id).setAttribute('transform', `translate(960 540) scale(${z}) translate(${-cx} ${-cy})`);
+}
+const rot = (id, deg) => $(id + ' > .rot').setAttribute('transform', `rotate(${deg})`);
+
+// ---------------------------------------------------------------- kare çizimi
+function render(t) {
+  // --- başlık (0–3 sn)
+  const titleOp = 1 - prog(t, 2.85, 3.05);
+  $('#title').style.opacity = titleOp;
+  if (titleOp > 0) {
+    const k = prog(t, 0.5, 2.5);
+    $('#title .yr').textContent = Math.round(lerp(2026, 1453, k * k));
+    $('#title .name').style.opacity = prog(t, 0.2, 0.7);
+    $('#title .name').style.transform = `scale(${lerp(0.9, 1, prog(t, 0.2, 0.9))})`;
+    $('#title .ep').style.opacity = prog(t, 0.8, 1.3);
+    document.querySelectorAll('.ring').forEach((r, i) => {
+      const ph = ((t * 0.55 + i / 14) % 1);
+      r.setAttribute('r', 40 + Math.pow(ph, 2.2) * 1300);
+      r.setAttribute('opacity', (1 - ph) * 0.7);
+    });
+    $('#hand').setAttribute('transform', `rotate(${-t * t * 260} 960 540)`);
+  }
+  $('#flash').style.opacity = Math.max(win(t, 2.6, 3.3, 0.35), 0.75 * win(t, 10.25, 10.85, 0.25), 0.5 * win(t, 32.45, 32.9, 0.2));
+
+  // --- dünya
+  const c = cam(t);
+  setLayer('#L_sky', 0.15, c); setLayer('#L_city', 0.4, c); setLayer('#L_hill', 0.7, c); setLayer('#L_fg', 1.0, c); setLayer('#L_front', 1.25, c);
+  document.querySelectorAll('.star').forEach((s) => s.setAttribute('opacity', 0.45 + 0.45 * Math.sin(t * 2 + +s.dataset.p)));
+  document.querySelectorAll('.win').forEach((s) => s.setAttribute('opacity', 0.55 + 0.4 * Math.sin(t * 3 + +s.dataset.p)));
+  document.querySelectorAll('.shim').forEach((s) => s.setAttribute('transform', `translate(${12 * Math.sin(t * 0.8 + +s.dataset.p)} 0)`));
+  document.querySelectorAll('.glow').forEach((s) => s.setAttribute('r', 30 + 6 * Math.sin(t * 9 + +s.dataset.p) + 3 * Math.sin(t * 23 + +s.dataset.p)));
+  document.querySelectorAll('.flag').forEach((s, i) => s.setAttribute('transform', `scale(1 ${0.8 + 0.25 * Math.sin(t * 5 + i)})`));
+  document.querySelectorAll('.ship').forEach((s, i) => {
+    const x = -160 + i * 190 + t * 5.5;
+    const dx = 2 * (x - 420) * 0.000737;
+    s.setAttribute('transform', `translate(${x} ${hillY(x) - 14 + 2 * Math.sin(t * 2 + i)}) rotate(${Math.atan(dx) * 180 / Math.PI})`);
+  });
+
+  // --- Deniz (10.3'te portaldan düşer)
+  const arrive = (t - 10.35) / 0.55;
+  $('#portal').setAttribute('opacity', win(t, 10.1, 11.3, 0.3));
+  const pr = 40 + 260 * prog(t, 10.1, 10.6);
+  $('#portal').setAttribute('rx', pr); $('#portal').setAttribute('ry', pr * 1.3);
+  const dS = arrive <= 0 ? 0.0001 : outBack(arrive);
+  const dzDrop = arrive < 1 ? -120 * (1 - clamp(arrive)) : 0;
+  const dzBounce = t > 10.9 && t < 15.5 ? -10 * Math.abs(Math.sin(t * 7)) : 0;
+  $('#deniz').setAttribute('transform', `translate(640 ${1000 + dzDrop + dzBounce}) scale(${dS})`);
+  $('#dz_body').setAttribute('transform', `translate(0 0) scale(1 ${1 + 0.012 * Math.sin(t * 3.2)})`);
+  const dzm = speak('deniz', t);
+  $('#dz_mouth').setAttribute('ry', 3 + 15 * dzm);
+  $('#dz_mouth').setAttribute('rx', 12 - 2 * dzm);
+  // Deniz kolları
+  let fA = 10, bA = -8, hA = 0;
+  const panic = win(t, 10.8, 15.4, 0.3);
+  fA = lerp(fA, -140 + 25 * Math.sin(t * 9), panic);
+  bA = lerp(bA, 140 + 25 * Math.sin(t * 9 + 1.5), panic);
+  const show = win(t, 22.3, 27.4, 0.45);
+  fA = lerp(fA, -92 + 4 * Math.sin(t * 3), show);
+  const shrug = win(t, 20.0, 22.4, 0.3);
+  fA = lerp(fA, -35, shrug); bA = lerp(bA, 35, shrug);
+  hA = lerp(0, 6 * Math.sin(t * 4), panic) + lerp(0, -5, shrug);
+  rot('#dz_armF', fA); rot('#dz_armB', bA); rot('#dz_head', hA);
+  const worried = Math.max(panic, prog(t, 19.6, 20.2) * (1 - prog(t, 31, 32)));
+  $('#dz_brow1').setAttribute('d', `M12 ${-92 + 8 * worried} L32 ${-98 - 6 * worried}`);
+  $('#dz_brow2').setAttribute('d', `M40 ${-98 - 6 * worried} L58 ${-92 + 8 * worried}`);
+  $('#dz_sweat').setAttribute('opacity', win(t, 19.8, 32, 0.3));
+  $('#dz_sweat').setAttribute('transform', `translate(0 ${((t * 30) % 30)})`);
+  const dead = t > 25.9;
+  $('#dz_screen').setAttribute('fill', dead ? '#050505' : '#8fd3ff');
+  blink('#dz_lid', t, 0.3, 8, -86, 32, 64);
+
+  // --- Fatih
+  $('#fatih').setAttribute('transform', `translate(1300 1000) scale(1.08)`);
+  $('#fh_body').setAttribute('transform', `scale(1 ${1 + 0.008 * Math.sin(t * 2.1 + 1)})`);
+  const fhm = speak('fatih', t);
+  $('#fh_mouth').setAttribute('ry', 2 + 11 * fhm);
+  let ffA = 12, fbA = -10, fhA = 0;
+  const point = win(t, 16.2, 19.4, 0.4);
+  ffA = lerp(ffA, 70 + 3 * Math.sin(t * 2), point);
+  const open = win(t, 27.4, 32.6, 0.5);
+  ffA = lerp(ffA, 48 + 10 * Math.sin(t * 1.6), open);
+  const lookShips = 1 - prog(t, 10.2, 10.8);
+  fhA = lerp(0, -6, lookShips) + lerp(0, 4, point) + lerp(0, -3 * Math.sin(t * 1.3), open);
+  rot('#fh_armF', ffA); rot('#fh_armB', fbA); rot('#fh_head', fhA);
+  const doubt = Math.max(point, win(t, 20, 26.8, 0.4) * 0.6);
+  $('#fh_brow2').setAttribute('d', `M-34 ${-96 - 10 * doubt} L-6 ${-94 - 14 * doubt}`);
+  blink('#fh_lid', t, 1.3, -66, -92, 16, -4);
+
+  // --- konum kartı
+  const lo = win(t, 3.6, 8.8, 0.5);
+  $('#loc').style.opacity = lo;
+  $('#loc').style.transform = `translateX(${-40 * (1 - lo)}px)`;
+
+  // --- telefon ekranı
+  const po = win(t, 23.0, 27.1, 0.3);
+  $('#phone').style.opacity = po;
+  $('#phone').style.transform = `translateY(${30 * (1 - po)}px) scale(${0.92 + 0.08 * po}) rotate(-3deg)`;
+  $('#phone .dead').style.opacity = t > 25.9 ? 1 : 0;
+  $('#phone .dead .big').style.opacity = t > 25.9 && Math.floor(t * 4) % 2 ? 1 : 0.35;
+
+  // --- altyazı
+  const ac = activeClip(t);
+  const subOn = ac && !(t > 32.5 && t < 41.8 && ac.who !== 'anlatici') ? win(t, ac.start - 0.15, ac.start + ac.dur + 0.35, 0.15) : 0;
+  $('#sub').style.opacity = subOn;
+  if (ac) {
+    const who = { anlatici: ['ANLATICI', '#3b3550', '#e9dfc8'], deniz: ['DENİZ', '#f28c28', '#1a1000'], fatih: ['FATİH SULTAN MEHMET', '#1e5a3c', '#f3d9a6'] }[ac.who];
+    const w = $('#sub .who'); w.textContent = who[0]; w.style.background = who[1]; w.style.color = who[2];
+    $('#sub .txt').textContent = ac.text;
+  }
+  $('#sub').style.bottom = t > 32.5 ? '40px' : '64px';
+
+  // --- oylama ekranı
+  const vo = prog(t, 32.5, 32.9) * (1 - prog(t, 41.6, 41.9));
+  $('#vote').style.opacity = vo;
+  $('#vote').style.clipPath = `circle(${prog(t, 32.5, 33.1) * 130}% at 50% 50%)`;
+  const b1 = prog(t, 33.4, 35.4), b2 = prog(t, 33.4, 34.2);
+  const p1 = Math.round(92 * b1), p2 = Math.round(8 * b2);
+  $('#r1 .fill').style.width = (p1) + '%'; $('#r1 .pct').textContent = p1 + '%';
+  $('#r2 .fill').style.width = (p2) + '%'; $('#r2 .pct').textContent = p2 + '%';
+  // sapma ölçer: umutla kıpırdar, sonra sıfıra döner
+  const dev = 8 * prog(t, 34.0, 35.0) * (1 - prog(t, 37.2, 37.8)) + (t > 35 && t < 37.2 ? 1.2 * Math.sin(t * 18) : 0);
+  $('#vote .nd').style.left = `${clamp(dev / 100) * 992}px`;
+  $('#vote .mv').textContent = '%' + Math.max(0, Math.round(dev));
+  const st = prog(t, 37.35, 37.55);
+  $('#stamp').style.opacity = st;
+  $('#stamp').style.transform = `rotate(-8deg) scale(${lerp(2.2, 1, st)})`;
+
+  // --- kapanış
+  const eo = prog(t, 41.7, 42.1);
+  $('#end').style.opacity = eo;
+  const txt = 'Devam edecek…';
+  $('#end .c').textContent = txt.slice(0, Math.round(txt.length * prog(t, 42.0, 43.0)));
+  $('#end .n').style.opacity = prog(t, 43.0, 43.5);
+  $('#end .d').style.opacity = prog(t, 42.2, 42.7);
+  document.getElementById('stage').style.opacity = 1 - prog(t, 44.4, 45.0) * 0.999;
+}
+
+// Göz kırpma: kapak yolunu kapatır
+function blink(id, t, off, x1, y, h, x2) {
+  const p = ((t + off) % 3.7);
+  const k = p < 0.14 ? Math.sin(p / 0.14 * Math.PI) : 0;
+  $(id).setAttribute('d', `M${x1} ${y} L${x2} ${y} L${x2} ${y + h * k} L${x1} ${y + h * k} Z`);
+}
+
+buildWorld(); buildDeniz(); buildFatih(); buildTunnel();
+window.render = render;
+document.fonts.ready.then(() => {
+  render(0);
+  window.ready = true;
+  if (!location.search.includes('render')) {
+    const t0 = performance.now();
+    const loop = () => { render(((performance.now() - t0) / 1000) % TL.total); requestAnimationFrame(loop); };
+    loop();
+  }
+});
+</script>
+</body>
+</html>
