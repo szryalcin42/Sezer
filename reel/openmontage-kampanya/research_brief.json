@@ -1,0 +1,146 @@
+{
+ "version": "1.0",
+ "topic": "Peşinatsız, taksitli araba/ev kampanyası (çekilişli tasarruf finansman) — reels",
+ "research_date": "2026-12-04",
+ "landscape": {
+  "existing_content": [
+   {
+    "title": "Çekilişli ev sistemi nasıl çalışıyor",
+    "source": "Milli Gazete",
+    "url": "https://www.milligazete.com.tr/cekilisli-ev-sistemi-nasil-calisiyor-kac-ay-odeme-yapilir-cekiliste-cikmayan-ne-olur-organizasyon-ucreti-nedir-faiz",
+    "angle": "açıklayıcı haber",
+    "what_it_covers": "kura, vade, organizasyon ücreti",
+    "what_it_misses": "kısa video"
+   },
+   {
+    "title": "'Evim' şirketlerine yüksek tutarlı sözleşme tavanı",
+    "source": "Bloomberg HT",
+    "url": "https://www.bloomberght.com/evim-sirketlerine-yuksek-tutarli-sozlesme-tavani-2344803",
+    "angle": "düzenleme haberi",
+    "what_it_covers": "sözleşme tavanı",
+    "what_it_misses": "tüketici dili"
+   },
+   {
+    "title": "Tasarruf finansman şirketleri BDDK yönetmeliklerine girdi",
+    "source": "NTV",
+    "url": "https://www.ntv.com.tr/ekonomi/tasarruf-finansman-sirketleri-bddk-yonetmeliklerine-girdi,LXEgqQXfr0OM6DcW_wRD_A",
+    "angle": "düzenleme haberi",
+    "what_it_covers": "yasal çerçeve",
+    "what_it_misses": "kampanya anlatımı"
+   }
+  ],
+  "saturated_angles": [
+   "Uzun metinli tablo görselleri"
+  ],
+  "underserved_gaps": [
+   "Rakamları tek tek, okunur biçimde gösteren kısa, hareketli reel"
+  ]
+ },
+ "data_points": [
+  {
+   "claim": "Verilen taksitler, tutarın 24'e (en yüksek) ve 240'a (evde en düşük) / 100'e (arabada en düşük) bölümüne eşit; ör. 1.000.000/24 = 41.667, 2.000.000/240 = 8.333. Rakamlar kendi içinde tutarlı.",
+   "source_url": "https://www.bddk.org.tr/Sss/Liste/117",
+   "source_name": "Kullanıcı metni üzerinde hesap kontrolü",
+   "credibility": "primary_source",
+   "surprise_factor": "expected",
+   "usable_as": "rakam doğrulaması (videoda vade yazılmadı; kullanıcı vermedi)"
+  },
+  {
+   "claim": "Çekilişli gruplarda grubun toplam tasarruf ay sayısının asgari %40'ı kadar sözleşmeli müşteri bulunması gerekir.",
+   "source_url": "https://www.bddk.org.tr/Sss/Liste/117",
+   "source_name": "BDDK SSS",
+   "credibility": "primary_source",
+   "surprise_factor": "notable"
+  },
+  {
+   "claim": "BDDK'ya göre tasarruf fonları kamusal bir sigorta mekanizması kapsamında değildir; pazarlamada 'BDDK güvencesinde' yerine 'BDDK tarafından düzenlenen ve denetlenen' ifadesi daha doğrudur.",
+   "source_url": "https://www.bddk.org.tr/Sss/Liste/117",
+   "source_name": "BDDK SSS / basın",
+   "credibility": "primary_source",
+   "surprise_factor": "notable",
+   "usable_as": "kullanıcıya uyum notu"
+  },
+  {
+   "claim": "Sektör 6361 sayılı Kanun ve BDDK yönetmelikleriyle düzenlenir.",
+   "source_url": "https://www.alomaliye.com/2021/04/07/tasarruf-finansman-sirketlerinin-kurulus-ve-faaliyet-esaslari/",
+   "source_name": "Kuruluş ve Faaliyet Esasları",
+   "credibility": "secondary_source",
+   "surprise_factor": "expected"
+  }
+ ],
+ "audience_insights": {
+  "common_questions": [
+   "Peşinat gerekir mi?",
+   "Aylık taksit ne kadar?",
+   "Kura ne zaman?"
+  ],
+  "misconceptions": [
+   {
+    "myth": "Kura ile hemen teslim garantilidir",
+    "reality": "Teslim zamanı kuraya/sıraya bağlıdır; şartlar sözleşmede yazar",
+    "source": "https://www.milligazete.com.tr/cekilisli-ev-sistemi-nasil-calisiyor-kac-ay-odeme-yapilir-cekiliste-cikmayan-ne-olur-organizasyon-ucreti-nedir-faiz"
+   }
+  ],
+  "knowledge_level": "general",
+  "pain_points": [
+   "Peşinat biriktirememek",
+   "Kredi faizleri"
+  ]
+ },
+ "angles_discovered": [
+  {
+   "name": "Birikim kulesi",
+   "hook": "Peşinatım yok ama taksit ödeyebilirim",
+   "type": "evergreen",
+   "why_now": "kullanıcı kampanyası; ilk kura 17 Ocak",
+   "grounded_in": [
+    "https://www.bddk.org.tr/Sss/Liste/117"
+   ]
+  },
+  {
+   "name": "Kinetik tipografi",
+   "hook": "Peşinat yok!",
+   "type": "evergreen",
+   "why_now": "hızlı okunur"
+  },
+  {
+   "name": "Kira yerine taksit",
+   "hook": "Kiraya verdiğin para birikime dönse?",
+   "type": "contrarian",
+   "why_now": "yaygın karşılaştırma (kullanıcı metninde yok, kullanılmadı)"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.bddk.org.tr/Sss/Liste/117",
+   "title": "BDDK — Tasarruf Finansman sık sorulan sorular (çekilişli gruplar, fonların sigorta kapsamı dışında olması)",
+   "used_for": "context",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://www.alomaliye.com/2021/04/07/tasarruf-finansman-sirketlerinin-kurulus-ve-faaliyet-esaslari/",
+   "title": "Tasarruf Finansman Şirketlerinin Kuruluş ve Faaliyet Esasları (6361 sayılı Kanun dayanağı)",
+   "used_for": "context",
+   "reliability": "secondary"
+  },
+  {
+   "url": "https://www.ntv.com.tr/ekonomi/tasarruf-finansman-sirketleri-bddk-yonetmeliklerine-girdi,LXEgqQXfr0OM6DcW_wRD_A",
+   "title": "NTV — Tasarruf finansman şirketleri BDDK yönetmeliklerine girdi",
+   "used_for": "context",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://www.bloomberght.com/evim-sirketlerine-yuksek-tutarli-sozlesme-tavani-2344803",
+   "title": "Bloomberg HT — 'Evim' şirketlerine yüksek tutarlı sözleşme tavanı",
+   "used_for": "context",
+   "reliability": "secondary"
+  },
+  {
+   "url": "https://www.milligazete.com.tr/cekilisli-ev-sistemi-nasil-calisiyor-kac-ay-odeme-yapilir-cekiliste-cikmayan-ne-olur-organizasyon-ucreti-nedir-faiz",
+   "title": "Milli Gazete — Çekilişli ev sistemi nasıl çalışıyor",
+   "used_for": "context",
+   "reliability": "secondary"
+  }
+ ],
+ "research_summary": "İçerik kullanıcının kampanya metni; rakamlar hesapla doğrulandı (tutar/24, tutar/240, araba tutar/100). Videoya kullanıcının vermediği hiçbir koşul (vade, faiz, şirket) eklenmedi. Reklam mevzuatı için kesin uyarı ibaresi bulunamadı; kullanıcıya şirket adı/yasal not eklemesi önerilecek."
+}

@@ -1,0 +1,156 @@
+{
+ "version": "1.0",
+ "project_id": "kampanya-pesinatsiz",
+ "decisions": [
+  {
+   "decision_id": "d1",
+   "stage": "proposal",
+   "category": "approval_policy",
+   "subject": "Remaining gates",
+   "selected": "pre_authorized",
+   "reason": "Önceki reel'lerle aynı uçtan uca akış",
+   "options_considered": [
+    {
+     "option_id": "pre_authorized",
+     "label": "Uçtan uca",
+     "score": 1.0,
+     "reason": "önceki projelerle aynı"
+    },
+    {
+     "option_id": "per_gate",
+     "label": "Her kapıda onay",
+     "score": 0.3,
+     "reason": "varsayılan",
+     "rejected_because": "akış önceden yetkilendirildi"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d2",
+   "stage": "proposal",
+   "category": "concept_selection",
+   "subject": "Concept",
+   "selected": "A",
+   "reason": "Birikim fikri görsel süreklilikle",
+   "options_considered": [
+    {
+     "option_id": "A",
+     "label": "Birikim kulesi",
+     "score": 1.0,
+     "reason": "seri + anlam"
+    },
+    {
+     "option_id": "B",
+     "label": "Kinetik tipografi",
+     "score": 0.5,
+     "reason": "hızlı",
+     "rejected_because": "daha az akılda kalıcı"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d3",
+   "stage": "proposal",
+   "category": "render_runtime_selection",
+   "subject": "Render runtime",
+   "selected": "hyperframes",
+   "reason": "Seriyle aynı",
+   "options_considered": [
+    {
+     "option_id": "hyperframes",
+     "label": "HyperFrames",
+     "score": 1.0,
+     "reason": "aynı dil"
+    },
+    {
+     "option_id": "remotion",
+     "label": "Remotion",
+     "score": 0.6,
+     "reason": "kart/grafik",
+     "rejected_because": "seri tutarlılığı"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d4",
+   "stage": "proposal",
+   "category": "composition_mode",
+   "subject": "Composition authoring mode",
+   "selected": "atelier",
+   "reason": "Özgün görsel dil",
+   "options_considered": [
+    {
+     "option_id": "atelier",
+     "label": "Atelier",
+     "score": 1.0,
+     "reason": "özgün"
+    },
+    {
+     "option_id": "templated",
+     "label": "Templated",
+     "score": 0.4,
+     "reason": "hızlı",
+     "rejected_because": "aynı görünüm riski"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d5",
+   "stage": "proposal",
+   "category": "voice_selection",
+   "subject": "Narration TTS provider",
+   "selected": "elevenlabs:PfUjY8BsgGYwLKokwLKi",
+   "reason": "Reklam kullanımına etiketli enerjik ses; duraklamalar ≤0,28 sn",
+   "options_considered": [
+    {
+     "option_id": "aras",
+     "label": "Aras – Energetic Commercial",
+     "score": 1.0,
+     "reason": "reklam"
+    },
+    {
+     "option_id": "oguz",
+     "label": "Oguz Delioğlu",
+     "score": 0.5,
+     "reason": "anlatıcı",
+     "rejected_because": "reklam için fazla sakin"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  },
+  {
+   "decision_id": "d6",
+   "stage": "proposal",
+   "category": "music_source",
+   "subject": "Background music",
+   "selected": "elevenlabs_music_v2_5",
+   "reason": "Seriyle aynı yol",
+   "options_considered": [
+    {
+     "option_id": "elevenlabs_music_v2_5",
+     "label": "ElevenLabs Music",
+     "score": 1.0,
+     "reason": "aynı yol"
+    },
+    {
+     "option_id": "pixabay_music",
+     "label": "Pixabay",
+     "score": 0.0,
+     "reason": "ücretsiz",
+     "rejected_because": "403 bot koruması"
+    }
+   ],
+   "user_visible": true,
+   "user_approved": true
+  }
+ ]
+}
