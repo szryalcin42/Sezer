@@ -102,7 +102,7 @@ slide('p2',`
 // 3) Portföy · sözleşme · ciro
 const CIRO={Nalçacı:44.15,Karaman:15.0,Antalya:26.7,Çallı:12.0,Ereğli:10.8,Kepez:28.894,Mevlana:18.25,Buca:8.85,Manavgat:11.7,Denizli:19.816,Alanya:7.25,Isparta:3.999994}; // 17:40 raporu, Mn TL
 const CT=Object.values(CIRO).reduce((a,b)=>a+b,0);
-const r3=[...R].sort((a,b)=>b.a-a.a);
+const r3=[...R].sort((a,b)=>b.p-a.p||b.a-a.a); // personel sayısına göre
 slide('p3',`
   <div class="kicker" style="font-size:44px;letter-spacing:5px">Portföye Göre Sözleşme</div>
   <div class="sub" style="font-size:35px">Bu kadar aday varken açılan kayıt normal mi?</div>
