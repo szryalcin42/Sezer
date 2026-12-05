@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#061a2b;}
+  .slide{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Inter","Inter Display",sans-serif;color:#fff;
+    background:radial-gradient(900px 700px at 540px 600px,rgba(95,211,198,.16),transparent 70%),linear-gradient(180deg,#04131f 0%,#082a40 55%,#0b4a5e 100%);
+    display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding-top:150px;}
+  .waves{position:absolute;left:0;bottom:0;width:1080px;height:300px;}
+  .kicker{font-size:40px;font-weight:600;letter-spacing:8px;color:#5fd3c6;text-transform:uppercase;text-align:center;}
+  .h1{font-family:"Inter Display","Inter";font-weight:800;font-size:96px;line-height:1.05;text-align:center;letter-spacing:-2px;margin-top:20px;}
+  .sub{font-size:34px;font-weight:500;color:#b9d4e6;text-align:center;line-height:1.35;margin-top:14px;}
+  .gold{color:#f5c451;} .teal{color:#5fd3c6;}
+  .card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:32px;padding:30px 42px;width:920px;box-sizing:border-box;}
+  .row{display:flex;justify-content:space-between;align-items:baseline;}
+  .lbl{font-size:36px;font-weight:600;color:#b9d4e6;}
+  .val{font-size:62px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .u{font-size:32px;font-weight:700;color:#b9d4e6;}
+  .brand{position:absolute;left:0;right:0;bottom:90px;text-align:center;font-size:34px;font-weight:600;letter-spacing:4px;color:rgba(255,255,255,.55);z-index:2;}
+  .r{display:flex;align-items:center;width:980px;height:92px;}
+  .r .n{width:180px;font-size:35px;font-weight:700;}
+  .seg{width:70px;height:44px;border-radius:12px;font-size:25px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-right:18px;flex:none;}
+  .bw{flex:1;height:40px;border-radius:20px;background:rgba(255,255,255,.07);position:relative;}
+  .bw>div{position:absolute;left:0;top:0;bottom:0;border-radius:20px;}
+  .r .v{width:240px;text-align:right;font-variant-numeric:tabular-nums;}
+  .r .v b{display:block;font-size:38px;font-weight:900;}
+  .r .v span{display:block;font-size:24px;font-weight:600;color:#b9d4e6;}
+  .tl{display:flex;justify-content:space-between;width:920px;margin-top:20px;}
+  .tl div{text-align:center;width:170px;}
+  .tl .t{font-size:30px;font-weight:700;color:#b9d4e6;}
+  .tl .x{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:6px;}
+  .tl .bar{height:16px;border-radius:8px;background:rgba(255,255,255,.1);margin-top:12px;overflow:hidden;}
+  .tl .bar i{display:block;height:100%;background:linear-gradient(90deg,#5fd3c6,#f5c451);}
+  table{border-collapse:collapse;width:1000px;margin-top:34px;font-variant-numeric:tabular-nums;}
+  th{font-size:28px;font-weight:700;color:#5fd3c6;padding:14px 6px;text-align:right;border-bottom:2px solid rgba(255,255,255,.2);}
+  th:first-child,td:first-child{text-align:left;}
+  td{font-size:31px;font-weight:700;padding:15px 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.08);}
+  td:last-child{color:#f5c451;font-weight:900;}
+  tr.tot td{border-top:2px solid rgba(255,255,255,.3);color:#f5c451;font-weight:900;}
+</style>
+</head>
+<body>
+<div id="slides"></div>
+<script>
+// ===== VERİ: 12:50 tablosu (Mn TL) =====
+const SAAT_NOKTASI = 13, BAS = 10, BIT = 20, SAAT = BIT - BAS;
+const D = [ // şube, segment, personel, Cumartesi hedefi, gerçekleşen ciro
+  ['Çallı','C',7,19.6,8.0],['Nalçacı','A+',17,60.3,19.5],['Denizli','A+',16,60.3,11.5],['Karaman','C',6,21.1,4.0],
+  ['Kepez','A+',14,59.6,9.6],['Antalya','A',10,37.7,5.0],['Buca','B+',7,21.1,1.5],['Mevlana','B+',11,40.0,1.8],
+  ['Manavgat','A',8,31.7,1.2],['Alanya','C',9,23.4,0.4],['Isparta','B+',7,25.6,0],['Ereğli','C',8,19.6,0]];
+// =======================================
+const GECEN=SAAT_NOKTASI-BAS, KALANS=BIT-SAAT_NOKTASI, ORAN=GECEN/SAAT;
+const R=D.map(([n,g,p,h,c])=>{const e=h*ORAN;return {n,g,p,h,c,e,f:c-e,pc:c/e*100,k:h-c,ks:(h-c)/KALANS,kk:(h-c)/KALANS/p};});
+const H=R.reduce((a,r)=>a+r.h,0), C=R.reduce((a,r)=>a+r.c,0), E=H*ORAN;
+const fmt=(n,d=0)=>n.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=v=>(v>=0?'+':'−')+fmt(Math.abs(v),1);
+const SEGC={'A+':['#f5c451','#061a2b'],'A':['#ffd98a','#061a2b'],'B+':['#5fd3c6','#061a2b'],'C':['rgba(185,212,230,.35)','#fff']};
+const seg=g=>`<div class="seg" style="background:${SEGC[g][0]};color:${SEGC[g][1]}">${g}</div>`;
+const hh=h=>String(h).padStart(2,'0')+':00';
+const waves=()=>{let s='<svg class="waves" viewBox="0 0 1080 300">';for(let k=0;k<4;k++){let d='M0 300';for(let x=0;x<=1080;x+=12)d+=` L${x} ${30+k*70+Math.sin(x/140+k*1.7)*(22-k*3)+Math.sin(x/60+k)*6}`;s+=`<path d="${d} L1080 300 Z" fill="rgba(95,211,198,${0.07+k*0.035})"/>`;}return s+'</svg>';};
+const slide=(id,html)=>document.getElementById('slides').insertAdjacentHTML('beforeend',`<div class="slide" id="${id}">${html}${waves()}<div class="brand">AKDENİZ BÖLGE · EMLAK KATILIM</div></div>`);
+const GRN='#7be08f', RED='#ff7a6b';
+
+// 1) Özet
+slide('s1',`
+  <div class="kicker">Cumartesi · ${hh(SAAT_NOKTASI)} Durumu</div>
+  <div class="h1">${hh(SAAT_NOKTASI)}<br><span class="gold">ARA KONTROL</span></div>
+  <div class="sub">${GECEN} saat geçti · ${KALANS} saat kaldı · hedef ${fmt(H)} Mn TL</div>
+  <div style="display:flex;flex-direction:column;gap:26px;margin-top:50px">
+    <div class="card"><div class="row"><span class="lbl">Olması gereken (%${fmt(ORAN*100)})</span><span class="val">${fmt(E,1)} <span class="u">Mn</span></span></div></div>
+    <div class="card"><div class="row"><span class="lbl">Gerçekleşen</span><span class="val teal">${fmt(C,1)} <span class="u">Mn</span></span></div></div>
+    <div class="card" style="border-color:${RED}"><div class="row"><span class="lbl">Fark</span><span class="val" style="color:${C-E>=0?GRN:RED}">${sg(C-E)} <span class="u">Mn</span></span></div></div>
+  </div>
+  <div style="width:920px;margin-top:56px">
+    <div class="row"><span class="lbl">Zaman</span><span class="lbl">%${fmt(ORAN*100)}</span></div>
+    <div class="bw" style="margin-top:12px;flex:none;width:920px"><div style="width:${ORAN*100}%;background:rgba(185,212,230,.6)"></div></div>
+    <div class="row" style="margin-top:26px"><span class="lbl">Ciro gerçekleşme</span><span class="lbl teal">%${fmt(C/H*100,1)}</span></div>
+    <div class="bw" style="margin-top:12px;flex:none;width:920px"><div style="width:${C/H*100}%;background:linear-gradient(90deg,#5fd3c6,#f5c451)"></div></div>
+  </div>
+  <div class="card" style="margin-top:56px;border-color:#f5c451"><div class="lbl">Kalan ${fmt(H-C,1)} Mn için ${KALANS} saatte gereken</div>
+    <div class="row" style="margin-top:8px"><span class="val gold">${fmt((H-C)/KALANS,1)} <span class="u">Mn TL / saat</span></span><span class="lbl">plan: ${fmt(H/SAAT,1)}</span></div></div>
+`);
+
+// 2) Fark (diverging)
+const r2=[...R].sort((a,b)=>b.f-a.f), MX=Math.max(...R.map(r=>Math.abs(r.f))), Z=35;
+slide('s2',`
+  <div class="kicker">${hh(SAAT_NOKTASI)} · Hedefe Göre Fark</div>
+  <div class="sub">Gerçekleşen − olması gereken (hedefin %${fmt(ORAN*100)}'u) · Mn TL</div>
+  <div style="margin-top:36px">${r2.map(r=>{const w=Math.abs(r.f)/MX*(r.f>=0?100-Z-4:Z-1);return `<div class="r"><div class="n">${r.n}</div>${seg(r.g)}
+    <div class="bw" style="background:none"><div style="left:${Z}%;width:3px;background:rgba(255,255,255,.3);top:-22px;bottom:-22px"></div>
+      <div style="left:${r.f>=0?Z:Z-w}%;width:${w}%;background:${r.f>=0?GRN:RED}"></div></div>
+    <div class="v"><b style="color:${r.f>=0?GRN:RED}">${sg(r.f)} Mn</b><span>${fmt(r.c,1)} / ${fmt(r.e,1)} · %${fmt(r.pc)}</span></div></div>`;}).join('')}</div>
+`);
+
+// 3) Kalan saatlik
+const r3=[...R].sort((a,b)=>b.kk-a.kk), M3=r3[0].kk;
+slide('s3',`
+  <div class="kicker">Kalan ${KALANS} Saatte Gereken</div>
+  <div class="sub">Kalan hedef ÷ ${KALANS} saat · şube ve personel başı</div>
+  <div style="margin-top:36px">${r3.map(r=>`<div class="r"><div class="n">${r.n}</div>${seg(r.g)}
+    <div class="bw"><div style="width:${r.kk/M3*100}%;background:linear-gradient(90deg,#5fd3c6,#f5c451)"></div></div>
+    <div class="v" style="width:330px"><b>${fmt(Math.round(r.kk*1e4)*100)} TL</b><span>kişi/sa · şube ${fmt(r.ks,2)} Mn/sa</span></div></div>`).join('')}</div>
+`);
+
+// 4) Tablo
+slide('s4',`
+  <div class="kicker">${hh(SAAT_NOKTASI)} Kontrol Tablosu</div>
+  <div class="sub">Mn TL</div>
+  <table><tr><th>Şube</th><th>Hedef</th><th>Olmalı</th><th>Gerçek.</th><th>Fark</th><th>Kalan/sa</th></tr>
+  ${r2.map(r=>`<tr><td>${r.n}</td><td>${fmt(r.h,1)}</td><td>${fmt(r.e,1)}</td><td>${fmt(r.c,1)}</td><td style="color:${r.f>=0?GRN:RED}">${sg(r.f)}</td><td>${fmt(r.ks,2)}</td></tr>`).join('')}
+  <tr class="tot"><td>Bölge</td><td>${fmt(H,1)}</td><td>${fmt(E,1)}</td><td>${fmt(C,1)}</td><td style="color:${RED}">${sg(C-E)}</td><td>${fmt((H-C)/KALANS,2)}</td></tr></table>
+`);
+</script>
+</body>
+</html>
