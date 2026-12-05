@@ -59,7 +59,7 @@
 </style>
 </head>
 <body>
-<div class="slide" id="f1" style="padding-top:80px"></div>
+<div class="slide" id="f1" style="padding-top:64px"></div>
 <script>
 // ===== VERİ (18:15 raporu) =====
 const CIRO = 207409994, PERSONEL = 120, SATISSIZ = 40, HEDEF = 420e6;
@@ -67,40 +67,41 @@ const CIRO = 207409994, PERSONEL = 120, SATISSIZ = 40, HEDEF = 420e6;
 const fmt=(n,d=0)=>n.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const RED='#ff7a6b', TEAL='#5fd3c6', GOLD='#f5c451', GRN='#7be08f';
 const waves=()=>{let s='<svg class="waves" viewBox="0 0 1080 300">';for(let k=0;k<4;k++){let d='M0 300';for(let x=0;x<=1080;x+=12)d+=` L${x} ${30+k*70+Math.sin(x/140+k*1.7)*(22-k*3)+Math.sin(x/60+k)*6}`;s+=`<path d="${d} L1080 300 Z" fill="rgba(95,211,198,${0.07+k*0.035})"/>`;}return s+'</svg>';};
-const ORT = CIRO/PERSONEL, EK = ORT*SATISSIZ, YENI = CIRO+EK;
+const SATISLI = PERSONEL - SATISSIZ;
+const O1 = CIRO/PERSONEL, O2 = CIRO/SATISLI, E1 = O1*SATISSIZ, E2 = O2*SATISSIZ, Y1 = CIRO+E1, Y2 = CIRO+E2;
 const M=v=>fmt(v/1e6,1), M2=v=>fmt(v/1e6,2);
+const sc=(no,lbl,o,e,c)=>`<div class="kpi" style="width:auto;flex:1;text-align:center;border-color:${c};background:rgba(255,255,255,.07)">
+  <div class="t" style="font-size:30px;color:${c}">Senaryo ${no}</div>
+  <div class="of" style="font-size:28px;margin-top:4px">${lbl}</div>
+  <div class="hero" style="font-size:104px;letter-spacing:-3px;margin-top:12px;color:${c}">+${M(e)}</div>
+  <div class="of" style="font-size:30px">milyon TL ek ciro</div>
+  <div class="of" style="font-size:27px;margin-top:8px">${SATISSIZ} kişi × ${M2(o)} Mn</div></div>`;
 document.getElementById('f1').innerHTML=`
   <div class="kicker" style="font-size:44px;letter-spacing:6px">Ek Ciro Potansiyeli</div>
-  <div class="sub" style="font-size:34px">Satışı olmayan personel ortalamayı yakalarsa</div>
+  <div class="sub" style="font-size:34px">Satışı olmayan ${SATISSIZ} personel ortalamayı yakalarsa</div>
 
-  <div class="kpi" style="margin-top:40px;border-color:${TEAL}">
-    <div class="t">Personel başı ortalama ciro</div>
-    <div class="eq">
-      <div class="c"><div class="n">${M(CIRO)}</div><div class="s">toplam ciro (Mn)</div></div>
-      <div class="op">÷</div>
-      <div class="c"><div class="n">${PERSONEL}</div><div class="s">personel</div></div>
-      <div class="op">=</div>
-      <div class="c"><div class="n" style="color:${TEAL}">${M2(ORT)}</div><div class="s">Mn / kişi</div></div>
-    </div>
+  <div class="kpi" style="margin-top:34px;border-color:${TEAL}">
+    <div class="t">Personel başı ortalama ciro · toplam ${M(CIRO)} Mn</div>
+    <div class="row" style="margin-top:14px"><span class="of">÷ ${PERSONEL} personel (tümü)</span><span class="big" style="font-size:64px;color:${TEAL}">${M2(O1)} <span class="of" style="font-size:30px">Mn</span></span></div>
+    <div class="row" style="margin-top:6px"><span class="of">÷ ${SATISLI} satış yapan personel</span><span class="big" style="font-size:64px;color:${GOLD}">${M2(O2)} <span class="of" style="font-size:30px">Mn</span></span></div>
   </div>
 
-  <div class="kpi" style="margin-top:34px;border-color:${RED}">
+  <div class="kpi" style="margin-top:28px;border-color:${RED}">
     <div class="row"><span class="t">Satışı olmayan personel</span><span class="pct" style="color:${RED}">%${fmt(SATISSIZ/PERSONEL*100,1)}</span></div>
-    <div style="margin-top:6px"><span class="big" style="color:${RED}">${SATISSIZ}</span> <span class="of">/ ${PERSONEL} kişi</span></div>
-    <div class="dots">${Array.from({length:PERSONEL},(_,i)=>`<i style="background:${i<SATISSIZ?RED:TEAL}"></i>`).join('')}</div>
+    <div style="margin-top:4px"><span class="big" style="color:${RED}">${SATISSIZ}</span> <span class="of">/ ${PERSONEL} kişi</span></div>
+    <div class="dots" style="margin-top:14px">${Array.from({length:PERSONEL},(_,i)=>`<i style="background:${i<SATISSIZ?RED:TEAL}"></i>`).join('')}</div>
   </div>
 
-  <div class="kpi" style="margin-top:34px;text-align:center;border-color:${GOLD};background:rgba(245,196,81,.08)">
-    <div class="t">${SATISSIZ} kişi × ${M2(ORT)} Mn ortalama</div>
-    <div class="hero" style="margin-top:10px;font-size:170px">+${M(EK)}</div>
-    <div class="of" style="margin-top:4px">milyon TL ek ciro</div>
+  <div style="display:flex;gap:20px;width:1000px;margin-top:28px">
+    ${sc(1,'Tüm personel ortalaması',O1,E1,TEAL)}
+    ${sc(2,'Satış yapan ortalaması',O2,E2,GOLD)}
   </div>
 
-  <div class="kpi" style="margin-top:34px">
-    <div class="row"><span class="t">Bölge cirosu</span><span class="t"><b style="color:#fff">${M(CIRO)}</b> → <b style="color:${GOLD}">${M(YENI)} Mn</b></span></div>
-    <div class="tb"><i style="left:0;width:${YENI/HEDEF*100}%;background:${GOLD};opacity:.85"></i><i style="left:0;width:${CIRO/HEDEF*100}%;background:${TEAL}"></i></div>
-    <div class="row" style="margin-top:12px"><span class="of" style="font-size:30px">Hedef ${fmt(HEDEF/1e6)} Mn</span>
-      <span class="of" style="font-size:30px">%${fmt(CIRO/HEDEF*100,1)} → <b style="color:${GOLD}">%${fmt(YENI/HEDEF*100,1)}</b></span></div>
+  <div class="kpi" style="margin-top:28px">
+    <div class="row"><span class="t">Bölge cirosu · hedef ${fmt(HEDEF/1e6)} Mn</span><span class="t"><b style="color:#fff">${M(CIRO)} Mn</b> · %${fmt(CIRO/HEDEF*100,1)}</span></div>
+    <div class="tb"><i style="left:0;width:${Y2/HEDEF*100}%;background:${GOLD}"></i><i style="left:0;width:${Y1/HEDEF*100}%;background:#3f9e95"></i><i style="left:0;width:${CIRO/HEDEF*100}%;background:${TEAL}"></i></div>
+    <div class="row" style="margin-top:12px"><span class="of" style="font-size:30px">Senaryo 1: <b style="color:${TEAL}">${M(Y1)} Mn · %${fmt(Y1/HEDEF*100,1)}</b></span>
+      <span class="of" style="font-size:30px">Senaryo 2: <b style="color:${GOLD}">${M(Y2)} Mn · %${fmt(Y2/HEDEF*100,1)}</b></span></div>
   </div>
   ${waves()}<div class="brand">AKDENİZ BÖLGE · EMLAK KATILIM</div>`;
 </script>
