@@ -62,7 +62,7 @@ const sg=v=>(v>=0?'+':'−')+fmt(Math.abs(v),1);
 const SEGC={'A+':['#f5c451','#061a2b'],'A':['#ffd98a','#061a2b'],'B+':['#5fd3c6','#061a2b'],'C':['rgba(185,212,230,.35)','#fff']};
 const seg=g=>`<div class="seg" style="background:${SEGC[g][0]};color:${SEGC[g][1]}">${g}</div>`;
 const hh=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
-const sa=x=>fmt(x,Number.isInteger(x)?0:1);
+const sa=x=>{const m=Math.round(x*60),h=Math.floor(m/60),d=m%60;return d?(h?`${h} saat ${d} dk`:`${d} dk`):`${h} saat`;};
 const waves=()=>{let s='<svg class="waves" viewBox="0 0 1080 300">';for(let k=0;k<4;k++){let d='M0 300';for(let x=0;x<=1080;x+=12)d+=` L${x} ${30+k*70+Math.sin(x/140+k*1.7)*(22-k*3)+Math.sin(x/60+k)*6}`;s+=`<path d="${d} L1080 300 Z" fill="rgba(95,211,198,${0.07+k*0.035})"/>`;}return s+'</svg>';};
 const slide=(id,html)=>document.getElementById('slides').insertAdjacentHTML('beforeend',`<div class="slide" id="${id}">${html}${waves()}<div class="brand">AKDENİZ BÖLGE · EMLAK KATILIM</div></div>`);
 const GRN='#7be08f', RED='#ff7a6b';
@@ -71,7 +71,7 @@ const GRN='#7be08f', RED='#ff7a6b';
 slide('s1',`
   <div class="kicker">Cumartesi · ${hh(SAAT_NOKTASI)} Durumu</div>
   <div class="h1">${hh(SAAT_NOKTASI)}<br><span class="gold">ARA KONTROL</span></div>
-  <div class="sub">${sa(GECEN)} saat geçti · ${sa(KALANS)} saat kaldı · hedef ${fmt(H)} Mn TL</div>
+  <div class="sub">${sa(GECEN)} geçti · ${sa(KALANS)} kaldı · hedef ${fmt(H)} Mn TL</div>
   <div style="display:flex;flex-direction:column;gap:26px;margin-top:50px">
     <div class="card"><div class="row"><span class="lbl">Olması gereken (%${fmt(ORAN*100)})</span><span class="val">${fmt(E,1)} <span class="u">Mn</span></span></div></div>
     <div class="card"><div class="row"><span class="lbl">Gerçekleşen</span><span class="val teal">${fmt(C,1)} <span class="u">Mn</span></span></div></div>
@@ -120,11 +120,11 @@ slide('s4',`
 // 5) Tek görsel: özet + şube farkı
 slide('s5',`
   <div class="kicker" style="font-size:44px;letter-spacing:6px">Cumartesi · ${hh(SAAT_NOKTASI)} Ara Kontrol</div>
-  <div class="sub" style="font-size:36px;margin-top:10px">${sa(GECEN)} saat geçti · ${sa(KALANS)} saat kaldı · hedef ${fmt(H)} Mn TL</div>
+  <div class="sub" style="font-size:36px;margin-top:10px">${sa(GECEN)} geçti · ${sa(KALANS)} kaldı · hedef ${fmt(H)} Mn TL</div>
   <div style="display:flex;gap:16px;margin-top:28px;width:1000px">
     ${[['Olması gereken',fmt(E,1),'#fff','rgba(255,255,255,.12)'],['Gerçekleşen',fmt(C,1),'#5fd3c6','rgba(255,255,255,.12)'],['Fark',sg(C-E),C-E>=0?GRN:RED,C-E>=0?GRN:RED]]
       .map(([l,v,c,b])=>`<div class="card" style="width:auto;flex:1;padding:20px 24px;border-color:${b}"><div class="lbl" style="font-size:32px">${l}</div>
-        <div class="val" style="font-size:66px;color:${c};margin-top:2px">${v}<span class="u" style="font-size:30px"> Mn</span></div></div>`).join('')}
+        <div class="val" style="font-size:${v.length>5?58:66}px;white-space:nowrap;color:${c};margin-top:2px">${v}<span class="u" style="font-size:30px"> Mn</span></div></div>`).join('')}
   </div>
   <div style="width:1000px;margin-top:24px">
     <div class="row"><span class="lbl" style="font-size:33px">Zaman %${fmt(ORAN*100)} · Ciro %${fmt(C/H*100,1)}</span>

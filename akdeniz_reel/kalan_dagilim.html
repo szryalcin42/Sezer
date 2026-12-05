@@ -62,20 +62,22 @@ const SEGC={'A+':['#f5c451','#061a2b'],'A':['#ffd98a','#061a2b'],'B+':['#5fd3c6'
 const seg=g=>`<span class="seg" style="background:${SEGC[g][0]};color:${SEGC[g][1]}">${g}</span>`;
 const hh=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
 const waves=()=>{let s='<svg class="waves" viewBox="0 0 1080 300">';for(let k=0;k<4;k++){let d='M0 300';for(let x=0;x<=1080;x+=12)d+=` L${x} ${30+k*70+Math.sin(x/140+k*1.7)*(22-k*3)+Math.sin(x/60+k)*6}`;s+=`<path d="${d} L1080 300 Z" fill="rgba(95,211,198,${0.07+k*0.035})"/>`;}return s+'</svg>';};
-const KS = BIT - SAAT_NOKTASI;                       // kalan saat
+const KS = BIT - SAAT_NOKTASI;
+const sa=x=>{const m=Math.round(x*60),h=Math.floor(m/60),d=m%60;return d?(h?`${h} saat ${d} dk`:`${d} dk`):`${h} saat`;};
+const tl=v=>v>=1e6?`${fmt(v/1e6,2)} Mn`:`${fmt(Math.round(v/1e3))} bin`;                       // kalan saat
 const R = D.map(([n,g,p,h,c])=>{const k=Math.max(0,h-c);return {n,g,p,k,ks:k/KS,kp:k/p,kph:k/p/KS};}).sort((a,b)=>b.k-a.k);
 const P = R.reduce((a,r)=>a+r.p,0), K = R.reduce((a,r)=>a+r.k,0);
 const H = D.reduce((a,r)=>a+r[3],0), C = D.reduce((a,r)=>a+r[4],0);
 document.getElementById('k1').innerHTML=`
   <div class="kicker" style="font-size:44px;letter-spacing:6px">${hh(BIT)}'a kadar ne yapmalıyız?</div>
-  <div class="sub" style="font-size:34px">Kalan ${KS} saat · ${hh(SAAT_NOKTASI)} raporuna göre</div>
+  <div class="sub" style="font-size:34px">Kalan ${sa(KS)} · ${hh(SAAT_NOKTASI)} raporuna göre</div>
   <div style="display:flex;gap:18px;width:1000px;margin-top:34px">
     <div class="stat" style="border-color:#ff7a6b"><div class="l">Kalan hedef</div><div class="x" style="color:#ff7a6b">${fmt(K,1)}<small> Mn</small></div></div>
     <div class="stat" style="border-color:#f5c451"><div class="l">Bölge saatte</div><div class="x gold">${fmt(K/KS,1)}<small> Mn</small></div></div>
-    <div class="stat" style="border-color:#5fd3c6"><div class="l">Kişi başı saatte</div><div class="x teal">${fmt(Math.round(K/P/KS*1e3))}<small> bin</small></div></div>
+    <div class="stat" style="border-color:#5fd3c6"><div class="l">Kişi başı saatte</div><div class="x teal">${tl(K/P/KS*1e6).replace(/ (Mn|bin)$/,'')}<small> ${K/P/KS>=1?'Mn':'bin'}</small></div></div>
   </div>
   <table><tr><th>Şube</th><th>Kalan</th><th>Şube<br>saatte</th><th>Kişi başı<br>saatte</th></tr>
-  ${R.map(r=>`<tr><td>${r.n}</td><td>${fmt(r.k,1)} Mn</td><td class="h">${fmt(r.ks,1)} Mn</td><td>${fmt(Math.round(r.kph*1e3))} bin</td></tr>`).join('')}
+  ${R.map(r=>`<tr><td>${r.n}</td><td>${fmt(r.k,1)} Mn</td><td class="h">${fmt(r.ks,1)} Mn</td><td>${tl(r.kph*1e6)}</td></tr>`).join('')}
   </table>
   <div class="sub" style="font-size:30px;margin-top:22px">Tutarlar TL · kalan = şube hedefi − gerçekleşen</div>
   ${waves()}<div class="brand">AKDENİZ BÖLGE · EMLAK KATILIM</div>`;
