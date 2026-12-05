@@ -38,6 +38,15 @@
   td{font-size:31px;font-weight:700;padding:15px 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.08);}
   td:last-child{color:#f5c451;font-weight:900;}
   tr.tot td{border-top:2px solid rgba(255,255,255,.3);color:#f5c451;font-weight:900;}
+
+  /* tek görsel (s5) için büyük punto */
+  #s5 .r{height:96px;}
+  #s5 .r .n{font-size:42px;width:232px;}
+  #s5 .seg{width:76px;height:48px;font-size:28px;}
+  #s5 .r .v{width:270px;}
+  #s5 .r .v b{font-size:46px;line-height:1.02;}
+  #s5 .r .v span{font-size:28px;line-height:1.1;margin-top:4px;}
+  #s5 .brand{bottom:44px;font-size:30px;}
 </style>
 </head>
 <body>
@@ -110,28 +119,28 @@ slide('s4',`
 
 // 5) Tek görsel: özet + şube farkı
 slide('s5',`
-  <div class="kicker" style="font-size:36px">Cumartesi · ${hh(SAAT_NOKTASI)} Ara Kontrol</div>
-  <div class="sub" style="font-size:30px;margin-top:10px">${sa(GECEN)} saat geçti · ${sa(KALANS)} saat kaldı · hedef ${fmt(H)} Mn TL</div>
-  <div style="display:flex;gap:18px;margin-top:30px;width:980px">
+  <div class="kicker" style="font-size:44px;letter-spacing:6px">Cumartesi · ${hh(SAAT_NOKTASI)} Ara Kontrol</div>
+  <div class="sub" style="font-size:36px;margin-top:10px">${sa(GECEN)} saat geçti · ${sa(KALANS)} saat kaldı · hedef ${fmt(H)} Mn TL</div>
+  <div style="display:flex;gap:16px;margin-top:28px;width:1000px">
     ${[['Olması gereken',fmt(E,1),'#fff','rgba(255,255,255,.12)'],['Gerçekleşen',fmt(C,1),'#5fd3c6','rgba(255,255,255,.12)'],['Fark',sg(C-E),C-E>=0?GRN:RED,C-E>=0?GRN:RED]]
-      .map(([l,v,c,b])=>`<div class="card" style="width:auto;flex:1;padding:22px 26px;border-color:${b}"><div class="lbl" style="font-size:27px">${l}</div>
-        <div class="val" style="font-size:54px;color:${c};margin-top:4px">${v}<span class="u" style="font-size:26px"> Mn</span></div></div>`).join('')}
+      .map(([l,v,c,b])=>`<div class="card" style="width:auto;flex:1;padding:20px 24px;border-color:${b}"><div class="lbl" style="font-size:32px">${l}</div>
+        <div class="val" style="font-size:66px;color:${c};margin-top:2px">${v}<span class="u" style="font-size:30px"> Mn</span></div></div>`).join('')}
   </div>
-  <div style="width:980px;margin-top:26px">
-    <div class="row"><span class="lbl" style="font-size:28px">Zaman %${fmt(ORAN*100)} · Ciro %${fmt(C/H*100,1)}</span>
-      <span class="lbl" style="font-size:28px">Gereken: <b class="gold">${fmt((H-C)/KALANS,1)} Mn/saat</b> (plan ${fmt(H/SAAT,1)})</span></div>
-    <div class="bw" style="margin-top:12px;flex:none;width:980px;height:30px">
+  <div style="width:1000px;margin-top:24px">
+    <div class="row"><span class="lbl" style="font-size:33px">Zaman %${fmt(ORAN*100)} · Ciro %${fmt(C/H*100,1)}</span>
+      <span class="lbl" style="font-size:33px">Gereken: <b class="gold">${fmt((H-C)/KALANS,1)} Mn/saat</b> (plan ${fmt(H/SAAT,1)})</span></div>
+    <div class="bw" style="margin-top:12px;flex:none;width:1000px;height:30px">
       <div style="width:${ORAN*100}%;background:rgba(185,212,230,.35)"></div>
       <div style="width:${C/H*100}%;background:linear-gradient(90deg,#5fd3c6,#f5c451)"></div></div>
   </div>
-  <div class="kicker" style="font-size:30px;margin-top:40px">Şube Bazında Hedefe Göre Fark (Mn TL)</div>
-  <div class="sub" style="font-size:24px;margin-top:6px">Sağdaki küçük satır: gerçekleşen / olması gereken · gerçekleşme %</div>
+  <div class="kicker" style="font-size:34px;letter-spacing:5px;margin-top:34px">Şube Bazında Hedefe Göre Fark (Mn TL)</div>
+  <div class="sub" style="font-size:28px;margin-top:4px">Sağdaki küçük satır: gerçekleşen / olması gereken · gerçekleşme %</div>
   <div style="margin-top:14px">${r2.map(r=>{const w=Math.abs(r.f)/MX*(Z-1); /* artı ve eksi aynı ölçek */return `<div class="r" style="height:84px"><div class="n">${r.n}</div>${seg(r.g)}
     <div class="bw" style="background:none"><div style="left:${Z}%;width:3px;background:rgba(255,255,255,.3);top:-22px;bottom:-22px"></div>
       <div style="left:${r.f>=0?Z:Z-w}%;width:${w}%;background:${r.f>=0?GRN:RED}"></div></div>
     <div class="v"><b style="color:${r.f>=0?GRN:RED}">${sg(r.f)} Mn</b><span>${fmt(r.c,1)} / ${fmt(r.e,1)} · %${fmt(r.pc)}</span></div></div>`;}).join('')}</div>
 `);
-document.getElementById('s5').style.paddingTop='110px';
+document.getElementById('s5').style.paddingTop='56px';
 </script>
 </body>
 </html>
