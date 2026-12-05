@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#061a2b;}
+  .slide{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Inter","Inter Display",sans-serif;color:#fff;
+    background:radial-gradient(900px 700px at 540px 600px,rgba(95,211,198,.16),transparent 70%),linear-gradient(180deg,#04131f 0%,#082a40 55%,#0b4a5e 100%);
+    display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding-top:150px;}
+  .waves{position:absolute;left:0;bottom:0;width:1080px;height:300px;}
+  .kicker{font-size:40px;font-weight:600;letter-spacing:8px;color:#5fd3c6;text-transform:uppercase;text-align:center;}
+  .h1{font-family:"Inter Display","Inter";font-weight:800;font-size:96px;line-height:1.05;text-align:center;letter-spacing:-2px;margin-top:20px;}
+  .sub{font-size:34px;font-weight:500;color:#b9d4e6;text-align:center;line-height:1.35;margin-top:14px;}
+  .gold{color:#f5c451;} .teal{color:#5fd3c6;}
+  .card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:32px;padding:30px 42px;width:920px;box-sizing:border-box;}
+  .row{display:flex;justify-content:space-between;align-items:baseline;}
+  .lbl{font-size:36px;font-weight:600;color:#b9d4e6;}
+  .val{font-size:62px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .u{font-size:32px;font-weight:700;color:#b9d4e6;}
+  .brand{position:absolute;left:0;right:0;bottom:90px;text-align:center;font-size:34px;font-weight:600;letter-spacing:4px;color:rgba(255,255,255,.55);z-index:2;}
+  .r{display:flex;align-items:center;width:980px;height:92px;}
+  .r .n{width:180px;font-size:35px;font-weight:700;}
+  .seg{width:70px;height:44px;border-radius:12px;font-size:25px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-right:18px;flex:none;}
+  .bw{flex:1;height:40px;border-radius:20px;background:rgba(255,255,255,.07);position:relative;}
+  .bw>div{position:absolute;left:0;top:0;bottom:0;border-radius:20px;}
+  .r .v{width:240px;text-align:right;font-variant-numeric:tabular-nums;}
+  .r .v b{display:block;font-size:38px;font-weight:900;}
+  .r .v span{display:block;font-size:24px;font-weight:600;color:#b9d4e6;}
+  .tl{display:flex;justify-content:space-between;width:920px;margin-top:20px;}
+  .tl div{text-align:center;width:170px;}
+  .tl .t{font-size:30px;font-weight:700;color:#b9d4e6;}
+  .tl .x{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:6px;}
+  .tl .bar{height:16px;border-radius:8px;background:rgba(255,255,255,.1);margin-top:12px;overflow:hidden;}
+  .tl .bar i{display:block;height:100%;background:linear-gradient(90deg,#5fd3c6,#f5c451);}
+  table{border-collapse:collapse;width:1000px;margin-top:34px;font-variant-numeric:tabular-nums;}
+  th{font-size:28px;font-weight:700;color:#5fd3c6;padding:14px 6px;text-align:right;border-bottom:2px solid rgba(255,255,255,.2);}
+  th:first-child,td:first-child{text-align:left;}
+  td{font-size:31px;font-weight:700;padding:15px 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.08);}
+  td:last-child{color:#f5c451;font-weight:900;}
+  tr.tot td{border-top:2px solid rgba(255,255,255,.3);color:#f5c451;font-weight:900;}
+</style>
+</head>
+<body>
+<div id="slides"></div>
+<script>
+// ===== VERİ =====
+const CMT = 420e6, BAS = 10, BIT = 20, SAAT = BIT - BAS;
+const SUBE = [ // ad, segment, personel, şube hedefi (TL)
+  ['Alanya','C',9,155e6],['Çallı','C',7,130e6],['Buca','B+',7,140e6],['Kepez','A+',14,395e6],
+  ['Isparta','B+',7,170e6],['Mevlana','B+',11,265e6],['Ereğli','C',8,130e6],['Karaman','C',6,140e6],
+  ['Nalçacı','A+',17,400e6],['Manavgat','A',8,210e6],['Antalya','A',10,250e6],['Denizli','A+',16,400e6]];
+// ================
+const TOPH=SUBE.reduce((a,s)=>a+s[3],0), TOPP=SUBE.reduce((a,s)=>a+s[2],0), ORAN=CMT/TOPH;
+const R=SUBE.map(([n,g,p,h])=>{const c=h*ORAN;return {n,g,p,c,sh:c/SAAT,k:c/p,kh:c/p/SAAT};});
+const fmt=(n,d=0)=>n.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const SEGC={'A+':['#f5c451','#061a2b'],'A':['#ffd98a','#061a2b'],'B+':['#5fd3c6','#061a2b'],'C':['rgba(185,212,230,.35)','#fff']};
+const seg=g=>`<div class="seg" style="background:${SEGC[g][0]};color:${SEGC[g][1]}">${g}</div>`;
+const hh=h=>String(h).padStart(2,'0')+':00';
+const waves=()=>{let s='<svg class="waves" viewBox="0 0 1080 300">';for(let k=0;k<4;k++){let d='M0 300';for(let x=0;x<=1080;x+=12)d+=` L${x} ${30+k*70+Math.sin(x/140+k*1.7)*(22-k*3)+Math.sin(x/60+k)*6}`;s+=`<path d="${d} L1080 300 Z" fill="rgba(95,211,198,${0.07+k*0.035})"/>`;}return s+'</svg>';};
+const slide=(id,html)=>document.getElementById('slides').insertAdjacentHTML('beforeend',`<div class="slide" id="${id}">${html}${waves()}<div class="brand">AKDENİZ BÖLGE · EMLAK KATILIM</div></div>`);
+const CP=[12,14,16,18,20];
+
+// 1) Özet
+slide('s1',`
+  <div class="kicker">Cumartesi · Saatlik Hedef</div>
+  <div class="h1">MESAİ<br><span class="gold">${hh(BAS)} – ${hh(BIT)}</span></div>
+  <div class="sub">${SAAT} saat · ${SUBE.length} şube · ${TOPP} personel · hedef ${fmt(CMT/1e6)} Mn TL</div>
+  <div style="display:flex;flex-direction:column;gap:28px;margin-top:60px">
+    <div class="card" style="border-color:#f5c451"><div class="lbl">Bölge saatlik hedef</div><div class="row" style="margin-top:8px"><span class="val gold">${fmt(CMT/SAAT/1e6,1)} <span class="u">Mn TL / saat</span></span></div></div>
+    <div class="card"><div class="lbl">Şube başı ortalama</div><div class="row" style="margin-top:8px"><span class="val teal">${fmt(CMT/SUBE.length/SAAT/1e6,2)} <span class="u">Mn TL / saat</span></span></div></div>
+    <div class="card"><div class="lbl">Personel başı ortalama</div><div class="row" style="margin-top:8px"><span class="val teal">${fmt(CMT/TOPP/SAAT)} <span class="u">TL / saat</span></span></div></div>
+  </div>
+  <div class="kicker" style="margin-top:70px;font-size:32px">Bölge kontrol noktaları (kümülatif)</div>
+  <div class="tl">${CP.map(h=>{const v=CMT*(h-BAS)/SAAT;return `<div><div class="t">${hh(h)}</div><div class="x">${fmt(v/1e6)}<span class="u" style="font-size:22px"> Mn</span></div><div class="bar"><i style="width:${(h-BAS)/SAAT*100}%"></i></div></div>`;}).join('')}</div>
+`);
+
+// 2) Şube saatlik
+const r2=[...R].sort((a,b)=>b.sh-a.sh);
+slide('s2',`
+  <div class="kicker">Şube Saatlik Hedef</div>
+  <div class="sub">Şube Cumartesi hedefi ÷ ${SAAT} saat</div>
+  <div style="margin-top:36px">${r2.map(r=>`<div class="r"><div class="n">${r.n}</div>${seg(r.g)}
+    <div class="bw"><div style="width:${r.sh/r2[0].sh*100}%;background:linear-gradient(90deg,#5fd3c6,#f5c451)"></div></div>
+    <div class="v"><b class="gold">${fmt(r.sh/1e6,2)} Mn</b><span>gün ${fmt(r.c/1e6,1)} Mn</span></div></div>`).join('')}</div>
+`);
+
+// 3) Personel saatlik
+const r3=[...R].sort((a,b)=>b.kh-a.kh);
+slide('s3',`
+  <div class="kicker">Personel Saatlik Hedef</div>
+  <div class="sub">Kişi başı Cumartesi hedefi ÷ ${SAAT} saat</div>
+  <div style="margin-top:36px">${r3.map((r,i)=>`<div class="r"><div class="n">${r.n}</div>${seg(r.g)}
+    <div class="bw"><div style="width:${r.kh/r3[0].kh*100}%;background:${i===0?'linear-gradient(90deg,#f5c451,#ffb347)':'linear-gradient(90deg,#5fd3c6,#7be0d4)'}"></div></div>
+    <div class="v" style="width:310px"><b${i===0?' class="gold"':''}>${fmt(Math.round(r.kh/100)*100)} TL</b><span>${r.p} kişi · gün ${fmt(r.k/1e6,2)} Mn</span></div></div>`).join('')}</div>
+`);
+
+// 4) Kontrol tablosu
+const r4=[...R].sort((a,b)=>b.c-a.c);
+slide('s4',`
+  <div class="kicker">Saat Saat Kontrol Tablosu</div>
+  <div class="sub">Şube bazında ulaşılması gereken kümülatif ciro (Mn TL)</div>
+  <table><tr><th>Şube</th>${CP.map(h=>`<th>${hh(h)}</th>`).join('')}</tr>
+  ${r4.map(r=>`<tr><td>${r.n}</td>${CP.map(h=>`<td>${fmt(r.c*(h-BAS)/SAAT/1e6,1)}</td>`).join('')}</tr>`).join('')}
+  <tr class="tot"><td>Bölge</td>${CP.map(h=>`<td>${fmt(CMT*(h-BAS)/SAAT/1e6,1)}</td>`).join('')}</tr></table>
+`);
+</script>
+</body>
+</html>
