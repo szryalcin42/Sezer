@@ -4,9 +4,10 @@
 İki sürüm vardır:
   amin  "Bu duaya sen de ortak ol… Yorumlara bir 'Âmin' bırak."
   soru  "Senin dilinden hiç düşmeyen dua hangisi? Yorumlara yaz…"
+  iyilik "Senin hayatında da sessizce iyilik yapan biri oldu mu? Yorumlara yaz…"
 
 Tek başına paylaşılabilir ya da bir Reels'in sonuna eklenebilir.
-Kullanım:  python3 make_yorum.py amin|soru [--preview]
+Kullanım:  python3 make_yorum.py amin|soru|iyilik [--preview]
 """
 import importlib.util
 import math
@@ -56,6 +57,17 @@ V = {
         others=["Hasbünallâh ve ni'me'l-vekîl", "Rabbi zidnî ilmâ",
                 "Yâ Mukallibe'l-kulûb, sebbit kalbî", "Lâ havle ve lâ kuvvete illâ billâh"],
         others_at=[4.9, 5.45, 6.0, 6.55],
+    ),
+    "iyilik": dict(
+        voice="iyilik.mp3", end=7.04,
+        pill="YORUMLARA YAZ",
+        h1=("SENİN HAYATINDA DA SESSİZCE", "İYİLİK YAPAN BİRİ OLDU MU?"), h1_in=0.24,
+        h2=("BELKİ BİR KARDEŞİNE", "İLHAM OLUR"), h2_in=5.2,
+        type_at=4.15, send_at=5.3,
+        typed="Annem…",
+        others=["Babam, kendi lokmasını bize verirdi", "Bir komşumuz, her kış odun getirirdi",
+                "Okulda bir öğretmenim", "Adını bile bilmediğim biri"],
+        others_at=[5.9, 6.45, 7.0, 7.55],
     ),
 }[VARIANT]
 
