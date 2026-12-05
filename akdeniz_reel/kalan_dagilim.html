@@ -44,9 +44,9 @@
   .stat .x{font-size:58px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:4px;}
   .stat .x small{font-size:26px;font-weight:700;color:#b9d4e6;}
   #k1 table{margin-top:26px;}
-  #k1 th{font-size:26px;padding:12px 6px;line-height:1.15;vertical-align:bottom;}
-  #k1 td{font-size:36px;padding:17px 6px;}
-  #k1 td:first-child{font-size:36px;}
+  #k1 th{font-size:29px;padding:12px 6px;line-height:1.15;vertical-align:bottom;}
+  #k1 td{font-size:40px;padding:18px 6px;}
+  #k1 td:first-child{font-size:40px;}
   #k1 td .seg{display:inline-flex;width:62px;height:40px;font-size:23px;margin:0 0 0 12px;vertical-align:middle;}
   #k1 td.h{color:#5fd3c6;}
   #k1 tr.tot td{font-size:38px;}
@@ -67,17 +67,17 @@ const R = D.map(([n,g,p,h,c])=>{const k=Math.max(0,h-c);return {n,g,p,k,ks:k/KS,
 const P = R.reduce((a,r)=>a+r.p,0), K = R.reduce((a,r)=>a+r.k,0);
 const H = D.reduce((a,r)=>a+r[3],0), C = D.reduce((a,r)=>a+r[4],0);
 document.getElementById('k1').innerHTML=`
-  <div class="kicker" style="font-size:42px;letter-spacing:6px">${hh(SAAT_NOKTASI)} · Kalan Hedef Dağılımı</div>
-  <div class="sub" style="font-size:32px">${hh(SAAT_NOKTASI)}–${hh(BIT)} · ${KS} saat kaldı · ${R.length} şube · ${P} personel</div>
-  <div style="display:flex;gap:18px;width:1000px;margin-top:30px">
-    <div class="stat" style="border-color:#ff7a6b"><div class="l">Kalan tutar</div><div class="x" style="color:#ff7a6b">${fmt(K,1)}<small> Mn</small></div></div>
-    <div class="stat" style="border-color:#f5c451"><div class="l">Bölge / saat</div><div class="x gold">${fmt(K/KS,1)}<small> Mn</small></div></div>
-    <div class="stat"><div class="l">Kişi / saat</div><div class="x teal">${fmt(Math.round(K/P/KS*1e3))}<small> bin TL</small></div></div>
+  <div class="kicker" style="font-size:44px;letter-spacing:6px">${hh(BIT)}'a kadar ne yapmalıyız?</div>
+  <div class="sub" style="font-size:34px">Kalan ${KS} saat · ${hh(SAAT_NOKTASI)} raporuna göre</div>
+  <div style="display:flex;gap:18px;width:1000px;margin-top:34px">
+    <div class="stat" style="border-color:#ff7a6b"><div class="l">Kalan hedef</div><div class="x" style="color:#ff7a6b">${fmt(K,1)}<small> Mn</small></div></div>
+    <div class="stat" style="border-color:#f5c451"><div class="l">Bölge saatte</div><div class="x gold">${fmt(K/KS,1)}<small> Mn</small></div></div>
+    <div class="stat" style="border-color:#5fd3c6"><div class="l">Kişi başı saatte</div><div class="x teal">${fmt(Math.round(K/P/KS*1e3))}<small> bin</small></div></div>
   </div>
-  <div class="sub" style="font-size:28px;margin-top:16px">Hedef ${fmt(H)} Mn − gerçekleşen ${fmt(C,1)} Mn · kişi başı kalan ${fmt(K/P,2)} Mn</div>
-  <table><tr><th>Şube</th><th>Kalan<br>Mn</th><th>Saatlik<br>Mn</th><th>Kişi<br>başı Mn</th><th>Kişi / saat<br>bin TL</th></tr>
-  ${R.map(r=>`<tr><td>${r.n}${seg(r.g)}</td><td>${fmt(r.k,1)}</td><td class="h">${fmt(r.ks,2)}</td><td>${fmt(r.kp,2)}<span class="u" style="font-size:22px"> /${r.p}</span></td><td>${fmt(Math.round(r.kph*1e3))}</td></tr>`).join('')}
-  <tr class="tot"><td>Bölge</td><td>${fmt(K,1)}</td><td>${fmt(K/KS,1)}</td><td>${fmt(K/P,2)}</td><td>${fmt(Math.round(K/P/KS*1e3))}</td></tr></table>
+  <table><tr><th>Şube</th><th>Kalan</th><th>Şube<br>saatte</th><th>Kişi başı<br>saatte</th></tr>
+  ${R.map(r=>`<tr><td>${r.n}</td><td>${fmt(r.k,1)} Mn</td><td class="h">${fmt(r.ks,1)} Mn</td><td>${fmt(Math.round(r.kph*1e3))} bin</td></tr>`).join('')}
+  </table>
+  <div class="sub" style="font-size:30px;margin-top:22px">Tutarlar TL · kalan = şube hedefi − gerçekleşen</div>
   ${waves()}<div class="brand">AKDENİZ BÖLGE · EMLAK KATILIM</div>`;
 </script>
 </body>
