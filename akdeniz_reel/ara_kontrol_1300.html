@@ -87,7 +87,7 @@ const r2=[...R].sort((a,b)=>b.f-a.f), MX=Math.max(...R.map(r=>Math.abs(r.f))), Z
 slide('s2',`
   <div class="kicker">${hh(SAAT_NOKTASI)} · Hedefe Göre Fark</div>
   <div class="sub">Gerçekleşen − olması gereken (hedefin %${fmt(ORAN*100)}'u) · Mn TL</div>
-  <div style="margin-top:36px">${r2.map(r=>{const w=Math.abs(r.f)/MX*(r.f>=0?100-Z-4:Z-1);return `<div class="r"><div class="n">${r.n}</div>${seg(r.g)}
+  <div style="margin-top:36px">${r2.map(r=>{const w=Math.abs(r.f)/MX*(Z-1); /* artı ve eksi aynı ölçek */return `<div class="r"><div class="n">${r.n}</div>${seg(r.g)}
     <div class="bw" style="background:none"><div style="left:${Z}%;width:3px;background:rgba(255,255,255,.3);top:-22px;bottom:-22px"></div>
       <div style="left:${r.f>=0?Z:Z-w}%;width:${w}%;background:${r.f>=0?GRN:RED}"></div></div>
     <div class="v"><b style="color:${r.f>=0?GRN:RED}">${sg(r.f)} Mn</b><span>${fmt(r.c,1)} / ${fmt(r.e,1)} · %${fmt(r.pc)}</span></div></div>`;}).join('')}</div>
@@ -111,6 +111,31 @@ slide('s4',`
   ${r2.map(r=>`<tr><td>${r.n}</td><td>${fmt(r.h,1)}</td><td>${fmt(r.e,1)}</td><td>${fmt(r.c,1)}</td><td style="color:${r.f>=0?GRN:RED}">${sg(r.f)}</td><td>${fmt(r.ks,2)}</td></tr>`).join('')}
   <tr class="tot"><td>Bölge</td><td>${fmt(H,1)}</td><td>${fmt(E,1)}</td><td>${fmt(C,1)}</td><td style="color:${RED}">${sg(C-E)}</td><td>${fmt((H-C)/KALANS,2)}</td></tr></table>
 `);
+
+// 5) Tek görsel: özet + şube farkı
+slide('s5',`
+  <div class="kicker" style="font-size:36px">Cumartesi · ${hh(SAAT_NOKTASI)} Ara Kontrol</div>
+  <div class="sub" style="font-size:30px;margin-top:10px">${GECEN} saat geçti · ${KALANS} saat kaldı · hedef ${fmt(H)} Mn TL</div>
+  <div style="display:flex;gap:18px;margin-top:30px;width:980px">
+    ${[['Olması gereken',fmt(E,1),'#fff','rgba(255,255,255,.12)'],['Gerçekleşen',fmt(C,1),'#5fd3c6','rgba(255,255,255,.12)'],['Fark',sg(C-E),C-E>=0?GRN:RED,C-E>=0?GRN:RED]]
+      .map(([l,v,c,b])=>`<div class="card" style="width:auto;flex:1;padding:22px 26px;border-color:${b}"><div class="lbl" style="font-size:27px">${l}</div>
+        <div class="val" style="font-size:54px;color:${c};margin-top:4px">${v}<span class="u" style="font-size:26px"> Mn</span></div></div>`).join('')}
+  </div>
+  <div style="width:980px;margin-top:26px">
+    <div class="row"><span class="lbl" style="font-size:28px">Zaman %${fmt(ORAN*100)} · Ciro %${fmt(C/H*100,1)}</span>
+      <span class="lbl" style="font-size:28px">Gereken: <b class="gold">${fmt((H-C)/KALANS,1)} Mn/saat</b> (plan ${fmt(H/SAAT,1)})</span></div>
+    <div class="bw" style="margin-top:12px;flex:none;width:980px;height:30px">
+      <div style="width:${ORAN*100}%;background:rgba(185,212,230,.35)"></div>
+      <div style="width:${C/H*100}%;background:linear-gradient(90deg,#5fd3c6,#f5c451)"></div></div>
+  </div>
+  <div class="kicker" style="font-size:30px;margin-top:40px">Şube Bazında Hedefe Göre Fark (Mn TL)</div>
+  <div class="sub" style="font-size:24px;margin-top:6px">Sağdaki küçük satır: gerçekleşen / olması gereken · gerçekleşme %</div>
+  <div style="margin-top:14px">${r2.map(r=>{const w=Math.abs(r.f)/MX*(Z-1); /* artı ve eksi aynı ölçek */return `<div class="r" style="height:84px"><div class="n">${r.n}</div>${seg(r.g)}
+    <div class="bw" style="background:none"><div style="left:${Z}%;width:3px;background:rgba(255,255,255,.3);top:-22px;bottom:-22px"></div>
+      <div style="left:${r.f>=0?Z:Z-w}%;width:${w}%;background:${r.f>=0?GRN:RED}"></div></div>
+    <div class="v"><b style="color:${r.f>=0?GRN:RED}">${sg(r.f)} Mn</b><span>${fmt(r.c,1)} / ${fmt(r.e,1)} · %${fmt(r.pc)}</span></div></div>`;}).join('')}</div>
+`);
+document.getElementById('s5').style.paddingTop='110px';
 </script>
 </body>
 </html>
