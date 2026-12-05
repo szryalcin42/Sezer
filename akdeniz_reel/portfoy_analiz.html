@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#061a2b;}
+  .slide{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Inter","Inter Display",sans-serif;color:#fff;
+    background:radial-gradient(900px 700px at 540px 600px,rgba(95,211,198,.16),transparent 70%),linear-gradient(180deg,#04131f 0%,#082a40 55%,#0b4a5e 100%);
+    display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding-top:150px;}
+  .waves{position:absolute;left:0;bottom:0;width:1080px;height:300px;}
+  .kicker{font-size:40px;font-weight:600;letter-spacing:8px;color:#5fd3c6;text-transform:uppercase;text-align:center;}
+  .h1{font-family:"Inter Display","Inter";font-weight:800;font-size:96px;line-height:1.05;text-align:center;letter-spacing:-2px;margin-top:20px;}
+  .sub{font-size:34px;font-weight:500;color:#b9d4e6;text-align:center;line-height:1.35;margin-top:14px;}
+  .gold{color:#f5c451;} .teal{color:#5fd3c6;}
+  .card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:32px;padding:30px 42px;width:920px;box-sizing:border-box;}
+  .row{display:flex;justify-content:space-between;align-items:baseline;}
+  .lbl{font-size:36px;font-weight:600;color:#b9d4e6;}
+  .val{font-size:62px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .u{font-size:32px;font-weight:700;color:#b9d4e6;}
+  .brand{position:absolute;left:0;right:0;bottom:90px;text-align:center;font-size:34px;font-weight:600;letter-spacing:4px;color:rgba(255,255,255,.55);z-index:2;}
+  .r{display:flex;align-items:center;width:980px;height:92px;}
+  .r .n{width:180px;font-size:35px;font-weight:700;}
+  .seg{width:70px;height:44px;border-radius:12px;font-size:25px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-right:18px;flex:none;}
+  .bw{flex:1;height:40px;border-radius:20px;background:rgba(255,255,255,.07);position:relative;}
+  .bw>div{position:absolute;left:0;top:0;bottom:0;border-radius:20px;}
+  .r .v{width:240px;text-align:right;font-variant-numeric:tabular-nums;}
+  .r .v b{display:block;font-size:38px;font-weight:900;}
+  .r .v span{display:block;font-size:24px;font-weight:600;color:#b9d4e6;}
+  .tl{display:flex;justify-content:space-between;width:920px;margin-top:20px;}
+  .tl div{text-align:center;width:170px;}
+  .tl .t{font-size:30px;font-weight:700;color:#b9d4e6;}
+  .tl .x{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:6px;}
+  .tl .bar{height:16px;border-radius:8px;background:rgba(255,255,255,.1);margin-top:12px;overflow:hidden;}
+  .tl .bar i{display:block;height:100%;background:linear-gradient(90deg,#5fd3c6,#f5c451);}
+  table{border-collapse:collapse;width:1000px;margin-top:34px;font-variant-numeric:tabular-nums;}
+  th{font-size:28px;font-weight:700;color:#5fd3c6;padding:14px 6px;text-align:right;border-bottom:2px solid rgba(255,255,255,.2);}
+  th:first-child,td:first-child{text-align:left;}
+  td{font-size:31px;font-weight:700;padding:15px 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.08);}
+  td:last-child{color:#f5c451;font-weight:900;}
+  tr.tot td{border-top:2px solid rgba(255,255,255,.3);color:#f5c451;font-weight:900;}
+
+  .stat{flex:1;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:28px;padding:22px 24px;}
+  .stat .l{font-size:28px;font-weight:600;color:#b9d4e6;}
+  .stat .x{font-size:56px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:4px;}
+  .stat .x small{font-size:26px;font-weight:700;color:#b9d4e6;}
+  .r{height:96px;width:1000px;} .r .n{font-size:40px;width:220px;}
+  .r .v{width:330px;white-space:nowrap;} .r .v b{font-size:44px;line-height:1.05;} .r .v span{font-size:26px;margin-top:4px;}
+  .brand{bottom:44px;font-size:30px;}
+</style>
+</head>
+<body>
+<div id="slides"></div>
+<script>
+// ===== VERİ (el yazısı tablo) =====
+const D = [ // şube, personel, aday portföy, sözleşme adedi
+  ['Isparta',7,70628,5],['Karaman',6,22203,6],['Ereğli',8,21093,5],['Mevlana',11,61931,13],
+  ['Nalçacı',17,82261,17],['Alanya',9,21573,5],['Çallı',7,19148,3],['Kepez',14,55734,12],
+  ['Manavgat',8,26004,4],['Antalya',10,57245,15],['Denizli',16,117326,15],['Buca',7,34432,9]];
+// ================
+const fmt=(n,d=0)=>n.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const waves=()=>{let s='<svg class="waves" viewBox="0 0 1080 300">';for(let k=0;k<4;k++){let d='M0 300';for(let x=0;x<=1080;x+=12)d+=` L${x} ${30+k*70+Math.sin(x/140+k*1.7)*(22-k*3)+Math.sin(x/60+k)*6}`;s+=`<path d="${d} L1080 300 Z" fill="rgba(95,211,198,${0.07+k*0.035})"/>`;}return s+'</svg>';};
+const slide=(id,html)=>document.getElementById('slides').insertAdjacentHTML('beforeend',`<div class="slide" id="${id}" style="padding-top:70px">${html}${waves()}<div class="brand">AKDENİZ BÖLGE · EMLAK KATILIM</div></div>`);
+const R=D.map(([n,p,a,s])=>({n,p,a,s,ak:a/p,sk:s/p,as:a/s}));
+const P=R.reduce((t,r)=>t+r.p,0), A=R.reduce((t,r)=>t+r.a,0), S=R.reduce((t,r)=>t+r.s,0);
+const bar=(w,c)=>`<div class="bw"><div style="width:${w*100}%;background:${c}"></div></div>`;
+
+// 1) Kişi başı aday portföy
+const r1=[...R].sort((a,b)=>b.ak-a.ak), M1=r1[0].ak;
+slide('p1',`
+  <div class="kicker" style="font-size:42px;letter-spacing:6px">Kişi Başı Aday Portföy</div>
+  <div class="sub" style="font-size:32px">Şube aday portföyü ÷ personel sayısı</div>
+  <div style="display:flex;gap:18px;width:1000px;margin-top:30px">
+    <div class="stat" style="border-color:#f5c451"><div class="l">Toplam aday</div><div class="x gold">${fmt(A)}</div></div>
+    <div class="stat"><div class="l">Personel</div><div class="x">${P}</div></div>
+    <div class="stat" style="border-color:#5fd3c6"><div class="l">Kişi başı</div><div class="x teal">${fmt(Math.round(A/P))}</div></div>
+  </div>
+  <div style="margin-top:26px">${r1.map(r=>`<div class="r"><div class="n">${r.n}</div>
+    ${bar(r.ak/M1, r.ak>=A/P?'linear-gradient(90deg,#5fd3c6,#f5c451)':'linear-gradient(90deg,#3f8f9a,#5fd3c6)')}
+    <div class="v"><b class="${r.ak>=A/P?'gold':''}">${fmt(Math.round(r.ak))}</b><span>${fmt(r.a)} aday / ${r.p} kişi</span></div></div>`).join('')}</div>
+`);
+
+// 2) Verimlilik
+const r2=[...R].sort((a,b)=>a.as-b.as), M2=Math.max(...R.map(r=>r.as));
+slide('p2',`
+  <div class="kicker" style="font-size:42px;letter-spacing:6px">Portföy Verimliliği</div>
+  <div class="sub" style="font-size:32px">Kaç adayda 1 sözleşme? (az olan daha verimli)</div>
+  <div style="display:flex;gap:18px;width:1000px;margin-top:30px">
+    <div class="stat" style="border-color:#f5c451"><div class="l">Toplam sözleşme</div><div class="x gold">${S}</div></div>
+    <div class="stat"><div class="l">Kişi başı sözleşme</div><div class="x">${fmt(S/P,2)}</div></div>
+    <div class="stat" style="border-color:#5fd3c6"><div class="l">1 sözleşme için</div><div class="x teal">${fmt(Math.round(A/S))}<small> aday</small></div></div>
+  </div>
+  <div style="margin-top:26px">${r2.map(r=>`<div class="r"><div class="n">${r.n}</div>
+    ${bar(r.as/M2, r.as<=A/S?'linear-gradient(90deg,#5fd3c6,#7be08f)':'linear-gradient(90deg,#ffb347,#ff7a6b)')}
+    <div class="v"><b style="color:${r.as<=A/S?'#7be08f':'#ff7a6b'}">${fmt(Math.round(r.as))}</b><span>${fmt(r.a)} aday / ${r.s} sözl.</span></div></div>`).join('')}</div>
+`);
+</script>
+</body>
+</html>
