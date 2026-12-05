@@ -46,6 +46,11 @@
   .r{height:96px;width:1000px;} .r .n{font-size:40px;width:220px;}
   .r .v{width:330px;white-space:nowrap;} .r .v b{font-size:44px;line-height:1.05;} .r .v span{font-size:26px;margin-top:4px;}
   .brand{bottom:44px;font-size:30px;}
+  #p3 table{width:1010px;margin-top:26px;}
+  #p3 th{font-size:24px;padding:12px 4px;line-height:1.15;vertical-align:bottom;}
+  #p3 td{font-size:33px;padding:16px 4px;}
+  #p3 td:last-child{font-weight:900;}
+  .pill{display:inline-block;min-width:118px;text-align:center;border-radius:14px;padding:4px 8px;font-size:29px;}
 </style>
 </head>
 <body>
@@ -92,6 +97,26 @@ slide('p2',`
   <div style="margin-top:26px">${r2.map(r=>`<div class="r"><div class="n">${r.n}</div>
     ${bar(r.as/M2, r.as<=A/S?'linear-gradient(90deg,#5fd3c6,#7be08f)':'linear-gradient(90deg,#ffb347,#ff7a6b)')}
     <div class="v"><b style="color:${r.as<=A/S?'#7be08f':'#ff7a6b'}">${fmt(Math.round(r.as))}</b><span>${fmt(r.a)} aday / ${r.s} sözl.</span></div></div>`).join('')}</div>
+`);
+
+// 3) Portföye göre sözleşme normal mi?
+const CIRO={Nalçacı:35.65,Çallı:12.0,Karaman:14.0,Denizli:17.05,Kepez:22.594,Antalya:17.4,Buca:6.65,Manavgat:8.2,Mevlana:9.8,Isparta:1.499991,Alanya:6.95,Ereğli:9.8}; // 16:00 raporu, Mn TL
+const ORT=A/S; // bölge: kaç adayda 1 sözleşme
+const r3=[...R].map(r=>({...r,b:r.a/ORT,o:r.s/(r.a/ORT)})).sort((a,b)=>b.a-a.a);
+const dur=o=>o>=1?['#7be08f','rgba(123,224,143,.16)']:o>=0.8?['#f5c451','rgba(245,196,81,.16)']:['#ff7a6b','rgba(255,122,107,.18)'];
+slide('p3',`
+  <div class="kicker" style="font-size:40px;letter-spacing:5px">Portföye Göre Sözleşme</div>
+  <div class="sub" style="font-size:32px">Bu kadar aday varken açılan kayıt normal mi?</div>
+  <div style="display:flex;gap:18px;width:1000px;margin-top:26px">
+    <div class="stat"><div class="l">Aday portföy</div><div class="x gold">${fmt(A)}</div></div>
+    <div class="stat"><div class="l">Sözleşme</div><div class="x">${S}</div></div>
+    <div class="stat" style="border-color:#5fd3c6"><div class="l">Bölge ortalaması</div><div class="x teal" style="font-size:44px">${fmt(Math.round(ORT))}<small> adayda 1</small></div></div>
+  </div>
+  <table><tr><th>Şube</th><th>Kişi</th><th>Aday<br>portföy</th><th>Ciro<br>Mn TL</th><th>Açılan<br>sözl.</th><th>Olması<br>gereken</th><th>Durum</th></tr>
+  ${r3.map(r=>{const [c,bg]=dur(r.o);return `<tr><td>${r.n}</td><td>${r.p}</td><td>${fmt(r.a)}</td><td>${fmt(CIRO[r.n],1)}</td><td style="color:${c};font-weight:900">${r.s}</td><td>${fmt(r.b,1)}</td><td><span class="pill" style="color:${c};background:${bg}">%${fmt(Math.round(r.o*100))}</span></td></tr>`;}).join('')}
+  </table>
+  <div class="sub" style="font-size:26px;margin-top:18px;line-height:1.5">Olması gereken = aday portföy ÷ ${fmt(Math.round(ORT))} (bölge ortalaması)<br>
+  <span style="color:#7be08f">●</span> normal / üstü &nbsp; <span style="color:#f5c451">●</span> sınırda (%80–99) &nbsp; <span style="color:#ff7a6b">●</span> düşük (%80 altı)</div>
 `);
 </script>
 </body>
