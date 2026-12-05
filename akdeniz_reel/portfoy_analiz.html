@@ -111,6 +111,10 @@ slide('p3',`
     <div class="stat"><div class="l" style="font-size:31px">Sözleşme</div><div class="x" style="font-size:60px">${S}</div></div>
     <div class="stat" style="border-color:#5fd3c6"><div class="l" style="font-size:31px">Ciro</div><div class="x teal" style="font-size:60px">${fmt(CT,1)}<small> milyon</small></div></div>
   </div>
+  <div class="stat" style="flex:none;width:1000px;box-sizing:border-box;margin-top:18px;border-color:#f5c451;display:flex;align-items:baseline;justify-content:space-between">
+    <div class="l" style="font-size:33px">Bölge ortalaması</div>
+    <div class="x gold" style="font-size:60px">${fmt(Math.round(A/S))}<small style="font-size:30px"> adayda 1 sözleşme</small></div>
+  </div>
   <table><tr><th>Şube</th><th>Personel</th><th>Aday<br>portföy</th><th>Sözleşme</th><th>Ciro</th></tr>
   ${r3.map(r=>`<tr><td>${r.n}</td><td>${r.p}</td><td>${fmt(r.a)}</td><td>${r.s}</td><td>${fmt(CIRO[r.n],1)} milyon</td></tr>`).join('')}
   <tr class="tot"><td>Bölge</td><td>${P}</td><td>${fmt(A)}</td><td>${S}</td><td>${fmt(CT,1)} milyon</td></tr></table>
