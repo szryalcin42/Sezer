@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Reels Kapak – 5 Adım</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{width:1080px;height:1920px;font-family:Inter,"DejaVu Sans",sans-serif;color:#fff;overflow:hidden;
+    background:radial-gradient(circle at 50% 60%,rgba(255,122,26,.22),rgba(255,122,26,0) 40%),
+               radial-gradient(circle,rgba(120,140,255,.10) 3px,transparent 3.5px) 0 0/48px 48px,
+               linear-gradient(#141C46,#070B1F);position:relative}
+  .pill{position:absolute;top:290px;left:50%;transform:translateX(-50%);border:4px solid #FF7A1A;color:#FF7A1A;
+    font-weight:800;font-size:38px;letter-spacing:4px;padding:14px 40px;border-radius:60px;white-space:nowrap}
+  h1{position:absolute;top:395px;width:100%;text-align:center;font-weight:900;line-height:1.05}
+  h1 .a{display:block;font-size:104px}
+  h1 .b{display:block;font-size:124px;color:#FF7A1A}
+  .adim{position:absolute;top:670px;left:50%;transform:translateX(-50%) rotate(-3deg);background:#FF7A1A;color:#0F1638;
+    font-weight:900;font-size:96px;padding:6px 56px 12px;border-radius:30px;box-shadow:0 12px 40px rgba(255,122,26,.35)}
+  .yol{position:absolute;left:0;top:830px;width:1080px;height:720px}
+  .cta{position:absolute;top:1560px;left:50%;transform:translateX(-50%);background:#fff;color:#0F1638;
+    font-weight:900;font-size:50px;padding:22px 60px;border-radius:70px;white-space:nowrap}
+  .hesap{position:absolute;top:1760px;width:100%;text-align:center;font-weight:700;font-size:38px;color:#C9D0F0}
+  .not{position:absolute;top:1840px;width:100%;text-align:center;font-weight:600;font-size:28px;color:#8E98C9}
+</style>
+</head>
+<body>
+  <div class="pill">TASARRUF FİNANSMAN</div>
+  <h1><span class="a">Başvurudan</span><span class="b">anahtara</span></h1>
+  <div class="adim">5 adım</div>
+
+  <svg class="yol" viewBox="0 0 1080 720">
+    <defs>
+      <g id="durak">
+        <circle r="62" fill="#FF7A1A" stroke="#FFB066" stroke-width="6"/>
+      </g>
+    </defs>
+    <!-- kıvrımlı yol: soldan sağa, aşağıdan yukarıya -->
+    <path id="p" d="M80 650 C 200 650, 220 560, 300 560 S 480 640, 560 600 S 700 440, 780 440 S 960 330, 900 230 S 640 140, 560 110"
+      fill="none" stroke="#FF7A1A" stroke-width="54" stroke-linecap="round"/>
+    <path d="M80 650 C 200 650, 220 560, 300 560 S 480 640, 560 600 S 700 440, 780 440 S 960 330, 900 230 S 640 140, 560 110"
+      fill="none" stroke="rgba(255,255,255,.45)" stroke-width="5" stroke-dasharray="18 22" stroke-linecap="round"/>
+    <!-- 5 durak -->
+    <g font-family="Inter" font-weight="900" text-anchor="middle">
+      <g transform="translate(300 560)"><use href="#durak"/><text y="24" font-size="66" fill="#0F1638">1</text></g>
+      <g transform="translate(560 600)"><use href="#durak"/><text y="24" font-size="66" fill="#0F1638">2</text></g>
+      <g transform="translate(780 440)"><use href="#durak"/><text y="24" font-size="66" fill="#0F1638">3</text></g>
+      <g transform="translate(900 230)"><use href="#durak"/><text y="24" font-size="66" fill="#0F1638">4</text></g>
+    </g>
+    <!-- 5. durak: anahtar -->
+    <g transform="translate(560 110)">
+      <circle r="88" fill="#fff" stroke="#FF7A1A" stroke-width="10"/>
+      <g stroke="#FF7A1A" stroke-width="13" fill="none" stroke-linecap="round" transform="rotate(-30)">
+        <circle cx="-26" cy="0" r="19"/><path d="M-7 0 H44 M28 0 V16 M42 0 V12"/>
+      </g>
+      <circle cx="62" cy="-62" r="30" fill="#0F1638" stroke="#FF7A1A" stroke-width="5"/>
+      <text x="62" y="-50" font-family="Inter" font-weight="900" font-size="36" fill="#FF7A1A" text-anchor="middle">5</text>
+    </g>
+    <!-- ev ve araç -->
+    <g transform="translate(250 230)">
+      <path d="M-95 0 L0 -85 L95 0 Z" fill="#fff"/><rect x="-72" y="-8" width="144" height="100" fill="#fff"/>
+      <rect x="-16" y="40" width="32" height="52" fill="#FF7A1A"/>
+    </g>
+    <g transform="translate(250 395)">
+      <rect x="-95" y="-12" width="190" height="56" rx="18" fill="#fff"/>
+      <rect x="-52" y="-52" width="104" height="52" rx="20" fill="#fff"/>
+      <circle cx="-52" cy="46" r="21" fill="#FF7A1A"/><circle cx="52" cy="46" r="21" fill="#FF7A1A"/>
+    </g>
+    <!-- yürüyen figür -->
+    <g transform="translate(110 545)" fill="#fff">
+      <circle cx="0" cy="-34" r="24"/><rect x="-32" y="-6" width="64" height="58" rx="26"/>
+    </g>
+  </svg>
+
+  <div class="cta">Adım adım videoda ▶</div>
+  <div class="hesap">@sezeryalcintr</div>
+  <div class="not">*Şartlar sözleşmeye bağlıdır.</div>
+</body>
+</html>
