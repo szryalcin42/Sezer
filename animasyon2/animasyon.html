@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Başvurudan Anahtara 5 Adım</title>
+<style>
+  html,body{margin:0;background:#070b1f;height:100%;display:flex;align-items:center;justify-content:center}
+  canvas{height:100vh;width:auto;aspect-ratio:9/16;display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920;
+const NAVY='#0F1638',NAVY3='#2A3672',OR='#FF7A1A',OR2='#FFB066',WHITE='#FFFFFF',MUTED='#8E98C9';
+const F='Inter, "DejaVu Sans", sans-serif';
+const c=document.getElementById('c'),x=c.getContext('2d');
+// Sahne sınırları (sn): giriş, 5 adım, kapanış. Seslendirmeye göre ayarlanır.
+let B=window.B||[0,4.5,10.5,15.5,20,26,34,40];
+
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3);
+const eio=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
+const back=v=>{const s=1.7;v-=1;return v*v*((s+1)*v+s)+1};
+const lerp=(a,b,v)=>a+(b-a)*v;
+const vis=(t,a,b,f=.35)=>Math.min(p(t,a,a+f),1-p(t,b-f,b));
+
+function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
+function text(s,X,Y,size,col=WHITE,w=800,al='center',a=1){
+  x.save();x.globalAlpha*=a;x.fillStyle=col;x.font=`${w} ${size}px ${F}`;x.textAlign=al;x.textBaseline='middle';x.fillText(s,X,Y);x.restore();
+}
+function bg(t){
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#141C46');g.addColorStop(1,'#070B1F');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let j=0;j<40;j++)for(let i=0;i<22;i++){
+    const s=Math.sin(i*.7+j*.45+t*1.2);x.fillStyle=`rgba(120,140,255,${.04+.05*(s+1)/2})`;
+    x.beginPath();x.arc(30+i*48,30+j*48,3,0,7);x.fill();
+  }
+}
+// ---- simgeler ----
+function person(X,Y,s,col=OR){x.fillStyle=col;x.beginPath();x.arc(X,Y-s*.55,s*.28,0,7);x.fill();rr(X-s*.38,Y-s*.2,s*.76,s*.62,s*.3);x.fill();}
+function key(X,Y,s,rot=0,col=OR){x.save();x.translate(X,Y);x.rotate(rot);x.strokeStyle=col;x.lineWidth=s*.16;x.lineCap='round';
+  x.beginPath();x.arc(-s*.45,0,s*.3,0,7);x.stroke();x.beginPath();x.moveTo(-s*.15,0);x.lineTo(s*.65,0);x.moveTo(s*.4,0);x.lineTo(s*.4,s*.22);x.moveTo(s*.6,0);x.lineTo(s*.6,s*.18);x.stroke();x.restore();}
+function house(X,Y,s,col=WHITE){x.fillStyle=col;x.beginPath();x.moveTo(X-s*.6,Y-s*.05);x.lineTo(X,Y-s*.6);x.lineTo(X+s*.6,Y-s*.05);x.closePath();x.fill();
+  x.fillRect(X-s*.45,Y-s*.1,s*.9,s*.6);x.fillStyle=OR;x.fillRect(X-s*.12,Y+s*.15,s*.24,s*.35);}
+function car(X,Y,s,col=WHITE){x.fillStyle=col;rr(X-s*.7,Y-s*.1,s*1.4,s*.4,s*.12);x.fill();rr(X-s*.38,Y-s*.4,s*.76,s*.4,s*.14);x.fill();
+  x.fillStyle=OR;[-.4,.4].forEach(k=>{x.beginPath();x.arc(X+s*k,Y+s*.3,s*.16,0,7);x.fill();});}
+function icon(n,X,Y,s,col){
+  x.save();x.strokeStyle=col;x.fillStyle=col;x.lineWidth=s*.09;x.lineCap='round';x.lineJoin='round';
+  if(n===1){ // başvuru formu
+    rr(X-s*.32,Y-s*.42,s*.64,s*.84,s*.08);x.stroke();
+    [-.2,0,.2].forEach(k=>{x.beginPath();x.moveTo(X-s*.18,Y+s*k);x.lineTo(X+s*.18,Y+s*k);x.stroke();});
+  }else if(n===2){ // sözleşme + imza
+    rr(X-s*.32,Y-s*.42,s*.64,s*.84,s*.08);x.stroke();
+    x.beginPath();x.moveTo(X-s*.18,Y-s*.2);x.lineTo(X+s*.18,Y-s*.2);x.stroke();
+    x.beginPath();x.moveTo(X-s*.2,Y+s*.2);x.bezierCurveTo(X-s*.1,Y,X,Y+s*.35,X+s*.08,Y+s*.15);x.lineTo(X+s*.2,Y+s*.2);x.stroke();
+  }else if(n===3){ // tasarruf (₺ para)
+    x.beginPath();x.arc(X,Y,s*.38,0,7);x.stroke();
+    text('₺',X,Y+s*.03,s*.5,col,900);
+  }else if(n===4){ // hak – onay rozeti
+    x.beginPath();x.moveTo(X,Y-s*.44);x.lineTo(X+s*.36,Y-s*.28);x.lineTo(X+s*.36,Y+s*.05);x.quadraticCurveTo(X+s*.3,Y+s*.34,X,Y+s*.46);
+    x.quadraticCurveTo(X-s*.3,Y+s*.34,X-s*.36,Y+s*.05);x.lineTo(X-s*.36,Y-s*.28);x.closePath();x.stroke();
+    x.beginPath();x.moveTo(X-s*.15,Y);x.lineTo(X-s*.03,Y+s*.13);x.lineTo(X+s*.17,Y-s*.1);x.stroke();
+  }else if(n===5){ key(X+s*.02,Y,s*.62,-.6,col); }
+  x.restore();
+}
+// ---- yol ----
+const ST=[[250,1600],[810,1430],[270,1230],[810,1040],[540,840]];
+const PTS=[[110,1790],...ST];
+// Catmull-Rom ile yumuşak yol örnekle
+const PATH=[];(function(){
+  const P=[PTS[0],...PTS,PTS[PTS.length-1]];
+  for(let i=1;i<P.length-2;i++)for(let k=0;k<40;k++){
+    const u=k/40,[p0,p1,p2,p3]=[P[i-1],P[i],P[i+1],P[i+2]];
+    const f=(a,b,c,d)=>.5*((2*b)+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u);
+    PATH.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])]);
+  }
+  PATH.push(PTS[PTS.length-1]);
+})();
+const CUM=[0];for(let i=1;i<PATH.length;i++)CUM.push(CUM[i-1]+Math.hypot(PATH[i][0]-PATH[i-1][0],PATH[i][1]-PATH[i-1][1]));
+const LEN=CUM[CUM.length-1];
+const stationD=ST.map((_,i)=>CUM[(i+1)*40]); // her durağın yol üzerindeki mesafesi
+function at(d){d=clamp(d,0,LEN);let i=1;while(i<CUM.length-1&&CUM[i]<d)i++;const f=(d-CUM[i-1])/((CUM[i]-CUM[i-1])||1);
+  return [lerp(PATH[i-1][0],PATH[i][0],f),lerp(PATH[i-1][1],PATH[i][1],f)];}
+function strokeTo(d,col,w,dash){x.save();x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';if(dash)x.setLineDash(dash);
+  x.beginPath();x.moveTo(PATH[0][0],PATH[0][1]);for(let i=1;i<PATH.length&&CUM[i]<=d;i++)x.lineTo(PATH[i][0],PATH[i][1]);
+  const e=at(d);x.lineTo(e[0],e[1]);x.stroke();x.restore();}
+
+// figürün yol üzerindeki konumu: her adım sahnesinin ilk kısmında bir sonraki durağa yürür
+function figD(t){
+  if(t<B[1])return 0;
+  for(let i=0;i<5;i++){
+    const s=B[i+1],e=B[i+2],walk=Math.min(1.3,(e-s)*.4);
+    if(t<e){const from=i?stationD[i-1]:0;return lerp(from,stationD[i],eio(p(t,s,s+walk)));}
+  }
+  return stationD[4];
+}
+function arrived(i,t){const s=B[i+1],walk=Math.min(1.3,(B[i+2]-s)*.4);return p(t,s+walk-.1,s+walk+.25);}
+
+const STEPS=[
+  ['Başvuru','Tutarı ve ödeme planını belirleyin'],
+  ['Sözleşme','Şartları inceleyip imzalayın'],
+  ['Aylık tasarruf','Her ay düzenli ödeme yapın'],
+  ['Finansman hakkı','Koşulları tamamlayınca hak kazanın'],
+  ['Anahtar teslimi','Evinizi ya da aracınızı seçin'],
+];
+
+function road(t){
+  const v=1-p(t,B[6],B[6]+.5);if(v<=0)return;
+  x.save();x.globalAlpha=v;
+  const draw=eio(p(t,.4,2.2))*LEN;
+  strokeTo(draw,NAVY3,64);
+  strokeTo(draw,'rgba(255,255,255,.35)',5,[18,22]);
+  const d=figD(t);if(d>0)strokeTo(d,OR,64);
+  // duraklar
+  ST.forEach(([X,Y],i)=>{
+    const ap=back(p(t,.8+i*.25,1.3+i*.25));if(ap<=0)return;
+    const on=arrived(i,t),pop=1+.18*Math.sin(Math.PI*p(on,0,1))*(on<1?1:0);
+    x.save();x.translate(X,Y);x.scale(ap*pop,ap*pop);
+    x.fillStyle=on>0?`rgb(${lerp(42,255,on)},${lerp(54,122,on)},${lerp(114,26,on)})`:NAVY3;
+    x.beginPath();x.arc(0,0,78,0,7);x.fill();
+    x.lineWidth=6;x.strokeStyle=on>0?OR2:'#3D4A8F';x.stroke();
+    icon(i+1,0,0,92,on>.5?NAVY:'#AEB6E0');
+    // numara rozeti
+    x.fillStyle=on>.5?NAVY:OR;x.beginPath();x.arc(56,-56,26,0,7);x.fill();
+    text(String(i+1),56,-55,30,on>.5?OR:NAVY,900);
+    x.restore();
+  });
+  // 5. durakta ev belirir
+  const h=back(p(t,B[5]+2.3,B[5]+2.9));
+  if(h>0){x.save();x.translate(ST[4][0]+190,ST[4][1]+20);x.scale(h,h);house(0,0,150);x.restore();
+    x.save();x.translate(ST[4][0]-200,ST[4][1]+50);x.scale(h,h);car(0,0,130);x.restore();}
+  // 3. adımda paralar durağa düşer
+  for(let k=0;k<4;k++){const s=B[3]+1.4+k*.45,pr=p(t,s,s+.6);if(pr>0&&pr<1){
+    const [X,Y]=ST[2];x.globalAlpha=v*(1-p(pr,.8,1));x.fillStyle=OR;x.beginPath();x.arc(X+120-k*10,lerp(Y-240,Y-40,eo(pr)),20,0,7);x.fill();
+    text('₺',X+120-k*10,lerp(Y-240,Y-40,eo(pr))+1,22,NAVY,900);x.globalAlpha=v;}}
+  // figür
+  const [fx,fy]=at(figD(t)),bob=Math.abs(Math.sin(t*9))*10*(figD(t)>0&&figD(t)<stationD[4]?1:0);
+  const fa=p(t,B[1]-.6,B[1]);
+  if(fa>0){x.globalAlpha=v*fa;x.save();x.translate(fx,fy-160-bob);
+    x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(0,74+bob,34,9,0,0,7);x.fill();
+    person(0,30,100,WHITE);x.restore();}
+  // anahtar figürün elinde (5. adımdan sonra)
+  const kk=back(p(t,B[5]+4.6,B[5]+5.1));
+  if(kk>0){key(fx+70,fy-215,60*kk,-.5+Math.sin(t*6)*.12);}
+  x.restore();
+}
+function card(t){
+  // giriş başlığı
+  let v=vis(t,0,B[1]);
+  if(v>0){const e=eo(p(t,.1,.7));x.save();x.globalAlpha=v;x.translate(0,(1-e)*40);
+    text('Başvurudan',W/2,300,84,WHITE,900);text('anahtara',W/2,400,84,OR,900);
+    x.fillStyle=OR;rr(W/2-150,470,300,104,52);x.fill();text('5 adım',W/2,523,64,NAVY,900);x.restore();}
+  // adım kartları
+  for(let i=0;i<5;i++){
+    v=vis(t,B[i+1],B[i+2]);if(v<=0)continue;
+    const e=eo(p(t,B[i+1],B[i+1]+.5));
+    x.save();x.globalAlpha=v;x.translate((1-e)*80,0);
+    x.fillStyle='rgba(27,37,87,.85)';rr(90,230,900,360,40);x.fill();x.strokeStyle=OR;x.lineWidth=4;x.stroke();
+    x.fillStyle=OR;rr(130,270,230,70,35);x.fill();text(`ADIM ${i+1}`,245,306,38,NAVY,900);
+    // ilerleme noktaları
+    for(let k=0;k<5;k++){x.fillStyle=k<=i?OR:'#3D4A8F';x.beginPath();x.arc(700+k*56,306,14,0,7);x.fill();}
+    text(STEPS[i][0],130,415,76,WHITE,900,'left');
+    text(STEPS[i][1],130,515,42,'#C9D0F0',600,'left');
+    x.restore();
+  }
+}
+function outro(t){
+  const v=p(t,B[6],B[6]+.5);if(v<=0)return;
+  x.save();x.globalAlpha=v;
+  const glow=x.createRadialGradient(W/2,880,20,W/2,880,360);
+  glow.addColorStop(0,'rgba(255,122,26,.45)');glow.addColorStop(1,'rgba(255,122,26,0)');x.fillStyle=glow;x.fillRect(0,450,W,900);
+  const e=eo(p(t,B[6],B[6]+.6));x.save();x.translate(0,(1-e)*40);
+  text('İlk adımı',W/2,330,92,WHITE,900);text('bugün atın',W/2,440,92,OR,900);x.restore();
+  const k=back(p(t,B[6]+.2,B[6]+.9));x.save();x.translate(W/2+20,880);x.scale(k,k);key(0,0,300,-.35+Math.sin(t*2)*.06);x.restore();
+  const h=back(p(t,B[6]+.5,B[6]+1.1));
+  x.save();x.translate(W/2-190,1220);x.scale(h,h);house(0,0,160);x.restore();
+  x.save();x.translate(W/2+190,1245);x.scale(h,h);car(0,0,150);x.restore();
+  text('Detaylı bilgi için bize yazın 📩',W/2,1450,52,WHITE,700,'center',p(t,B[6]+1,B[6]+1.5));
+  const ha=p(t,B[6]+1.4,B[6]+1.9);x.globalAlpha=v*ha;x.fillStyle=OR;rr(W/2-260,1520,520,100,50);x.fill();
+  text('@sezeryalcintr',W/2,1571,52,NAVY,900);
+  x.restore();
+}
+function draw(t){
+  x.setTransform(1,0,0,1,0,0);bg(t);road(t);card(t);outro(t);
+  if(t<B[6])text('@sezeryalcintr',W/2,1830,36,MUTED,700,'center',.8);
+  text('*Şartlar sözleşmeye bağlıdır.',W/2,1880,30,'#C9D0F0',600,'center',.9);
+}
+window.draw=draw;window.setB=b=>{B=b};
+if(!location.search.includes('render')){
+  const t0=performance.now();(function loop(n){draw(((n-t0)/1000)%B[7]);requestAnimationFrame(loop)})(t0);
+}
+</script>
+</body>
+</html>
