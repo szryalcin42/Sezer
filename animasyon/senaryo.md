@@ -12,10 +12,10 @@
 | 3. Tasarruf | 10–18 sn | **Her katılımcı aylık 10.000 TL tasarruf ödemesi yapar** | "Her katılımcı, her ay on bin Türk lirası tasarruf ödemesi yapar. Böylece her ay, bir milyon Türk liralık bir fon oluşur." | Ödemeler fona akar, sayaç 1.000.000 TL |
 | 4. Finansman | 18–23 sn | **Oluşan fonla her ay bir katılımcı finansmana erişir** | "Her ay oluşan bu fonla, bir katılımcı ev ya da araç finansmanına erişir." | Fon sırayla katılımcılara gider, anahtar teslimi |
 | 5. Soru | 23–29 sn | **Sıranız en sonda ise 100 ay mı beklenir?** | "Peki, sıranız en sonda olursa, yüz ay mı beklemeniz gerekir?" | Sıranın sonunda "SİZ", 100 aylık zaman çizgisi |
-| 6. Cevap | 29–37 sn | **HAYIR — Ödemenin %45'inde teslimat garantisi** | "Hayır. Ödemenizin yüzde kırk beşini tamamladığınızda, teslimatınız garanti altındadır. Bu örnekte, en geç kırk beşinci ayda." | Çizgi 45. ayda durur, 100. aya çarpı, anahtar teslimi |
+| 6. Cevap | 29–37 sn | **HAYIR — Ödemenin %45'inde teslimat garantisi** | "Hayır. Ödemenizin yüzde kırk beşini tamamladığınızda, teslimatınız garanti altındadır. Bu örnekte, en geç kırk beşinci ayda." | Çizgi 45. ayda durur, 100. aya çarpı, anahtar teslimi; altında "*Şartlar sözleşmeye bağlıdır." |
 | 7. Kapanış | 37–44 sn | **Hayalinizi ertelemeyin — Detaylı bilgi için bize yazın — @sezeryalcintr** | "Hayalinizi ertelemeyin. Detaylı bilgi için bize mesaj gönderebilirsiniz." | Parlayan anahtar, ev ve araç |
 
-Alt not (tüm video boyunca): *Rakamlar temsilidir. Şartlar sözleşmeye tabidir.*
+Alt not (tüm video boyunca): *Rakamlar temsilidir. Şartlar sözleşmeye bağlıdır.*
 
 ## Gönderi açıklaması (caption)
 
@@ -24,7 +24,7 @@ Alt not (tüm video boyunca): *Rakamlar temsilidir. Şartlar sözleşmeye tabidi
 >
 > Detaylı bilgi için DM üzerinden ulaşabilirsiniz 📩
 >
-> *Rakamlar temsilidir. Şartlar sözleşmeye tabidir.
+> *Rakamlar temsilidir. Şartlar sözleşmeye bağlıdır.
 >
 > #faizsiz #tasarruffinansman #evsahibiolmak #araçsahibiolmak #birikim #faizsizfinans
 

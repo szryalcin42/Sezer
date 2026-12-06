@@ -189,6 +189,7 @@ function scQueue(t){
     x.restore();
     text('45. ay',fx,TL.y+140,52,OR,900,'center',flag);
     text('Teslimat garantisi ✓',fx,TL.y+205,40,WHITE,700,'center',flag);
+    text('*Şartlar sözleşmeye bağlıdır.',W/2,TL.y+275,34,OR2,600,'center',flag);
   }
   // 100. aya çarpı
   const cr=p(t,29,29.4);
@@ -248,7 +249,7 @@ function draw(t){
   scIntro(t);scGrid(t);scCoins(t);scWinners(t);scQueue(t);scHayir(t);scOutro(t);
   // alt bilgi
   if(t<32.2)text('@sezeryalcintr',W/2,1830,36,MUTED,700,'center',.8);
-  text('*Rakamlar temsilidir. Şartlar sözleşmeye tabidir.',W/2,1880,24,MUTED,500,'center',.6);
+  text('*Rakamlar temsilidir. Şartlar sözleşmeye bağlıdır.',W/2,1880,30,'#C9D0F0',600,'center',.9);
 }
 window.draw=draw;window.DUR=DUR;
 
