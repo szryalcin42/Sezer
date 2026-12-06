@@ -129,7 +129,7 @@ function scCoins(t){
   pot(PX,PY,150*pulse);
   const n=Math.round(eo(p(t,10.2,13.8))*100);x.save();x.globalAlpha*=1-p(t,15,15.5);
   text((n*10000).toLocaleString('tr-TR')+' TL',PX,PY+200,78,OR,900);
-  text(`${n} kişi × 10.000 TL`,PX,PY+285,40,MUTED,600);x.restore();
+  text(`${n} katılımcı × 10.000 TL`,PX,PY+285,40,MUTED,600);x.restore();
   x.restore();
 }
 function scWinners(t){
@@ -145,7 +145,7 @@ function scWinners(t){
   // ay rozeti
   x.save();x.globalAlpha*=p(t,15.7,16.1);x.fillStyle=OR;rr(PX-150,PY+170,300,96,48);x.fill();
   text(`${k+1}. ay`,PX,PY+218,56,NAVY,900);x.restore();
-  text('Sıra herkese gelir…',PX,PY+330,40,MUTED,600,'center',p(t,18,18.5));
+  text('Her ay bir katılımcı daha',PX,PY+330,40,MUTED,600,'center',p(t,18,18.5));
   x.restore();
 }
 // ---- zaman çizgisi (sahne 5-6) ----
@@ -162,13 +162,13 @@ function scQueue(t){
   const jump=eio(p(t,28.6,29.8));
   const sx=lerp(910,mx(45),jump),sy=lerp(830,TL.y-120,jump)-Math.sin(jump*Math.PI)*120;
   person(sx,sy,72*ap,OR);
-  text('SEN',sx,sy+68,30,OR,900,'center',ap);
+  text('SİZ',sx,sy+68,30,OR,900,'center',ap);
   // düşünce balonu
   const qb=back(p(t,21.8,22.4))*(1-p(t,26,26.4));
   if(qb>0){x.save();x.translate(840,640);x.scale(qb,qb);
     x.fillStyle=WHITE;rr(-300,-80,520,150,40);x.fill();
     x.beginPath();x.arc(60,95,16,0,7);x.arc(85,130,9,0,7);x.fill();
-    text('100 ay mı',-40,-30,46,NAVY,900);text('bekleyeceğim?! 😟',-40,25,46,NAVY,900);x.restore();}
+    text('100 ay mı',-40,-30,46,NAVY,900);text('beklemeliyim?',-40,25,46,NAVY,900);x.restore();}
   // çizgi
   const lp=eo(p(t,22.4,23.4));
   x.strokeStyle=NAVY3;x.lineWidth=26;x.lineCap='round';
@@ -203,7 +203,7 @@ function scHayir(t){
   const a=p(t,26.2,26.5),v=vis(t,26.2,32.2);if(a<=0||v<=0)return;
   const s=lerp(2.4,1,back(p(t,26.2,26.7)));
   x.save();x.globalAlpha=v;x.translate(W/2,400);x.scale(s,s);x.rotate(-.05);
-  text('HAYIR!',0,0,150,OR,900);x.restore();
+  text('HAYIR',0,0,150,OR,900);x.restore();
   const shake=(1-p(t,26.6,27.2))*8*Math.sin(t*80);
   if(shake)x.translate(0,0);
 }
@@ -216,7 +216,7 @@ function scIntro(t){
   const q=back(p(t,1.2,1.7));
   x.save();x.translate(W/2,820+Math.sin(t*5)*12);x.scale(q,q);
   x.fillStyle=OR;x.beginPath();x.arc(0,0,85,0,7);x.fill();text('?',0,6,120,NAVY,900);x.restore();
-  text('Faizsiz ev ve araç sahibi olmak',W/2,1400,44,MUTED,600,'center',p(t,1.6,2.2));
+  text('Faizsiz ev ve araç edinme modeli',W/2,1400,44,MUTED,600,'center',p(t,1.6,2.2));
   x.restore();
 }
 function scOutro(t){
@@ -228,7 +228,7 @@ function scOutro(t){
   const k=back(p(t,32.4,33.1));
   x.save();x.translate(W/2+20,820);x.scale(k,k);key(0,0,300,-.35+Math.sin(t*2)*.06);x.restore();
   house(W/2-190,1160,160);car(W/2+190,1185,150);
-  text('Sorularını DM\'den sor 📩',W/2,1430,52,WHITE,700,'center',p(t,33.4,34));
+  text('Detaylı bilgi için bize yazın 📩',W/2,1430,52,WHITE,700,'center',p(t,33.4,34));
   x.fillStyle=OR;const hw=520;rr(W/2-hw/2,1500,hw,100,50);x.globalAlpha=v*p(t,33.8,34.4);x.fill();
   text('@sezeryalcintr',W/2,1551,52,NAVY,900,'center',p(t,33.8,34.4));
   x.restore();
@@ -238,17 +238,17 @@ function draw(t){
   x.setTransform(1,0,0,1,0,0);
   bg(t);
   // başlıklar
-  title([[['Sistem nasıl',0]],[['çalışır?',1]]],t,.1,4.2,330,96);
-  title([[['100 kişi',1],[' bir araya',0]],[['geliyor',0]]],t,4.2,9.4,300,78);
-  title([[['Herkes her ay',0]],[['10.000 TL',1],[' koyuyor',0]]],t,9.4,15.6,300,78);
-  title([[['Her ay ',0],['bir kişi',1]],[['toplanan parayı alıyor',0]]],t,15.6,21,300,70);
-  title([[['Sonuncu olursam',0]],[['100 ay',1],[' mı beklerim?',0]]],t,21,26.2,330,74);
-  title([[['%45\'te',1],[' teslimat',0]],[['garantisi',0]]],t,26.9,32.2,600,64);
-  title([[['Hayalin',0],[' beklemesin',1]]],t,32.2,36.5,330,82);
+  title([[['Tasarruf finansman',0]],[['sistemi nasıl işler?',1]]],t,.1,4.2,330,76);
+  title([[['100 katılımcı',1]],[['bir araya geliyor',0]]],t,4.2,9.4,300,78);
+  title([[['Her katılımcı aylık',0]],[['10.000 TL',1]],[['tasarruf ödemesi yapar',0]]],t,9.4,15.6,250,64);
+  title([[['Oluşan fonla her ay',0]],[['bir katılımcı',1]],[['finansmana erişir',0]]],t,15.6,21,250,64);
+  title([[['Sıranız en sonda ise',0]],[['100 ay',1],[' mı beklenir?',0]]],t,21,26.2,330,70);
+  title([[['Ödemenin ',0],['%45\'inde',1]],[['teslimat garantisi',0]]],t,26.9,32.2,600,62);
+  title([[['Hayalinizi',0],[' ertelemeyin',1]]],t,32.2,36.5,330,76);
   scIntro(t);scGrid(t);scCoins(t);scWinners(t);scQueue(t);scHayir(t);scOutro(t);
   // alt bilgi
   if(t<32.2)text('@sezeryalcintr',W/2,1830,36,MUTED,700,'center',.8);
-  text('*Rakamlar örnektir.',W/2,1880,24,MUTED,500,'center',.6);
+  text('*Rakamlar temsilidir. Şartlar sözleşmeye tabidir.',W/2,1880,24,MUTED,500,'center',.6);
 }
 window.draw=draw;window.DUR=DUR;
 

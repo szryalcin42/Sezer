@@ -1,29 +1,34 @@
-# Reels Senaryosu: "Sistem Nasıl Çalışır?"
+# Reels Senaryosu: "Tasarruf Finansman Sistemi Nasıl İşler?"
 
-**Format:** 9:16 dikey (1080×1920), ~36 saniye
+**Format:** 9:16 dikey (1080×1920), ~44 saniye, seslendirmeli
 **Renkler:** Koyu lacivert zemin (#0F1638), turuncu vurgu (#FF7A1A), beyaz yazı
-**Dil:** Sade, kısa cümleler, "sen" diliyle
+**Dil:** Kurumsal, "siz" hitabı
+**Seslendirme:** Erkek, sıcak ve güven veren ton (ElevenLabs – Kadri)
 
-| Sahne | Süre | Ekranda ne oluyor | Ekran yazısı | Seslendirme (istersen kendi sesinle oku) |
+| Sahne | Süre | Ekran yazısı | Seslendirme | Görsel |
 |---|---|---|---|---|
-| 1. Açılış | 0–4 sn | Ev ve araba simgeleri belirir, soru işareti zıplar | **Sistem nasıl çalışır?** | "Faizsiz ev ya da araba sahibi olmak... Sistem nasıl çalışır? Çok basit anlatıyorum." |
-| 2. Topluluk | 4–9 sn | 100 küçük insan figürü tek tek belirip 10×10 dizilir | **100 kişi bir araya geliyor** | "Diyelim ki 100 kişi bir araya geldiniz." |
-| 3. Birikim | 9–15 sn | Herkesten ortadaki kumbaraya turuncu paralar akar, sayaç 1.000.000 TL'ye çıkar | **Herkes her ay 10.000 TL koyuyor** | "Her biriniz her ay ortaya 10.000 lira koyuyorsunuz. Her ay 1 milyon lira birikiyor." |
-| 4. Teslim | 15–21 sn | Bir figür turuncu yanar, kumbara ona gider, eline anahtar geçer; ay sayacı ilerler | **Her ay bir kişi toplanan parayı alıyor** | "Ve her ay, toplanan parayı bir kişi alıyor. Evini ya da arabasını alıyor." |
-| 5. Soru | 21–26 sn | Sırada en sonda bekleyen figür, üstünde düşünce balonu; 100 aylık uzun zaman çizgisi | **"Sonuncu olursam 100 ay mı bekleyeceğim?"** | "Peki aklına şu geliyor: Ya sonuncu olursam? 100 ay mı bekleyeceğim?" |
-| 6. Cevap | 26–32 sn | "HAYIR" büyük harflerle çarpar; çizgi %45'te durur, işaret ve kilit açılır, 100. aya çarpı | **HAYIR! %45'te teslimat garantisi** | "Hayır! Sistem, ödemenin %45'ini tamamladığında teslimatı garanti ediyor. Yani bu örnekte en geç 45. ayda anahtar sende." |
-| 7. Kapanış | 32–36 sn | Anahtar parlar, ev ve araba; altta hesap adı | **Hayalin beklemesin 🔑  Sorularını DM'den sor — @sezeryalcintr** | "Hayalin beklemesin. Sorularını DM'den sor!" |
+| 1. Açılış | 0–4 sn | **Tasarruf finansman sistemi nasıl işler?** | "Tasarruf finansman sistemi nasıl işler? Kısaca anlatalım." | Ev, araç ve soru işareti |
+| 2. Katılımcılar | 4–10 sn | **100 katılımcı bir araya geliyor** | "Örneğin, yüz katılımcının bir araya geldiğini düşünelim." | 100 figür 10×10 dizilir |
+| 3. Tasarruf | 10–18 sn | **Her katılımcı aylık 10.000 TL tasarruf ödemesi yapar** | "Her katılımcı, her ay on bin Türk lirası tasarruf ödemesi yapar. Böylece her ay, bir milyon Türk liralık bir fon oluşur." | Ödemeler fona akar, sayaç 1.000.000 TL |
+| 4. Finansman | 18–23 sn | **Oluşan fonla her ay bir katılımcı finansmana erişir** | "Her ay oluşan bu fonla, bir katılımcı ev ya da araç finansmanına erişir." | Fon sırayla katılımcılara gider, anahtar teslimi |
+| 5. Soru | 23–29 sn | **Sıranız en sonda ise 100 ay mı beklenir?** | "Peki, sıranız en sonda olursa, yüz ay mı beklemeniz gerekir?" | Sıranın sonunda "SİZ", 100 aylık zaman çizgisi |
+| 6. Cevap | 29–37 sn | **HAYIR — Ödemenin %45'inde teslimat garantisi** | "Hayır. Ödemenizin yüzde kırk beşini tamamladığınızda, teslimatınız garanti altındadır. Bu örnekte, en geç kırk beşinci ayda." | Çizgi 45. ayda durur, 100. aya çarpı, anahtar teslimi |
+| 7. Kapanış | 37–44 sn | **Hayalinizi ertelemeyin — Detaylı bilgi için bize yazın — @sezeryalcintr** | "Hayalinizi ertelemeyin. Detaylı bilgi için bize mesaj gönderebilirsiniz." | Parlayan anahtar, ev ve araç |
+
+Alt not (tüm video boyunca): *Rakamlar temsilidir. Şartlar sözleşmeye tabidir.*
 
 ## Gönderi açıklaması (caption)
 
-> 100 kişi, her ay 10.000 TL... Peki sonuncu olursan ne olur? 🤔
-> Cevap videoda 👆
-> Faizsiz ev ve araç sahibi olmayı merak ediyorsan kaydet, sorularını DM'den sor 📩
+> Tasarruf finansman sistemi nasıl işler? 🏡🚗
+> 100 katılımcı, aylık 10.000 TL tasarruf... Sıranız en sonda olsa bile 100 ay beklemezsiniz. Ayrıntılar videoda 👆
 >
-> #faizsiz #tasarruffinansman #evsahibiolmak #arabasahibiolmak #birikim #faizsizfinans
+> Detaylı bilgi için DM üzerinden ulaşabilirsiniz 📩
+>
+> *Rakamlar temsilidir. Şartlar sözleşmeye tabidir.
+>
+> #faizsiz #tasarruffinansman #evsahibiolmak #araçsahibiolmak #birikim #faizsizfinans
 
 ## Yayından önce kontrol et
 
-- **"%45'te teslimat garantisi"** ifadesi bir taahhüttür. Sözleşmedeki tam şartla (hangi tutarın %45'i, hangi koşullarla) birebir aynı olduğunu kurumundan teyit et. Gerekirse ekrana küçük bir not ekle: "Şartlar sözleşmeye göre değişebilir."
-- Örnek rakamlar (100 kişi, 10.000 TL) anlatım içindir; videoda "örnek" olduğu belirtiliyor.
-- Organizasyon ücreti vb. masraflardan bahsedilmiyor; soru gelirse DM'de net bilgi ver.
+- **"%45'te teslimat garantisi"** ifadesini sözleşmedeki şartla birebir karşılaştır ve kurumundan onay al.
+- Kurum logosu/adı kullanılmadı; kurumsal hesaplar dışında paylaşım kuralını kontrol et.
