@@ -15,11 +15,11 @@
   h1 .a{display:block;font-size:84px}
   h1 .b{display:block;font-size:200px;color:#FF7A1A;letter-spacing:-4px}
   h1 .c{display:block;font-size:96px}
-  .kisi{position:absolute;left:50%;transform:translateX(-50%);top:850px;width:880px}
+  .sahne{position:absolute;left:90px;top:880px;width:900px}
   .ikon{position:absolute;width:150px;height:150px;border-radius:50%;background:#FF7A1A;display:flex;align-items:center;justify-content:center;
     box-shadow:0 10px 40px rgba(0,0,0,.35)}
   .ikon svg{width:90px;height:90px}
-  .ev{left:60px;top:1000px}.anahtar{right:60px;top:1000px}
+  .ev,.anahtar{display:none}
   .cta{position:absolute;top:1560px;left:50%;transform:translateX(-50%);background:#FF7A1A;color:#0F1638;
     font-weight:900;font-size:52px;padding:22px 60px;border-radius:70px;white-space:nowrap;box-shadow:0 12px 40px rgba(255,122,26,.35)}
   .hesap{position:absolute;top:1760px;width:100%;text-align:center;font-weight:700;font-size:38px;color:#C9D0F0}
@@ -29,7 +29,23 @@
 <body>
   <div class="pill">TASARRUF FİNANSMAN</div>
   <h1><span class="a">Sıranız en sonda ise</span><span class="b">100 ay</span><span class="c">mı beklersiniz?</span></h1>
-  <img class="kisi" src="kapak_kisi.png" alt="">
+  <div class="sahne">
+    <svg viewBox="0 0 900 640" width="900" height="640">
+      <circle cx="450" cy="330" r="270" fill="#1B2557" stroke="#FF7A1A" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>
+      <!-- ev -->
+      <path d="M250 330 L400 195 L550 330 Z" fill="#fff"/>
+      <rect x="285" y="315" width="230" height="170" fill="#fff"/>
+      <rect x="375" y="390" width="50" height="95" fill="#FF7A1A"/>
+      <rect x="310" y="345" width="45" height="40" fill="#1B2557"/><rect x="445" y="345" width="45" height="40" fill="#1B2557"/>
+      <!-- araç -->
+      <rect x="500" y="430" width="250" height="75" rx="24" fill="#fff" stroke="#1B2557" stroke-width="12"/>
+      <rect x="555" y="380" width="140" height="70" rx="26" fill="#fff" stroke="#1B2557" stroke-width="12"/><rect x="506" y="436" width="238" height="63" rx="20" fill="#fff"/>
+      <circle cx="565" cy="510" r="28" fill="#FF7A1A"/><circle cx="685" cy="510" r="28" fill="#FF7A1A"/>
+      <!-- soru işareti -->
+      <circle cx="640" cy="200" r="62" fill="#FF7A1A"/>
+      <text x="640" y="228" text-anchor="middle" font-size="90" font-weight="900" fill="#0F1638" font-family="Inter">?</text>
+    </svg>
+  </div>
   <div class="ikon ev"><svg viewBox="0 0 100 100"><path d="M10 50 L50 14 L90 50 Z" fill="#0F1638"/><rect x="22" y="46" width="56" height="42" fill="#0F1638"/><rect x="43" y="62" width="14" height="26" fill="#FF7A1A"/></svg></div>
   <div class="ikon anahtar"><svg viewBox="0 0 100 100"><g stroke="#0F1638" stroke-width="10" fill="none" stroke-linecap="round" transform="rotate(-30 50 50)"><circle cx="28" cy="50" r="16"/><path d="M44 50 H90 M76 50 V64 M88 50 V60"/></g></svg></div>
   <div class="cta">Cevabı videoda ▶</div>
