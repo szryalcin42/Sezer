@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Doğru Bilinen Yanlışlar</title>
+<style>
+  html,body{margin:0;background:#070b1f;height:100%;display:flex;align-items:center;justify-content:center}
+  canvas{height:100vh;width:auto;aspect-ratio:9/16;display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920;
+const NAVY='#0F1638',NAVY2='#1B2557',NAVY3='#2A3672',OR='#FF7A1A',OR2='#FFB066',WHITE='#FFFFFF',MUTED='#8E98C9',RED='#FF4D5E',SOFT='#C9D0F0';
+const F='Inter, "DejaVu Sans", sans-serif';
+const c=document.getElementById('c'),x=c.getContext('2d');
+// Sınırlar: [giriş, yanlış1, doğru1, yanlış2, doğru2, yanlış3, doğru3, kapanış, son]
+let B=[0,4,9,15,19,27,31,37,43];
+
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3);
+const eio=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
+const back=v=>{const s=1.7;v-=1;return v*v*((s+1)*v+s)+1};
+const lerp=(a,b,v)=>a+(b-a)*v;
+const vis=(t,a,b,f=.3)=>Math.min(p(t,a,a+f),1-p(t,b-f,b));
+
+function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
+function text(s,X,Y,size,col=WHITE,w=800,al='center',a=1){
+  x.save();x.globalAlpha*=a;x.fillStyle=col;x.font=`${w} ${size}px ${F}`;x.textAlign=al;x.textBaseline='middle';x.fillText(s,X,Y);x.restore();
+}
+function wrap(s,X,Y,maxW,size,col,w=800,lh=1.25,al='center',a=1){
+  x.font=`${w} ${size}px ${F}`;const words=s.split(' '),lines=[];let cur='';
+  words.forEach(q=>{const t2=cur?cur+' '+q:q;if(x.measureText(t2).width>maxW&&cur){lines.push(cur);cur=q}else cur=t2});lines.push(cur);
+  const y0=Y-(lines.length-1)*size*lh/2;lines.forEach((l,i)=>text(l,X,y0+i*size*lh,size,col,w,al,a));
+}
+function bg(t){
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#141C46');g.addColorStop(1,'#070B1F');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let j=0;j<40;j++)for(let i=0;i<22;i++){const s=Math.sin(i*.7+j*.45+t*1.2);x.fillStyle=`rgba(120,140,255,${.04+.05*(s+1)/2})`;x.beginPath();x.arc(30+i*48,30+j*48,3,0,7);x.fill();}
+}
+function key(X,Y,s,rot=0,col=OR){x.save();x.translate(X,Y);x.rotate(rot);x.strokeStyle=col;x.lineWidth=s*.16;x.lineCap='round';
+  x.beginPath();x.arc(-s*.45,0,s*.3,0,7);x.stroke();x.beginPath();x.moveTo(-s*.15,0);x.lineTo(s*.65,0);x.moveTo(s*.4,0);x.lineTo(s*.4,s*.22);x.moveTo(s*.6,0);x.lineTo(s*.6,s*.18);x.stroke();x.restore();}
+function house(X,Y,s,col=WHITE){x.fillStyle=col;x.beginPath();x.moveTo(X-s*.6,Y-s*.05);x.lineTo(X,Y-s*.6);x.lineTo(X+s*.6,Y-s*.05);x.closePath();x.fill();
+  x.fillRect(X-s*.45,Y-s*.1,s*.9,s*.6);x.fillStyle=OR;x.fillRect(X-s*.12,Y+s*.15,s*.24,s*.35);}
+function car(X,Y,s,col=WHITE){x.fillStyle=col;rr(X-s*.7,Y-s*.1,s*1.4,s*.4,s*.12);x.fill();rr(X-s*.38,Y-s*.4,s*.76,s*.4,s*.14);x.fill();
+  x.fillStyle=OR;[-.4,.4].forEach(k=>{x.beginPath();x.arc(X+s*k,Y+s*.3,s*.16,0,7);x.fill();});}
+function shield(X,Y,s,col,ck=NAVY){x.save();x.fillStyle=col;x.beginPath();x.moveTo(X,Y-s*.5);x.lineTo(X+s*.42,Y-s*.32);x.lineTo(X+s*.42,Y+s*.05);
+  x.quadraticCurveTo(X+s*.36,Y+s*.4,X,Y+s*.54);x.quadraticCurveTo(X-s*.36,Y+s*.4,X-s*.42,Y+s*.05);x.lineTo(X-s*.42,Y-s*.32);x.closePath();x.fill();
+  x.strokeStyle=ck;x.lineWidth=s*.1;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(X-s*.17,Y);x.lineTo(X-s*.03,Y+s*.15);x.lineTo(X+s*.2,Y-s*.12);x.stroke();x.restore();}
+function contract(X,Y,s){x.save();x.fillStyle=WHITE;rr(X-s*.36,Y-s*.48,s*.72,s*.96,s*.08);x.fill();
+  x.strokeStyle=NAVY3;x.lineWidth=s*.06;x.lineCap='round';[-.28,-.14,0].forEach(k=>{x.beginPath();x.moveTo(X-s*.22,Y+s*k);x.lineTo(X+s*.22,Y+s*k);x.stroke();});
+  x.fillStyle=OR;x.beginPath();x.arc(X+s*.14,Y+s*.26,s*.14,0,7);x.fill();
+  x.strokeStyle=NAVY;x.lineWidth=s*.05;x.beginPath();x.moveTo(X+s*.07,Y+s*.26);x.lineTo(X+s*.12,Y+s*.31);x.lineTo(X+s*.21,Y+s*.21);x.stroke();x.restore();}
+
+const MYTHS=[
+  ['"Bu sistem güvenli değil, kimse denetlemiyor."','Tasarruf finansman şirketleri BDDK\'nın lisansı ve denetimi altında faaliyet gösterir.'],
+  ['"Sıram gelmezse yıllarca beklerim."','Teslimat koşulları sözleşmede açıkça belirlenir. Ödemenizin belirli bir oranını tamamladığınızda teslimat hakkı kazanırsınız.'],
+  ['"Bu sistem sadece ev almak için."','Ev ihtiyacınız kadar araç ihtiyacınız için de bu sistemden yararlanabilirsiniz.'],
+];
+function truthIcon(i,X,Y,s){
+  if(i===0)shield(X,Y,s,NAVY,OR);
+  else if(i===1)contract(X,Y,s);
+  else{house(X-s*.45,Y+s*.05,s*.7);car(X+s*.5,Y+s*.22,s*.62);}
+}
+
+function intro(t){
+  const v=vis(t,0,B[1]);if(v<=0)return;
+  x.save();x.globalAlpha=v;const e=eo(p(t,.1,.7));x.translate(0,(1-e)*40);
+  text('Tasarruf finansman',W/2,330,60,SOFT,700);
+  text('Doğru bilinen',W/2,450,104,WHITE,900);
+  text('yanlışlar',W/2,570,120,OR,900);
+  x.restore();
+  // üç kart: X ve ✓ arasında dönüp duran
+  for(let i=0;i<3;i++){
+    const a=back(p(t,.6+i*.2,1.1+i*.2));if(a<=0)continue;
+    const X=W/2+(i-1)*290,Y=1060+Math.sin(t*3+i)*14;
+    x.save();x.globalAlpha=v;x.translate(X,Y);x.scale(a,a);x.rotate((i-1)*.08);
+    const flip=Math.sin(t*2.2+i*1.3)>0;
+    x.fillStyle=flip?OR:NAVY2;rr(-120,-150,240,300,32);x.fill();x.strokeStyle=flip?OR2:RED;x.lineWidth=6;x.stroke();
+    text(flip?'✓':'✕',0,6,150,flip?NAVY:RED,900);
+    x.restore();
+  }
+  text('3 yanlış, 3 doğru',W/2,1330,48,SOFT,700,'center',v*p(t,1.4,1.9));
+}
+function myth(i,t){
+  const m0=B[1+i*2],t0=B[2+i*2],end=B[3+i*2];
+  const v=vis(t,m0,end);if(v<=0)return;
+  x.save();x.globalAlpha=v;
+  // üst etiket ve ilerleme
+  x.fillStyle=NAVY2;rr(W/2-220,250,440,84,42);x.fill();
+  text(`${i+1} / 3`,W/2,293,44,SOFT,800);
+  // YANLIŞ kartı
+  const mt=p(t,m0,t0),slide=eo(p(t,m0,m0+.5));
+  const up=eio(p(t,t0,t0+.6)); // doğru gelince yanlış kartı yukarı küçülür
+  const cy=lerp(900,560,up),sc=lerp(1,.78,up);
+  x.save();x.translate(W/2+(1-slide)*600,cy);x.scale(sc,sc);x.globalAlpha*=lerp(1,.55,up);
+  x.fillStyle=NAVY2;rr(-430,-230,860,460,44);x.fill();x.strokeStyle=RED;x.lineWidth=6;x.stroke();
+  x.fillStyle=RED;rr(-430,-230,290,80,{upperLeft:44,lowerRight:30});x.fill();
+  text('YANLIŞ',-285,-189,40,WHITE,900);
+  wrap(MYTHS[i][0],0,20,740,58,WHITE,800,1.22);
+  x.restore();
+  // ✕ damgası
+  const st=p(t,t0-.5,t0-.2);
+  if(st>0){const s=lerp(2.4,1,back(st));x.save();x.translate(W/2+330+(0),cy-200*sc);x.scale(s*sc,s*sc);x.rotate(-.18);
+    x.globalAlpha*=lerp(1,.55,up)*Math.min(1,st*3);
+    x.strokeStyle=RED;x.lineWidth=14;x.beginPath();x.arc(0,0,78,0,7);x.stroke();text('✕',0,6,104,RED,900);x.restore();}
+  // DOĞRU kartı
+  const tp=eo(p(t,t0+.15,t0+.7));
+  if(tp>0){
+    x.save();x.translate(W/2,lerp(1500,1160,tp));x.globalAlpha*=tp;
+    x.fillStyle=OR;rr(-450,-340,900,680,44);x.fill();
+    x.fillStyle=NAVY;rr(-450,-340,300,84,{upperLeft:44,lowerRight:30});x.fill();
+    text('DOĞRUSU',-300,-297,40,OR,900);
+    // ✓ rozeti
+    const ck=back(p(t,t0+.5,t0+.9));x.save();x.translate(370,-330);x.scale(ck,ck);
+    x.fillStyle=WHITE;x.beginPath();x.arc(0,0,64,0,7);x.fill();x.strokeStyle=OR;x.lineWidth=12;x.lineCap='round';x.lineJoin='round';
+    x.beginPath();x.moveTo(-26,2);x.lineTo(-6,24);x.lineTo(28,-20);x.stroke();x.restore();
+    wrap(MYTHS[i][1],0,-90,780,50,NAVY,800,1.25);
+    const ic=back(p(t,t0+.9,t0+1.4));x.save();x.translate(0,205);x.scale(ic,ic);truthIcon(i,0,0,190);x.restore();
+    x.restore();
+  }
+  x.restore();
+}
+function outro(t){
+  const v=p(t,B[7],B[7]+.4);if(v<=0)return;
+  x.save();x.globalAlpha=v;
+  const glow=x.createRadialGradient(W/2,900,20,W/2,900,360);glow.addColorStop(0,'rgba(255,122,26,.4)');glow.addColorStop(1,'rgba(255,122,26,0)');
+  x.fillStyle=glow;x.fillRect(0,450,W,900);
+  const e=eo(p(t,B[7],B[7]+.6));x.save();x.translate(0,(1-e)*40);
+  text('Doğru bilgi,',W/2,340,96,WHITE,900);text('doğru karar',W/2,455,96,OR,900);x.restore();
+  const k=back(p(t,B[7]+.3,B[7]+.9));x.save();x.translate(W/2,900);x.scale(k,k);shield(0,0,330,OR);x.restore();
+  wrap('Sorularınız için bize yazın 📩',W/2,1380,900,52,WHITE,700,1.25,'center',p(t,B[7]+.9,B[7]+1.4));
+  const ha=p(t,B[7]+1.4,B[7]+1.9);x.globalAlpha=v*ha;x.fillStyle=OR;rr(W/2-260,1510,520,100,50);x.fill();
+  text('@sezeryalcintr',W/2,1561,52,NAVY,900);
+  x.restore();
+}
+function draw(t){
+  x.setTransform(1,0,0,1,0,0);bg(t);intro(t);for(let i=0;i<3;i++)myth(i,t);outro(t);
+  if(t<B[7])text('@sezeryalcintr',W/2,1830,36,MUTED,700,'center',.8);
+  text('*Şartlar sözleşmeye bağlıdır.',W/2,1880,30,SOFT,600,'center',.9);
+}
+window.draw=draw;window.setB=b=>{B=b};
+if(!location.search.includes('render')){const t0=performance.now();(function loop(n){draw(((n-t0)/1000)%B[8]);requestAnimationFrame(loop)})(t0);}
+</script>
+</body>
+</html>
